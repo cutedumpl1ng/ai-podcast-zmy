@@ -1,0 +1,2757 @@
+{
+  "version": 1,
+  "manuscript_sha256": "5a4b1df8f815a9a6b7d9e9cca21d553b12809a0c5e7013ac292a600d7c62c6bb",
+  "title": "AI 下一步该怎么走？Daniel Kokotajlo 与 Ege Erdil 的辩论",
+  "subtitle": "“如果现在就停下来，大家还是弄不清这件事究竟意味着什么。”——Ege Erdil",
+  "date": "2026-11-27",
+  "source": "Dwarkesh Podcast",
+  "chapter_count": 12,
+  "voices": {
+    "导读": "zh-CN-XiaoxiaoNeural",
+    "Dwarkesh Patel": "zh-CN-YunxiNeural",
+    "Ege Erdil": "zh-CN-YunyangNeural",
+    "Daniel Kokotajlo": "zh-CN-YunjianNeural"
+  },
+  "chapters": [
+    {
+      "chapter_idx": 0,
+      "title": "3 分钟核心导读",
+      "file": "ch_00.mp3",
+      "duration": 276.216,
+      "size_bytes": 1657296,
+      "sha256": "7e8674e29df6c0b0f3393ca7e5306d8583a0c16d0df173ea843490fb49c55ff0",
+      "segments": [
+        {
+          "seg_id": "s00_p01",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 5.736
+        },
+        {
+          "seg_id": "s00_p02",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 6.024,
+          "end": 13.056
+        },
+        {
+          "seg_id": "s00_p03",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 13.344,
+          "end": 15.672
+        },
+        {
+          "seg_id": "s00_p04",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 15.96,
+          "end": 46.944
+        },
+        {
+          "seg_id": "s00_p05",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 47.232,
+          "end": 98.544
+        },
+        {
+          "seg_id": "s00_p06",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 98.832,
+          "end": 131.28
+        },
+        {
+          "seg_id": "s00_p07",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 131.568,
+          "end": 171.888
+        },
+        {
+          "seg_id": "s00_p08",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 172.176,
+          "end": 219.312
+        },
+        {
+          "seg_id": "s00_p09",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 219.6,
+          "end": 221.472
+        },
+        {
+          "seg_id": "s00_p10",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 221.76,
+          "end": 242.568
+        },
+        {
+          "seg_id": "s00_p11",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 242.856,
+          "end": 244.728
+        },
+        {
+          "seg_id": "s00_p12",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 245.016,
+          "end": 276.216
+        }
+      ],
+      "plan_sha256": "868095a9dd9841611cd5149bc54001d02a53d27c52241877b5ecd3bd2bae9ef3"
+    },
+    {
+      "chapter_idx": 1,
+      "title": "到 2029 年，我们会迎来超级智能吗？",
+      "file": "ch_01.mp3",
+      "duration": 270.168,
+      "size_bytes": 1621008,
+      "sha256": "ae4ff34167f40d5857ea2a14b3d179ecd952a43a0fc6a5129cd52f7328029ab1",
+      "segments": [
+        {
+          "seg_id": "s01_p01",
+          "chapter_idx": 1,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 5.112
+        },
+        {
+          "seg_id": "s01_p02",
+          "chapter_idx": 1,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 5.52,
+          "end": 23.736
+        },
+        {
+          "seg_id": "s01_p03",
+          "chapter_idx": 1,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 24.024,
+          "end": 49.848
+        },
+        {
+          "seg_id": "s01_p04",
+          "chapter_idx": 1,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 50.136,
+          "end": 59.208
+        },
+        {
+          "seg_id": "s01_p05",
+          "chapter_idx": 1,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 59.616,
+          "end": 67.32
+        },
+        {
+          "seg_id": "s01_p06",
+          "chapter_idx": 1,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 67.608,
+          "end": 94.464
+        },
+        {
+          "seg_id": "s01_p07",
+          "chapter_idx": 1,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 94.752,
+          "end": 108.408
+        },
+        {
+          "seg_id": "s01_p08",
+          "chapter_idx": 1,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 108.816,
+          "end": 118.392
+        },
+        {
+          "seg_id": "s01_p09",
+          "chapter_idx": 1,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 118.8,
+          "end": 155.664
+        },
+        {
+          "seg_id": "s01_p10",
+          "chapter_idx": 1,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 155.952,
+          "end": 167.664
+        },
+        {
+          "seg_id": "s01_p11",
+          "chapter_idx": 1,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 167.952,
+          "end": 189.816
+        },
+        {
+          "seg_id": "s01_p12",
+          "chapter_idx": 1,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 190.224,
+          "end": 202.032
+        },
+        {
+          "seg_id": "s01_p13",
+          "chapter_idx": 1,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 202.32,
+          "end": 215.904
+        },
+        {
+          "seg_id": "s01_p14",
+          "chapter_idx": 1,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 216.312,
+          "end": 240.744
+        },
+        {
+          "seg_id": "s01_p15",
+          "chapter_idx": 1,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 241.032,
+          "end": 262.848
+        },
+        {
+          "seg_id": "s01_p16",
+          "chapter_idx": 1,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 263.136,
+          "end": 270.168
+        }
+      ],
+      "plan_sha256": "599c258aa5f035ce3ab6ae11f1a9d4e6da2ddb4f20292b542c4fbd8e56896efc"
+    },
+    {
+      "chapter_idx": 2,
+      "title": "为什么 Ege 认为现在暂停还太早？",
+      "file": "ch_02.mp3",
+      "duration": 529.368,
+      "size_bytes": 3176208,
+      "sha256": "0d167b77beaa25dced52e91d103d67828cee8b9aed4aefd7bbaae524093b80eb",
+      "segments": [
+        {
+          "seg_id": "s02_p01",
+          "chapter_idx": 2,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 4.848
+        },
+        {
+          "seg_id": "s02_p02",
+          "chapter_idx": 2,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 5.256,
+          "end": 21.696
+        },
+        {
+          "seg_id": "s02_p03",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 22.104,
+          "end": 51.456
+        },
+        {
+          "seg_id": "s02_p04",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 51.744,
+          "end": 66.888
+        },
+        {
+          "seg_id": "s02_p05",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 67.176,
+          "end": 82.704
+        },
+        {
+          "seg_id": "s02_p06",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 82.992,
+          "end": 104.856
+        },
+        {
+          "seg_id": "s02_p07",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 105.144,
+          "end": 110.232
+        },
+        {
+          "seg_id": "s02_p08",
+          "chapter_idx": 2,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 110.64,
+          "end": 125.736
+        },
+        {
+          "seg_id": "s02_p09",
+          "chapter_idx": 2,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 126.024,
+          "end": 141.096
+        },
+        {
+          "seg_id": "s02_p10",
+          "chapter_idx": 2,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 141.504,
+          "end": 146.256
+        },
+        {
+          "seg_id": "s02_p11",
+          "chapter_idx": 2,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 146.664,
+          "end": 152.304
+        },
+        {
+          "seg_id": "s02_p12",
+          "chapter_idx": 2,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 152.712,
+          "end": 173.472
+        },
+        {
+          "seg_id": "s02_p13",
+          "chapter_idx": 2,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 173.76,
+          "end": 200.928
+        },
+        {
+          "seg_id": "s02_p14",
+          "chapter_idx": 2,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 201.216,
+          "end": 213.12
+        },
+        {
+          "seg_id": "s02_p15",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 213.528,
+          "end": 239.496
+        },
+        {
+          "seg_id": "s02_p16",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 239.784,
+          "end": 259.2
+        },
+        {
+          "seg_id": "s02_p17",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 259.488,
+          "end": 273.168
+        },
+        {
+          "seg_id": "s02_p18",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 273.456,
+          "end": 295.704
+        },
+        {
+          "seg_id": "s02_p19",
+          "chapter_idx": 2,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 296.112,
+          "end": 315.768
+        },
+        {
+          "seg_id": "s02_p20",
+          "chapter_idx": 2,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 316.056,
+          "end": 342.672
+        },
+        {
+          "seg_id": "s02_p21",
+          "chapter_idx": 2,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 342.96,
+          "end": 354.864
+        },
+        {
+          "seg_id": "s02_p22",
+          "chapter_idx": 2,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 355.152,
+          "end": 376.296
+        },
+        {
+          "seg_id": "s02_p23",
+          "chapter_idx": 2,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 376.584,
+          "end": 398.304
+        },
+        {
+          "seg_id": "s02_p24",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 398.712,
+          "end": 418.632
+        },
+        {
+          "seg_id": "s02_p25",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 418.92,
+          "end": 437.856
+        },
+        {
+          "seg_id": "s02_p26",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 438.144,
+          "end": 455.712
+        },
+        {
+          "seg_id": "s02_p27",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 456.0,
+          "end": 477.936
+        },
+        {
+          "seg_id": "s02_p28",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 478.224,
+          "end": 498.672
+        },
+        {
+          "seg_id": "s02_p29",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 498.96,
+          "end": 513.384
+        },
+        {
+          "seg_id": "s02_p30",
+          "chapter_idx": 2,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 513.792,
+          "end": 517.584
+        },
+        {
+          "seg_id": "s02_p31",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 517.992,
+          "end": 523.776
+        },
+        {
+          "seg_id": "s02_p32",
+          "chapter_idx": 2,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 524.184,
+          "end": 527.088
+        },
+        {
+          "seg_id": "s02_p33",
+          "chapter_idx": 2,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 527.496,
+          "end": 529.368
+        }
+      ],
+      "plan_sha256": "de871783590f92bc2f30f150f805e482d7063a1de380d725f63705879a38bb85"
+    },
+    {
+      "chapter_idx": 3,
+      "title": "对华采取敌对立场很危险",
+      "file": "ch_03.mp3",
+      "duration": 268.152,
+      "size_bytes": 1608912,
+      "sha256": "c0dce4d01062e036abd6770a2bff874101bc2355f769bc56eafe5fc8a5b8ef9b",
+      "segments": [
+        {
+          "seg_id": "s03_p01",
+          "chapter_idx": 3,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 4.512
+        },
+        {
+          "seg_id": "s03_p02",
+          "chapter_idx": 3,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 4.92,
+          "end": 22.584
+        },
+        {
+          "seg_id": "s03_p03",
+          "chapter_idx": 3,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 22.872,
+          "end": 31.08
+        },
+        {
+          "seg_id": "s03_p04",
+          "chapter_idx": 3,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 31.488,
+          "end": 55.896
+        },
+        {
+          "seg_id": "s03_p05",
+          "chapter_idx": 3,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 56.304,
+          "end": 74.88
+        },
+        {
+          "seg_id": "s03_p06",
+          "chapter_idx": 3,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 75.288,
+          "end": 101.016
+        },
+        {
+          "seg_id": "s03_p07",
+          "chapter_idx": 3,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 101.304,
+          "end": 113.88
+        },
+        {
+          "seg_id": "s03_p08",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 114.288,
+          "end": 145.848
+        },
+        {
+          "seg_id": "s03_p09",
+          "chapter_idx": 3,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 146.256,
+          "end": 156.456
+        },
+        {
+          "seg_id": "s03_p10",
+          "chapter_idx": 3,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 156.864,
+          "end": 175.848
+        },
+        {
+          "seg_id": "s03_p11",
+          "chapter_idx": 3,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 176.136,
+          "end": 186.072
+        },
+        {
+          "seg_id": "s03_p12",
+          "chapter_idx": 3,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 186.48,
+          "end": 188.544
+        },
+        {
+          "seg_id": "s03_p13",
+          "chapter_idx": 3,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 188.952,
+          "end": 200.904
+        },
+        {
+          "seg_id": "s03_p14",
+          "chapter_idx": 3,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 201.192,
+          "end": 226.344
+        },
+        {
+          "seg_id": "s03_p15",
+          "chapter_idx": 3,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 226.632,
+          "end": 247.2
+        },
+        {
+          "seg_id": "s03_p16",
+          "chapter_idx": 3,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 247.488,
+          "end": 268.152
+        }
+      ],
+      "plan_sha256": "50c7fbc6c8d61ebeac864b2db0c47a77e0410e45d22f42db86f3554271769e10"
+    },
+    {
+      "chapter_idx": 4,
+      "title": "人们不愿面对现实，所以至今没有计划",
+      "file": "ch_04.mp3",
+      "duration": 564.096,
+      "size_bytes": 3384576,
+      "sha256": "e7454de2f47390fb747765a098b1cf35118c4f6b1587ee9f7c5aae4de95e3746",
+      "segments": [
+        {
+          "seg_id": "s04_p01",
+          "chapter_idx": 4,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 5.28
+        },
+        {
+          "seg_id": "s04_p02",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 5.688,
+          "end": 34.032
+        },
+        {
+          "seg_id": "s04_p03",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 34.32,
+          "end": 58.008
+        },
+        {
+          "seg_id": "s04_p04",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 58.416,
+          "end": 77.232
+        },
+        {
+          "seg_id": "s04_p05",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 77.52,
+          "end": 106.08
+        },
+        {
+          "seg_id": "s04_p06",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 106.368,
+          "end": 124.968
+        },
+        {
+          "seg_id": "s04_p07",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 125.256,
+          "end": 140.184
+        },
+        {
+          "seg_id": "s04_p08",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 140.592,
+          "end": 151.728
+        },
+        {
+          "seg_id": "s04_p09",
+          "chapter_idx": 4,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 152.136,
+          "end": 171.096
+        },
+        {
+          "seg_id": "s04_p10",
+          "chapter_idx": 4,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 171.384,
+          "end": 183.72
+        },
+        {
+          "seg_id": "s04_p11",
+          "chapter_idx": 4,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 184.008,
+          "end": 199.152
+        },
+        {
+          "seg_id": "s04_p12",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 199.56,
+          "end": 210.984
+        },
+        {
+          "seg_id": "s04_p13",
+          "chapter_idx": 4,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 211.392,
+          "end": 215.304
+        },
+        {
+          "seg_id": "s04_p14",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 215.712,
+          "end": 226.2
+        },
+        {
+          "seg_id": "s04_p15",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 226.488,
+          "end": 237.432
+        },
+        {
+          "seg_id": "s04_p16",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 237.72,
+          "end": 266.568
+        },
+        {
+          "seg_id": "s04_p17",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 266.856,
+          "end": 280.032
+        },
+        {
+          "seg_id": "s04_p18",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 280.32,
+          "end": 297.384
+        },
+        {
+          "seg_id": "s04_p19",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 297.672,
+          "end": 305.256
+        },
+        {
+          "seg_id": "s04_p20",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 305.544,
+          "end": 317.04
+        },
+        {
+          "seg_id": "s04_p21",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 317.328,
+          "end": 331.872
+        },
+        {
+          "seg_id": "s04_p22",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 332.16,
+          "end": 352.368
+        },
+        {
+          "seg_id": "s04_p23",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 352.776,
+          "end": 363.672
+        },
+        {
+          "seg_id": "s04_p24",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 363.96,
+          "end": 383.88
+        },
+        {
+          "seg_id": "s04_p25",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 384.168,
+          "end": 410.856
+        },
+        {
+          "seg_id": "s04_p26",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 411.144,
+          "end": 431.232
+        },
+        {
+          "seg_id": "s04_p27",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 431.52,
+          "end": 460.584
+        },
+        {
+          "seg_id": "s04_p28",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 460.872,
+          "end": 475.608
+        },
+        {
+          "seg_id": "s04_p29",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 476.016,
+          "end": 502.296
+        },
+        {
+          "seg_id": "s04_p30",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 502.584,
+          "end": 526.8
+        },
+        {
+          "seg_id": "s04_p31",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 527.088,
+          "end": 540.792
+        },
+        {
+          "seg_id": "s04_p32",
+          "chapter_idx": 4,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 541.08,
+          "end": 564.096
+        }
+      ],
+      "plan_sha256": "679948edcadce41b0b0d777ad7ab92c7b0bd1f410dc6872f088a80d7301cc791"
+    },
+    {
+      "chapter_idx": 5,
+      "title": "未对齐本身就会拖慢递归式自我改进",
+      "file": "ch_05.mp3",
+      "duration": 595.248,
+      "size_bytes": 3571488,
+      "sha256": "4a30da1266f67f025b362422f2f6d577f9c778526c0200aa49d93d0793dd0701",
+      "segments": [
+        {
+          "seg_id": "s05_p01",
+          "chapter_idx": 5,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 5.328
+        },
+        {
+          "seg_id": "s05_p02",
+          "chapter_idx": 5,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 5.736,
+          "end": 35.88
+        },
+        {
+          "seg_id": "s05_p03",
+          "chapter_idx": 5,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 36.168,
+          "end": 51.144
+        },
+        {
+          "seg_id": "s05_p04",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 51.552,
+          "end": 55.224
+        },
+        {
+          "seg_id": "s05_p05",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 55.512,
+          "end": 77.064
+        },
+        {
+          "seg_id": "s05_p06",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 77.352,
+          "end": 92.256
+        },
+        {
+          "seg_id": "s05_p07",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 92.544,
+          "end": 133.176
+        },
+        {
+          "seg_id": "s05_p08",
+          "chapter_idx": 5,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 133.584,
+          "end": 144.6
+        },
+        {
+          "seg_id": "s05_p09",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 145.008,
+          "end": 157.584
+        },
+        {
+          "seg_id": "s05_p10",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 157.872,
+          "end": 184.296
+        },
+        {
+          "seg_id": "s05_p11",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 184.584,
+          "end": 211.44
+        },
+        {
+          "seg_id": "s05_p12",
+          "chapter_idx": 5,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 211.848,
+          "end": 226.536
+        },
+        {
+          "seg_id": "s05_p13",
+          "chapter_idx": 5,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 226.824,
+          "end": 254.256
+        },
+        {
+          "seg_id": "s05_p14",
+          "chapter_idx": 5,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 254.544,
+          "end": 279.864
+        },
+        {
+          "seg_id": "s05_p15",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 280.272,
+          "end": 291.648
+        },
+        {
+          "seg_id": "s05_p16",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 291.936,
+          "end": 307.704
+        },
+        {
+          "seg_id": "s05_p17",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 307.992,
+          "end": 331.656
+        },
+        {
+          "seg_id": "s05_p18",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 331.944,
+          "end": 352.608
+        },
+        {
+          "seg_id": "s05_p19",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 352.896,
+          "end": 381.528
+        },
+        {
+          "seg_id": "s05_p20",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 381.816,
+          "end": 392.904
+        },
+        {
+          "seg_id": "s05_p21",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 393.192,
+          "end": 417.336
+        },
+        {
+          "seg_id": "s05_p22",
+          "chapter_idx": 5,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 417.744,
+          "end": 446.184
+        },
+        {
+          "seg_id": "s05_p23",
+          "chapter_idx": 5,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 446.472,
+          "end": 473.112
+        },
+        {
+          "seg_id": "s05_p24",
+          "chapter_idx": 5,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 473.52,
+          "end": 488.232
+        },
+        {
+          "seg_id": "s05_p25",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 488.64,
+          "end": 510.216
+        },
+        {
+          "seg_id": "s05_p26",
+          "chapter_idx": 5,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 510.624,
+          "end": 514.92
+        },
+        {
+          "seg_id": "s05_p27",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 515.328,
+          "end": 521.928
+        },
+        {
+          "seg_id": "s05_p28",
+          "chapter_idx": 5,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 522.336,
+          "end": 551.88
+        },
+        {
+          "seg_id": "s05_p29",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 552.288,
+          "end": 568.608
+        },
+        {
+          "seg_id": "s05_p30",
+          "chapter_idx": 5,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 568.896,
+          "end": 592.128
+        },
+        {
+          "seg_id": "s05_p31",
+          "chapter_idx": 5,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 592.536,
+          "end": 595.248
+        }
+      ],
+      "plan_sha256": "6c40e015dafc802e52b395833f4abec7045d403d00245ba776c1c04e5906fbad"
+    },
+    {
+      "chapter_idx": 6,
+      "title": "超级智能更像我们的后代，还是入侵者？",
+      "file": "ch_06.mp3",
+      "duration": 468.816,
+      "size_bytes": 2812896,
+      "sha256": "2a29172632166d0d4d8aea20e2d227d026112191a85d121f9e4e8655501624f9",
+      "segments": [
+        {
+          "seg_id": "s06_p01",
+          "chapter_idx": 6,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 5.4
+        },
+        {
+          "seg_id": "s06_p02",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 5.808,
+          "end": 22.68
+        },
+        {
+          "seg_id": "s06_p03",
+          "chapter_idx": 6,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 23.088,
+          "end": 37.44
+        },
+        {
+          "seg_id": "s06_p04",
+          "chapter_idx": 6,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 37.728,
+          "end": 55.176
+        },
+        {
+          "seg_id": "s06_p05",
+          "chapter_idx": 6,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 55.464,
+          "end": 68.28
+        },
+        {
+          "seg_id": "s06_p06",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 68.688,
+          "end": 74.328
+        },
+        {
+          "seg_id": "s06_p07",
+          "chapter_idx": 6,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 74.736,
+          "end": 91.704
+        },
+        {
+          "seg_id": "s06_p08",
+          "chapter_idx": 6,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 92.112,
+          "end": 119.544
+        },
+        {
+          "seg_id": "s06_p09",
+          "chapter_idx": 6,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 119.832,
+          "end": 141.456
+        },
+        {
+          "seg_id": "s06_p10",
+          "chapter_idx": 6,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 141.744,
+          "end": 161.832
+        },
+        {
+          "seg_id": "s06_p11",
+          "chapter_idx": 6,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 162.12,
+          "end": 186.36
+        },
+        {
+          "seg_id": "s06_p12",
+          "chapter_idx": 6,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 186.648,
+          "end": 204.648
+        },
+        {
+          "seg_id": "s06_p13",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 205.056,
+          "end": 216.672
+        },
+        {
+          "seg_id": "s06_p14",
+          "chapter_idx": 6,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 217.08,
+          "end": 221.4
+        },
+        {
+          "seg_id": "s06_p15",
+          "chapter_idx": 6,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 221.808,
+          "end": 225.264
+        },
+        {
+          "seg_id": "s06_p16",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 225.672,
+          "end": 236.856
+        },
+        {
+          "seg_id": "s06_p17",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 237.144,
+          "end": 254.256
+        },
+        {
+          "seg_id": "s06_p18",
+          "chapter_idx": 6,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 254.664,
+          "end": 271.488
+        },
+        {
+          "seg_id": "s06_p19",
+          "chapter_idx": 6,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 271.776,
+          "end": 291.744
+        },
+        {
+          "seg_id": "s06_p20",
+          "chapter_idx": 6,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 292.152,
+          "end": 296.952
+        },
+        {
+          "seg_id": "s06_p21",
+          "chapter_idx": 6,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 297.36,
+          "end": 300.672
+        },
+        {
+          "seg_id": "s06_p22",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 301.08,
+          "end": 316.656
+        },
+        {
+          "seg_id": "s06_p23",
+          "chapter_idx": 6,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 317.064,
+          "end": 319.368
+        },
+        {
+          "seg_id": "s06_p24",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 319.776,
+          "end": 337.248
+        },
+        {
+          "seg_id": "s06_p25",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 337.536,
+          "end": 355.8
+        },
+        {
+          "seg_id": "s06_p26",
+          "chapter_idx": 6,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 356.208,
+          "end": 379.032
+        },
+        {
+          "seg_id": "s06_p27",
+          "chapter_idx": 6,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 379.44,
+          "end": 398.424
+        },
+        {
+          "seg_id": "s06_p28",
+          "chapter_idx": 6,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 398.832,
+          "end": 413.784
+        },
+        {
+          "seg_id": "s06_p29",
+          "chapter_idx": 6,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 414.072,
+          "end": 434.568
+        },
+        {
+          "seg_id": "s06_p30",
+          "chapter_idx": 6,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 434.856,
+          "end": 449.712
+        },
+        {
+          "seg_id": "s06_p31",
+          "chapter_idx": 6,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 450.0,
+          "end": 468.816
+        }
+      ],
+      "plan_sha256": "06c415af7d004a9d648a95d07a14ae6039ed9b23a421d6dc8ab123ab61c1f726"
+    },
+    {
+      "chapter_idx": 7,
+      "title": "AI 自然而然就会在乎人类吗？",
+      "file": "ch_07.mp3",
+      "duration": 230.28,
+      "size_bytes": 1381680,
+      "sha256": "9da1a09f932a84e97ad0d1c60d26566ca0035eaa3941c1673b57f44556745784",
+      "segments": [
+        {
+          "seg_id": "s07_p01",
+          "chapter_idx": 7,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 4.536
+        },
+        {
+          "seg_id": "s07_p02",
+          "chapter_idx": 7,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 4.944,
+          "end": 20.424
+        },
+        {
+          "seg_id": "s07_p03",
+          "chapter_idx": 7,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 20.832,
+          "end": 41.424
+        },
+        {
+          "seg_id": "s07_p04",
+          "chapter_idx": 7,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 41.712,
+          "end": 61.776
+        },
+        {
+          "seg_id": "s07_p05",
+          "chapter_idx": 7,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 62.064,
+          "end": 79.704
+        },
+        {
+          "seg_id": "s07_p06",
+          "chapter_idx": 7,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 79.992,
+          "end": 102.648
+        },
+        {
+          "seg_id": "s07_p07",
+          "chapter_idx": 7,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 102.936,
+          "end": 120.024
+        },
+        {
+          "seg_id": "s07_p08",
+          "chapter_idx": 7,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 120.312,
+          "end": 133.92
+        },
+        {
+          "seg_id": "s07_p09",
+          "chapter_idx": 7,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 134.328,
+          "end": 137.184
+        },
+        {
+          "seg_id": "s07_p10",
+          "chapter_idx": 7,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 137.592,
+          "end": 149.784
+        },
+        {
+          "seg_id": "s07_p11",
+          "chapter_idx": 7,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 150.192,
+          "end": 156.912
+        },
+        {
+          "seg_id": "s07_p12",
+          "chapter_idx": 7,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 157.32,
+          "end": 159.264
+        },
+        {
+          "seg_id": "s07_p13",
+          "chapter_idx": 7,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 159.672,
+          "end": 169.896
+        },
+        {
+          "seg_id": "s07_p14",
+          "chapter_idx": 7,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 170.304,
+          "end": 173.64
+        },
+        {
+          "seg_id": "s07_p15",
+          "chapter_idx": 7,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 174.048,
+          "end": 177.288
+        },
+        {
+          "seg_id": "s07_p16",
+          "chapter_idx": 7,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 177.696,
+          "end": 201.936
+        },
+        {
+          "seg_id": "s07_p17",
+          "chapter_idx": 7,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 202.224,
+          "end": 230.28
+        }
+      ],
+      "plan_sha256": "175bc4bf35a96c3affd5e2d1f64d4ad64a367955aa6fec3c72095297cea48221"
+    },
+    {
+      "chapter_idx": 8,
+      "title": "AI 越强大，就会越不友善吗？",
+      "file": "ch_08.mp3",
+      "duration": 406.224,
+      "size_bytes": 2437344,
+      "sha256": "df2525605a481b475fa36f7ed7ad621786de7869fd16c00ea1b0bd3c421840f1",
+      "segments": [
+        {
+          "seg_id": "s08_p01",
+          "chapter_idx": 8,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 4.536
+        },
+        {
+          "seg_id": "s08_p02",
+          "chapter_idx": 8,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 4.944,
+          "end": 25.392
+        },
+        {
+          "seg_id": "s08_p03",
+          "chapter_idx": 8,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 25.8,
+          "end": 40.848
+        },
+        {
+          "seg_id": "s08_p04",
+          "chapter_idx": 8,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 41.136,
+          "end": 63.648
+        },
+        {
+          "seg_id": "s08_p05",
+          "chapter_idx": 8,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 64.056,
+          "end": 72.336
+        },
+        {
+          "seg_id": "s08_p06",
+          "chapter_idx": 8,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 72.744,
+          "end": 110.064
+        },
+        {
+          "seg_id": "s08_p07",
+          "chapter_idx": 8,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 110.352,
+          "end": 142.32
+        },
+        {
+          "seg_id": "s08_p08",
+          "chapter_idx": 8,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 142.608,
+          "end": 163.128
+        },
+        {
+          "seg_id": "s08_p09",
+          "chapter_idx": 8,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 163.416,
+          "end": 196.632
+        },
+        {
+          "seg_id": "s08_p10",
+          "chapter_idx": 8,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 196.92,
+          "end": 214.728
+        },
+        {
+          "seg_id": "s08_p11",
+          "chapter_idx": 8,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 215.016,
+          "end": 230.04
+        },
+        {
+          "seg_id": "s08_p12",
+          "chapter_idx": 8,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 230.448,
+          "end": 251.928
+        },
+        {
+          "seg_id": "s08_p13",
+          "chapter_idx": 8,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 252.216,
+          "end": 269.064
+        },
+        {
+          "seg_id": "s08_p14",
+          "chapter_idx": 8,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 269.352,
+          "end": 276.432
+        },
+        {
+          "seg_id": "s08_p15",
+          "chapter_idx": 8,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 276.84,
+          "end": 298.416
+        },
+        {
+          "seg_id": "s08_p16",
+          "chapter_idx": 8,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 298.704,
+          "end": 316.992
+        },
+        {
+          "seg_id": "s08_p17",
+          "chapter_idx": 8,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 317.28,
+          "end": 329.184
+        },
+        {
+          "seg_id": "s08_p18",
+          "chapter_idx": 8,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 329.472,
+          "end": 346.416
+        },
+        {
+          "seg_id": "s08_p19",
+          "chapter_idx": 8,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 346.824,
+          "end": 375.36
+        },
+        {
+          "seg_id": "s08_p20",
+          "chapter_idx": 8,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 375.648,
+          "end": 395.88
+        },
+        {
+          "seg_id": "s08_p21",
+          "chapter_idx": 8,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 396.168,
+          "end": 406.224
+        }
+      ],
+      "plan_sha256": "fd94adf5fd71456409aeb82f0719f110c01292fa58edfc26dc01786fd1bca52b"
+    },
+    {
+      "chapter_idx": 9,
+      "title": "人们不愿承认，AI 已经这么强了",
+      "file": "ch_09.mp3",
+      "duration": 454.992,
+      "size_bytes": 2729952,
+      "sha256": "8a06468bfb1cf84d122403e00f39627e2dfda681f941efc9c7591cde9cd4df09",
+      "segments": [
+        {
+          "seg_id": "s09_p01",
+          "chapter_idx": 9,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 4.872
+        },
+        {
+          "seg_id": "s09_p02",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 5.28,
+          "end": 15.024
+        },
+        {
+          "seg_id": "s09_p03",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 15.312,
+          "end": 39.6
+        },
+        {
+          "seg_id": "s09_p04",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 39.888,
+          "end": 72.36
+        },
+        {
+          "seg_id": "s09_p05",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 72.648,
+          "end": 100.296
+        },
+        {
+          "seg_id": "s09_p06",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 100.584,
+          "end": 112.632
+        },
+        {
+          "seg_id": "s09_p07",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 113.04,
+          "end": 128.352
+        },
+        {
+          "seg_id": "s09_p08",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 128.76,
+          "end": 149.088
+        },
+        {
+          "seg_id": "s09_p09",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 149.376,
+          "end": 160.68
+        },
+        {
+          "seg_id": "s09_p10",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 160.968,
+          "end": 181.392
+        },
+        {
+          "seg_id": "s09_p11",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 181.68,
+          "end": 185.64
+        },
+        {
+          "seg_id": "s09_p12",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 185.928,
+          "end": 196.416
+        },
+        {
+          "seg_id": "s09_p13",
+          "chapter_idx": 9,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 196.824,
+          "end": 205.92
+        },
+        {
+          "seg_id": "s09_p14",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 206.328,
+          "end": 220.416
+        },
+        {
+          "seg_id": "s09_p15",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 220.704,
+          "end": 240.84
+        },
+        {
+          "seg_id": "s09_p16",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 241.128,
+          "end": 262.056
+        },
+        {
+          "seg_id": "s09_p17",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 262.344,
+          "end": 270.384
+        },
+        {
+          "seg_id": "s09_p18",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 270.792,
+          "end": 283.32
+        },
+        {
+          "seg_id": "s09_p19",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 283.608,
+          "end": 300.096
+        },
+        {
+          "seg_id": "s09_p20",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 300.384,
+          "end": 322.608
+        },
+        {
+          "seg_id": "s09_p21",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 322.896,
+          "end": 350.016
+        },
+        {
+          "seg_id": "s09_p22",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 350.304,
+          "end": 366.12
+        },
+        {
+          "seg_id": "s09_p23",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 366.408,
+          "end": 385.272
+        },
+        {
+          "seg_id": "s09_p24",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 385.68,
+          "end": 402.216
+        },
+        {
+          "seg_id": "s09_p25",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 402.504,
+          "end": 422.616
+        },
+        {
+          "seg_id": "s09_p26",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 422.904,
+          "end": 437.352
+        },
+        {
+          "seg_id": "s09_p27",
+          "chapter_idx": 9,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 437.64,
+          "end": 454.992
+        }
+      ],
+      "plan_sha256": "ea9962cd0a2624aa4f334725d59fc77d738617ed81382001fa938b60ad7daa58"
+    },
+    {
+      "chapter_idx": 10,
+      "title": "对 2027 年的预测",
+      "file": "ch_10.mp3",
+      "duration": 780.312,
+      "size_bytes": 4681872,
+      "sha256": "c38b0133872a1e3975b6920b8506be74695fab51a8b6833d4966f34879ca3c3e",
+      "segments": [
+        {
+          "seg_id": "s10_p01",
+          "chapter_idx": 10,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 3.744
+        },
+        {
+          "seg_id": "s10_p02",
+          "chapter_idx": 10,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 4.152,
+          "end": 13.104
+        },
+        {
+          "seg_id": "s10_p03",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 13.512,
+          "end": 18.216
+        },
+        {
+          "seg_id": "s10_p04",
+          "chapter_idx": 10,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 18.624,
+          "end": 22.68
+        },
+        {
+          "seg_id": "s10_p05",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 23.088,
+          "end": 29.52
+        },
+        {
+          "seg_id": "s10_p06",
+          "chapter_idx": 10,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 29.928,
+          "end": 41.664
+        },
+        {
+          "seg_id": "s10_p07",
+          "chapter_idx": 10,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 41.952,
+          "end": 66.456
+        },
+        {
+          "seg_id": "s10_p08",
+          "chapter_idx": 10,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 66.744,
+          "end": 92.832
+        },
+        {
+          "seg_id": "s10_p09",
+          "chapter_idx": 10,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 93.24,
+          "end": 114.072
+        },
+        {
+          "seg_id": "s10_p10",
+          "chapter_idx": 10,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 114.36,
+          "end": 140.904
+        },
+        {
+          "seg_id": "s10_p11",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 141.312,
+          "end": 156.144
+        },
+        {
+          "seg_id": "s10_p12",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 156.432,
+          "end": 175.032
+        },
+        {
+          "seg_id": "s10_p13",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 175.32,
+          "end": 195.792
+        },
+        {
+          "seg_id": "s10_p14",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 196.08,
+          "end": 211.464
+        },
+        {
+          "seg_id": "s10_p15",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 211.752,
+          "end": 224.088
+        },
+        {
+          "seg_id": "s10_p16",
+          "chapter_idx": 10,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 224.496,
+          "end": 229.032
+        },
+        {
+          "seg_id": "s10_p17",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 229.44,
+          "end": 232.056
+        },
+        {
+          "seg_id": "s10_p18",
+          "chapter_idx": 10,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 232.464,
+          "end": 239.472
+        },
+        {
+          "seg_id": "s10_p19",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 239.88,
+          "end": 242.88
+        },
+        {
+          "seg_id": "s10_p20",
+          "chapter_idx": 10,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 243.288,
+          "end": 246.696
+        },
+        {
+          "seg_id": "s10_p21",
+          "chapter_idx": 10,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 247.104,
+          "end": 256.632
+        },
+        {
+          "seg_id": "s10_p22",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 257.04,
+          "end": 275.52
+        },
+        {
+          "seg_id": "s10_p23",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 275.808,
+          "end": 294.432
+        },
+        {
+          "seg_id": "s10_p24",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 294.72,
+          "end": 318.6
+        },
+        {
+          "seg_id": "s10_p25",
+          "chapter_idx": 10,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 319.008,
+          "end": 339.432
+        },
+        {
+          "seg_id": "s10_p26",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 339.84,
+          "end": 361.272
+        },
+        {
+          "seg_id": "s10_p27",
+          "chapter_idx": 10,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 361.68,
+          "end": 389.088
+        },
+        {
+          "seg_id": "s10_p28",
+          "chapter_idx": 10,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 389.376,
+          "end": 406.656
+        },
+        {
+          "seg_id": "s10_p29",
+          "chapter_idx": 10,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 406.944,
+          "end": 427.152
+        },
+        {
+          "seg_id": "s10_p30",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 427.56,
+          "end": 448.2
+        },
+        {
+          "seg_id": "s10_p31",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 448.488,
+          "end": 463.344
+        },
+        {
+          "seg_id": "s10_p32",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 463.632,
+          "end": 482.328
+        },
+        {
+          "seg_id": "s10_p33",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 482.616,
+          "end": 500.328
+        },
+        {
+          "seg_id": "s10_p34",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 500.616,
+          "end": 508.368
+        },
+        {
+          "seg_id": "s10_p35",
+          "chapter_idx": 10,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 508.776,
+          "end": 525.24
+        },
+        {
+          "seg_id": "s10_p36",
+          "chapter_idx": 10,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 525.528,
+          "end": 548.208
+        },
+        {
+          "seg_id": "s10_p37",
+          "chapter_idx": 10,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 548.496,
+          "end": 560.184
+        },
+        {
+          "seg_id": "s10_p38",
+          "chapter_idx": 10,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 560.472,
+          "end": 571.704
+        },
+        {
+          "seg_id": "s10_p39",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 572.112,
+          "end": 580.992
+        },
+        {
+          "seg_id": "s10_p40",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 581.28,
+          "end": 594.864
+        },
+        {
+          "seg_id": "s10_p41",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 595.152,
+          "end": 608.496
+        },
+        {
+          "seg_id": "s10_p42",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 608.784,
+          "end": 624.768
+        },
+        {
+          "seg_id": "s10_p43",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 625.056,
+          "end": 640.68
+        },
+        {
+          "seg_id": "s10_p44",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 640.968,
+          "end": 662.976
+        },
+        {
+          "seg_id": "s10_p45",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 663.264,
+          "end": 680.784
+        },
+        {
+          "seg_id": "s10_p46",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 681.072,
+          "end": 700.176
+        },
+        {
+          "seg_id": "s10_p47",
+          "chapter_idx": 10,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 700.584,
+          "end": 721.416
+        },
+        {
+          "seg_id": "s10_p48",
+          "chapter_idx": 10,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 721.704,
+          "end": 732.936
+        },
+        {
+          "seg_id": "s10_p49",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 733.344,
+          "end": 750.744
+        },
+        {
+          "seg_id": "s10_p50",
+          "chapter_idx": 10,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 751.032,
+          "end": 780.312
+        }
+      ],
+      "plan_sha256": "45232411f16df56b1446fd20b132d917d4ce2c5f56e474e96006aac37e1ab9cc"
+    },
+    {
+      "chapter_idx": 11,
+      "title": "AI 研究的成果究竟能不能验证？",
+      "file": "ch_11.mp3",
+      "duration": 706.968,
+      "size_bytes": 4241808,
+      "sha256": "96ead97e93f4b89850db1c9e707099c6a7373dc5803fbfa023b854777d9845b2",
+      "segments": [
+        {
+          "seg_id": "s11_p01",
+          "chapter_idx": 11,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 4.944
+        },
+        {
+          "seg_id": "s11_p02",
+          "chapter_idx": 11,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 5.352,
+          "end": 36.984
+        },
+        {
+          "seg_id": "s11_p03",
+          "chapter_idx": 11,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 37.272,
+          "end": 61.32
+        },
+        {
+          "seg_id": "s11_p04",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 61.728,
+          "end": 71.856
+        },
+        {
+          "seg_id": "s11_p05",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 72.144,
+          "end": 89.976
+        },
+        {
+          "seg_id": "s11_p06",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 90.264,
+          "end": 110.04
+        },
+        {
+          "seg_id": "s11_p07",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 110.328,
+          "end": 128.568
+        },
+        {
+          "seg_id": "s11_p08",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 128.856,
+          "end": 155.76
+        },
+        {
+          "seg_id": "s11_p09",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 156.048,
+          "end": 177.816
+        },
+        {
+          "seg_id": "s11_p10",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 178.104,
+          "end": 208.896
+        },
+        {
+          "seg_id": "s11_p11",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 209.184,
+          "end": 227.928
+        },
+        {
+          "seg_id": "s11_p12",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 228.216,
+          "end": 247.68
+        },
+        {
+          "seg_id": "s11_p13",
+          "chapter_idx": 11,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 248.088,
+          "end": 278.808
+        },
+        {
+          "seg_id": "s11_p14",
+          "chapter_idx": 11,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 279.096,
+          "end": 290.664
+        },
+        {
+          "seg_id": "s11_p15",
+          "chapter_idx": 11,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 290.952,
+          "end": 319.776
+        },
+        {
+          "seg_id": "s11_p16",
+          "chapter_idx": 11,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 320.064,
+          "end": 329.184
+        },
+        {
+          "seg_id": "s11_p17",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 329.592,
+          "end": 340.464
+        },
+        {
+          "seg_id": "s11_p18",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 340.752,
+          "end": 365.856
+        },
+        {
+          "seg_id": "s11_p19",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 366.144,
+          "end": 389.232
+        },
+        {
+          "seg_id": "s11_p20",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 389.52,
+          "end": 413.184
+        },
+        {
+          "seg_id": "s11_p21",
+          "chapter_idx": 11,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 413.592,
+          "end": 419.64
+        },
+        {
+          "seg_id": "s11_p22",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 420.048,
+          "end": 432.12
+        },
+        {
+          "seg_id": "s11_p23",
+          "chapter_idx": 11,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 432.528,
+          "end": 437.304
+        },
+        {
+          "seg_id": "s11_p24",
+          "chapter_idx": 11,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 437.712,
+          "end": 444.048
+        },
+        {
+          "seg_id": "s11_p25",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 444.456,
+          "end": 463.608
+        },
+        {
+          "seg_id": "s11_p26",
+          "chapter_idx": 11,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 464.016,
+          "end": 482.16
+        },
+        {
+          "seg_id": "s11_p27",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 482.568,
+          "end": 499.896
+        },
+        {
+          "seg_id": "s11_p28",
+          "chapter_idx": 11,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 500.304,
+          "end": 505.776
+        },
+        {
+          "seg_id": "s11_p29",
+          "chapter_idx": 11,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 506.184,
+          "end": 511.632
+        },
+        {
+          "seg_id": "s11_p30",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 512.04,
+          "end": 527.88
+        },
+        {
+          "seg_id": "s11_p31",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 528.168,
+          "end": 548.424
+        },
+        {
+          "seg_id": "s11_p32",
+          "chapter_idx": 11,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 548.832,
+          "end": 550.776
+        },
+        {
+          "seg_id": "s11_p33",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 551.184,
+          "end": 581.736
+        },
+        {
+          "seg_id": "s11_p34",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 582.024,
+          "end": 604.248
+        },
+        {
+          "seg_id": "s11_p35",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 604.536,
+          "end": 629.616
+        },
+        {
+          "seg_id": "s11_p36",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 629.904,
+          "end": 652.416
+        },
+        {
+          "seg_id": "s11_p37",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 652.704,
+          "end": 666.336
+        },
+        {
+          "seg_id": "s11_p38",
+          "chapter_idx": 11,
+          "speaker": "Ege Erdil",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 666.624,
+          "end": 691.416
+        },
+        {
+          "seg_id": "s11_p39",
+          "chapter_idx": 11,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 691.824,
+          "end": 704.688
+        },
+        {
+          "seg_id": "s11_p40",
+          "chapter_idx": 11,
+          "speaker": "Daniel Kokotajlo",
+          "voice": "zh-CN-YunjianNeural",
+          "start": 705.096,
+          "end": 706.968
+        }
+      ],
+      "plan_sha256": "2bac06b68e85cb6f38076d7d32a7c52a5f81411b33b1191d93885dee826aa291"
+    }
+  ]
+}
