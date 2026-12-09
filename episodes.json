@@ -14,5 +14,31 @@
       "Daniel Kokotajlo"
     ],
     "summary": "如果把 AI 的能力停在今天这个水平，让更多人用上它，我们能不能在下一次飞跃之前，想清楚自己要什么？"
+  },
+  {
+    "slug": "intel-tour",
+    "title": "2045 年的计算机芯片会是什么样子？——探访英特尔晶圆厂",
+    "subtitle": "我花了两天参观英特尔最先进的晶圆厂，和技术负责人交谈，想弄明白未来的芯片会是什么样。——Dwarkesh Patel，节目简介",
+    "date": "2026-10-22",
+    "source": "Dwarkesh Podcast",
+    "word_count": 16415,
+    "duration": 4301.664,
+    "chapter_count": 15,
+    "audio_chapters": 16,
+    "guests": [
+      "Gary Dickerson",
+      "Peter Wennink",
+      "CNBC",
+      "Chris Auth",
+      "Vivek Arya",
+      "Yahoo Finance",
+      "Kevin Fischer",
+      "Jack Kavalieros",
+      "Video narrator",
+      "Tyler Osborn",
+      "Pushkar Ranade",
+      "Elon Musk"
+    ],
+    "summary": "既然实验室里已经能把两个晶体管上下叠起来，让它们正常工作，为什么还可能要等十年才能用在手机里？"
   }
 ]
