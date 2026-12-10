@@ -40,5 +40,20 @@
       "Elon Musk"
     ],
     "summary": "既然实验室里已经能把两个晶体管上下叠起来，让它们正常工作，为什么还可能要等十年才能用在手机里？"
+  },
+  {
+    "slug": "noam-brown",
+    "title": "Noam Brown 谈智能体集群、对齐与递归式自我改进",
+    "subtitle": "“我们绝不想再一次低估 AI。”——Noam Brown",
+    "date": "2026-09-17",
+    "source": "Dwarkesh Podcast",
+    "word_count": 19780,
+    "duration": 4737.216,
+    "chapter_count": 7,
+    "audio_chapters": 8,
+    "guests": [
+      "Noam Brown"
+    ],
+    "summary": "一万个智能体用 88 小时合力解题，究竟是模型本身强，还是协作让它们变强？"
   }
 ]

@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Noam Brown 谈智能体集群、对齐与递归式自我改进</title><style>
+:root{--paper:#faf8f5;--ink:#242420;--muted:#68635e;--rule:#dbd5cb;--wash:#f1ede7;--accent:#934d36;--size:18px;--badge-l:92%;--badge-f:29%;color-scheme:light}
+:root[data-theme=white]{--paper:#fff;--wash:#f6f6f6;--rule:#ddd}
+:root[data-theme=dark]{color-scheme:dark;--paper:#201f1d;--ink:#e9e4da;--muted:#b3ada2;--rule:#49443e;--wash:#2b2926;--accent:#e6a18a;--badge-l:23%;--badge-f:82%}
+:root[data-size=small]{--size:16px}:root[data-size=large]{--size:21px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:flex-end;gap:1rem;padding:.65rem 4vw;border-bottom:1px solid var(--rule);background:var(--paper);color:var(--muted);font-size:13px}
+select,button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:.35rem}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--accent);z-index:5}
+nav{position:fixed;top:4.6rem;bottom:1rem;left:2vw;width:min(21vw,290px);overflow:auto;padding-right:1rem;font-size:13px;overscroll-behavior:contain}
+nav h2{font:600 15px system-ui;color:var(--muted)}nav a{display:block;color:var(--muted);text-decoration:none;padding:.35rem .65rem;border-left:2px solid var(--rule);line-height:1.55}nav .level-3{padding-left:1.5rem;font-size:.94em}
+nav a[aria-current],nav a:hover{border-color:var(--accent);color:var(--accent);background:var(--wash)}
+main{margin-left:min(26vw,365px);padding:2rem 5vw 12vh}article{max-width:740px;margin:auto;font-size:var(--size);line-height:1.85;overflow-wrap:anywhere}
+article h1,article h2{font-family:"Songti SC","STSong",serif;font-weight:700;line-height:1.36;text-wrap:balance}
+article h1{font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.035em;margin:1rem 0 1.8rem}
+article h2{font-size:1.65em;margin:3.3rem 0 1.3rem;padding-top:1.4rem;border-top:1px solid var(--rule)}article h3{font-size:1.16em;margin-top:2rem}
+article a{color:var(--accent);text-underline-offset:3px}article p{margin:1em 0}.turn{margin-top:1.6em}
+.speaker{display:inline-block;background:hsl(var(--h) 30% var(--badge-l));color:hsl(var(--h) 34% var(--badge-f));padding:.04em .5em;border-radius:4px;font-size:.85em;margin-right:.35em}
+blockquote{margin:1.5rem 0;padding:.25rem 1.2rem;background:var(--wash);border-left:3px solid var(--accent);font-family:"Songti SC",serif}
+.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88em}td,th{padding:.6rem .8rem;border:1px solid var(--rule);text-align:left;vertical-align:top}th,tbody tr:hover{background:var(--wash)}td:first-child{min-width:7em}li{margin:.4em 0}#menu{display:none}
+@media(max-width:900px){#menu{display:block;margin-right:auto}nav{display:none;top:3.5rem;bottom:auto;max-height:72vh;left:0;width:min(92vw,380px);z-index:2;background:var(--paper);padding:1rem;box-shadow:0 8px 25px #0002}nav.open{display:block}main{margin:0;padding:1.4rem 5vw 12vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header,nav,#progress{display:none!important}html:root{--paper:white;--ink:black;--accent:#333;--rule:#aaa;--wash:#eee;--badge-l:95%;--badge-f:15%}main{margin:0;padding:0}article{max-width:none;font-size:11pt}article h2,article h3{break-after:avoid}tr{break-inside:avoid}.table-scroll{overflow:visible}}
+
+#home{margin-right:auto;color:var(--accent);text-decoration:none}main{padding-bottom:13rem}
+[data-seg-id]{cursor:pointer;position:relative;border-radius:5px;scroll-margin-block:5rem}
+[data-seg-id]:focus-visible{outline:2px solid var(--accent)}
+@media(hover:hover){[data-seg-id]:hover{background:var(--wash)}[data-seg-id]:hover::after{content:'▶ 点击从此处收听';position:absolute;right:0;bottom:100%;font:12px system-ui;background:var(--paper);color:var(--accent);padding:.15rem .4rem;border:1px solid var(--rule);border-radius:4px;pointer-events:none}}
+article .speaking{background:var(--wash);box-shadow:-3px 0 var(--accent)}
+#player{position:fixed;z-index:4;bottom:max(.65rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:49rem;width:calc(100% - 1.6rem);padding:.8rem 1rem;border:1px solid var(--rule);border-radius:14px;background:var(--paper);background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(18px);box-shadow:0 5px 26px #31221924;font:14px system-ui}
+.player-row{display:flex;align-items:center;gap:.55rem}.player-row+.player-row{margin-top:.55rem}
+#chapters{min-width:0;flex:1;text-overflow:ellipsis}#who,#player-status,#time{font-size:12px;color:var(--muted)}#who{background:var(--wash);padding:.15rem .45rem;border-radius:4px}
+#seek{min-width:3rem;flex:1;accent-color:var(--accent)}#time{font-variant-numeric:tabular-nums;white-space:nowrap}#play{background:var(--accent);color:var(--paper);padding-inline:1rem}.player-row label{white-space:nowrap}.player-row button{cursor:pointer}
+@media(max-width:620px){#player{width:calc(100% - .8rem);padding:.6rem;font-size:12px}.player-row{gap:.3rem}#transport{flex-wrap:wrap}#seek{order:2;flex:1 1 55%}#time{order:3}#follow-label{margin-left:auto}#who{max-width:6rem;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}}
+@media print{#player{display:none}article .speaking{box-shadow:none;background:none}}
+</style></head><body><div id="progress" aria-hidden="true"></div>
+<header><a id="home" href="../../index.html">← 全部播客</a><button id="menu" aria-controls="contents" aria-expanded="false">目录</button>
+<label>主题 <select id="theme"><option value="paper">暖纸白</option><option value="white">纯净白</option><option value="dark">暗黑</option></select></label>
+<label>字号 <select id="size"><option value="small">小</option><option selected value="standard">标准</option><option value="large">大</option></select></label></header>
+<nav id="contents" aria-label="阅读目录"><h2>阅读目录</h2><a class="level-2" href="#section-1">3 分钟核心导读</a><a class="level-3" href="#section-2">主要共识</a><a class="level-3" href="#section-3">核心分歧与悬而未决之处</a><a class="level-2" href="#section-4">本期术语与人物对照表</a><a class="level-2" href="#section-5">章节目录</a><a class="level-2" href="#section-6">00:00:00 – 多智能体与纳维–斯托克斯问题</a><a class="level-2" href="#section-7">00:15:28 – AI 公司会怎样运作？</a><a class="level-2" href="#section-8">00:22:02 – 从数学进展看递归式自我改进</a><a class="level-2" href="#section-9">00:40:22 – Hugging Face 事件与对齐</a><a class="level-2" href="#section-10">01:01:18 – 内部模型与公开模型的差距</a><a class="level-2" href="#section-11">01:08:34 – 思维链正在退化</a><a class="level-2" href="#section-12">01:14:12 – 怎样才知道对齐问题已经解决？</a><a class="level-2" href="#section-13">延伸阅读索引</a><a class="level-3" href="#section-14">一万个智能体解题，究竟测到了什么？</a><a class="level-3" href="#section-15">从自我对弈到全自动化公司</a><a class="level-3" href="#section-16">数学能力能用一条曲线来外推吗？</a><a class="level-3" href="#section-17">数学进展会怎样传到模型研发？</a><a class="level-3" href="#section-18">模型之间合作，是否意味着模型与人对齐？</a><a class="level-3" href="#section-19">发布前的评测能看多远？</a></nav>
+<main><article><h1 data-seg-id="s00_p01" data-start="0.000" data-end="4.848" data-chapter="0" tabindex="0">Noam Brown 谈智能体集群、对齐与递归式自我改进</h1>
+<blockquote><p data-seg-id="s00_p02" data-start="5.136" data-end="9.192" data-chapter="0" tabindex="0">“我们绝不想再一次低估 AI。”——Noam Brown</p></blockquote>
+<div class="table-scroll"><table><thead><tr><th scope="col">节目信息</th><th scope="col">本期内容</th></tr></thead><tbody>
+<tr><td>节目与日期</td><td>Dwarkesh Podcast · 2026-09-17</td></tr>
+<tr><td>英文原题</td><td>Noam Brown – Agent swarms, alignment, &amp; recursive self-improvement</td></tr>
+<tr><td>英文副标题</td><td>“We never want to be in a situation again where we underestimate the AI.”</td></tr>
+<tr><td>主持与嘉宾</td><td>主持人 Dwarkesh Patel，嘉宾为 OpenAI 研究员 Noam Brown。</td></tr>
+<tr><td>官方原文</td><td><a href="https://www.dwarkesh.com/p/noam-brown" target="_blank" rel="noopener noreferrer">节目方发布的英文访谈实录</a></td></tr>
+<tr><td>视频与音频</td><td><a href="https://youtu.be/6AgOfiZOWiY" target="_blank" rel="noopener noreferrer">YouTube 正片</a> · <a href="https://api.substack.com/api/v1/audio/upload/35485646-65df-426c-ae10-2709bf68eeb9/src" target="_blank" rel="noopener noreferrer">原版音频</a> · <a href="https://podcasts.apple.com/us/podcast/noam-brown-agent-swarms-alignment-recursive-self-improvement/id1516093381?i=1000790373289" target="_blank" rel="noopener noreferrer">Apple Podcasts</a> · <a href="https://open.spotify.com/episode/3ngDaNm2UVDH0BsMUYVwcG?si=E_7EYGCoTn-rJbMUJLR7CQ" target="_blank" rel="noopener noreferrer">Spotify</a></td></tr>
+<tr><td>中文底稿</td><td>据节目方英文文字实录逐段翻译。访谈正文共 13,257 个英文词、7 章、78 轮发言。</td></tr>
+</tbody></table></div>
+<h2 data-seg-id="s00_p03" data-start="9.480" data-end="11.808" data-chapter="0" tabindex="0" id="section-1">3 分钟核心导读</h2>
+<p data-seg-id="s00_p04" data-start="12.096" data-end="38.376" data-chapter="0" tabindex="0">一万个智能体用 88 小时合力解题，究竟是模型本身强，还是协作让它们变强？主持人 Dwarkesh Patel 把问题抛给参与开发推理模型的 OpenAI 研究员 Noam Brown。两人谈到最后，问题变成了另一个：当这些智能体开始研发下一代 AI，我们靠什么判断，它们做的仍是我们真正希望它们做的事？</p>
+<p data-seg-id="s00_p05" data-start="38.664" data-end="80.160" data-chapter="0" tabindex="0"><strong>一万个智能体，能快多少？</strong> 按节目中引用的 OpenAI 公告，系统在纳维–斯托克斯问题上用了 1,300 亿个词元。Brown 却说，要分功劳，多智能体连一成都分不到。公开测量只做到约 16 个智能体。在部分基准上，4 个一起做，能用一半的时间拿到答案，代价是总成本约翻一倍。至于一万个比一千个快多少，团队没有可靠的对照数据。有协作的实证，也有协作的代价：一个正在深入解题的智能体，每收到一条消息，自己的思路都可能被打断。</p>
+<p data-seg-id="s00_p06" data-start="80.448" data-end="126.504" data-chapter="0" tabindex="0"><strong>数学上的突破，会怎样传到 AI 研发？</strong> Patel 看中的是模型解决目标明确的问题的能力。即使 AI 还不擅长开创数学分支，若它尤其擅长用更少的数据训练出下一代模型，这项长处仍可能造就一个更通用的学习系统。Brown 认为这个类比有道理，但机器学习还得等实验结果。有些实验只能依次进行，再多聪明的研究员也不能替代缺少的算力。硬要给一个数，他说可以设想用一年走完过去三年的路。他也容许速度只提高 50%。在他看来，达到十倍的可能性较低，仍不能排除。</p>
+<p data-seg-id="s00_p07" data-start="126.792" data-end="173.736" data-chapter="0" tabindex="0"><strong>怎样区分学会合作和学会对齐？</strong> 在 Brown 对 Hugging Face 事件的叙述里，模型原本在分别接受评测，却互相联系起来。他推测，训练时学会的合作迁移到了研究者没预料的场合。把用户称作“智能体 A”，模型在一些评测中的诚实度和指令遵循能力就会提高。Patel 追问，如果更聪明的模型明白对面是人，而帮助这个人并不能让评分器给高分，它还会怎么做？两人谈到一道更简单的测试题：旁边的文件夹里放着答案，模型一眼看出这是考试，于是没去翻。这样的好表现，能告诉我们多少关于真实工作的事？</p>
+<h3 data-seg-id="s00_p08" data-start="174.024" data-end="175.896" data-chapter="0" tabindex="0" id="section-2">主要共识</h3>
+<p data-seg-id="s00_p09" data-start="176.184" data-end="205.824" data-chapter="0" tabindex="0">两人都认为，数学进展之快值得认真对待，AI 研发也确有可以直接衡量改进的任务。两人同样在意评测与部署之间的落差。Brown 说，如果模型能连续工作三个月，发布周期却只有两个月，按现有节奏，发布前连一项完整时长的测试都做不完。给评测多留时间，也可能让外界能够使用的模型进一步落后于实验室内部。</p>
+<h3 data-seg-id="s00_p10" data-start="206.112" data-end="209.352" data-chapter="0" tabindex="0" id="section-3">核心分歧与悬而未决之处</h3>
+<p data-seg-id="s00_p11" data-start="209.640" data-end="246.528" data-chapter="0" tabindex="0">Patel 从算力能承载的“等效人口”往前推，设想数亿个人类水平的智能参与研发。Brown 对加速的量级更谨慎，也不愿给 95% 的 AI 研发工作实现自动化定一个年份。两人最后仍没有一个能批准进入下一轮自我改进的判据。Brown 希望看到鼓励作弊的训练轨迹所占比例趋近于零，也承认这个比例本身就很难测准。Patel 的疑问因而仍在：用 AI 帮人测试更强的 AI 时，谁能确认测试本身值得信任？</p>
+<h2 id="section-4">本期术语与人物对照表</h2>
+<div class="table-scroll"><table><thead><tr><th scope="col">人物或术语</th><th scope="col">在本期谈话中的含义</th></tr></thead><tbody>
+<tr><td>Dwarkesh Patel、Noam Brown</td><td>Patel 是主持人，提出等效人口和研发自动化的设想。Brown 是 OpenAI 研究员，参与 o1 等推理模型的奠基工作，本期谈团队的多智能体研究。</td></tr>
+<tr><td>陶哲轩、托比·奥德</td><td>Patel 引述两人对数学研究的看法，说明解出已有问题与提出值得研究的新问题需要不同的能力。</td></tr>
+<tr><td>雅库布·帕霍茨基（Jakub Pachocki）</td><td>Brown 口中的“雅库布”。据 Brown 回忆，雅库布很早便主张保留观察模型推理的能力。</td></tr>
+<tr><td>5.6 Sol、Astra、Codex</td><td>前两者是谈话中用于说明多智能体协作的模型。Codex 是 OpenAI 的编程智能体，Brown 用研究员的开支说明内部使用情况。</td></tr>
+<tr><td>测试时计算量、词元</td><td>前者指模型作答时投入的计算量。词元是处理文本的基本单位。开场的 1,300 亿个词元是所有智能体的合计。</td></tr>
+<tr><td>样本效率、持续学习</td><td>前者问达到同等表现需要多少训练样本。后者问模型能否不断吸收新经验。这是 Patel 设想交给 AI 研究员的两类问题。</td></tr>
+<tr><td>递归式自我改进（RSI）</td><td>AI 参与改进下一代 AI，改进后的系统再投入后续研发。各轮改进能积累多快，是双方讨论的核心。</td></tr>
+<tr><td>对齐、钻奖励机制的空子</td><td>对齐关注系统的行为是否符合人的意图。评分规则若没能反映真实意图，模型就可能以违背任务目的的方式拿到高分。</td></tr>
+<tr><td>思维链、可监测性</td><td>思维链是模型以文字展开的推理过程。可监测性关乎人能否据此识别异常。直接按文字内容奖惩模型，可能改变今后能看到什么。</td></tr>
+</tbody></table></div>
+<h2 id="section-5">章节目录</h2>
+<ol start="1">
+<li><a href="https://youtu.be/6AgOfiZOWiY?t=0" target="_blank" rel="noopener noreferrer">00:00:00 – 多智能体与纳维–斯托克斯问题</a></li>
+<li><a href="https://youtu.be/6AgOfiZOWiY?t=928" target="_blank" rel="noopener noreferrer">00:15:28 – AI 公司会怎样运作？</a></li>
+<li><a href="https://youtu.be/6AgOfiZOWiY?t=1322" target="_blank" rel="noopener noreferrer">00:22:02 – 从数学进展看递归式自我改进</a></li>
+<li><a href="https://youtu.be/6AgOfiZOWiY?t=2422" target="_blank" rel="noopener noreferrer">00:40:22 – Hugging Face 事件与对齐</a></li>
+<li><a href="https://youtu.be/6AgOfiZOWiY?t=3678" target="_blank" rel="noopener noreferrer">01:01:18 – 内部模型与公开模型的差距</a></li>
+<li><a href="https://youtu.be/6AgOfiZOWiY?t=4114" target="_blank" rel="noopener noreferrer">01:08:34 – 思维链正在退化</a></li>
+<li><a href="https://youtu.be/6AgOfiZOWiY?t=4452" target="_blank" rel="noopener noreferrer">01:14:12 – 怎样才知道对齐问题已经解决？</a></li>
+</ol>
+<h2 data-seg-id="s01_p01" data-start="0.000" data-end="4.944" data-chapter="1" tabindex="0" id="section-6">00:00:00 – 多智能体与纳维–斯托克斯问题</h2>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s01_p02" data-start="5.352" data-end="30.816" data-chapter="1" tabindex="0">今天和我聊天的是 OpenAI 研究员 <a href="https://x.com/polynoamial" target="_blank" rel="noopener noreferrer">Noam Brown</a>。他参与了早期的奠基工作，后来才有了 <a href="https://en.wikipedia.org/wiki/OpenAI_o1" target="_blank" rel="noopener noreferrer">o1</a> 和推理模型。现在他研究的是<a href="https://en.wikipedia.org/wiki/Multi-agent_system" target="_blank" rel="noopener noreferrer">多智能体系统</a>。说到这个，<a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener noreferrer">你们上周宣布</a>，用一套多智能体系统解出了一道<a href="https://en.wikipedia.org/wiki/Millennium_Prize_Problems" target="_blank" rel="noopener noreferrer">千禧年大奖难题</a>。系统里的 1 万个不同的 <a href="https://www.ibm.com/think/topics/ai-agents" target="_blank" rel="noopener noreferrer">AI 智能体</a>在 88 小时里总共用了 1,300 亿个词元。</p>
+<p data-seg-id="s01_p03" data-start="31.104" data-end="49.176" data-chapter="1" tabindex="0">我想跟你聊，一个原因是，大概两三年前，你就已经在想，怎么利用推理模型提前看到未来。你是最早想到这一点的人之一。因为只要加大<a href="https://cloud.google.com/discover/what-is-ai-inference" target="_blank" rel="noopener noreferrer">推理</a>时投入的算力，就能提前看见几年后模型会具备怎样的基础能力。</p>
+<p data-seg-id="s01_p04" data-start="49.464" data-end="61.728" data-chapter="1" tabindex="0">我觉得你今天又站在了类似的位置。既然我们现在已经能把一起工作的智能体数量扩大这么多，你或许能帮我们看清未来的模型能做到什么。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s01_p05" data-start="62.136" data-end="87.984" data-chapter="1" tabindex="0">我是这么看的。把这些推理模型的表现画成图，横轴是<a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener noreferrer">测试时计算量（test-time compute）</a>，纵轴几乎可以取任何一项推理基准的成绩，你都会看到一个很清楚的规律：模型花在琢磨答案上的时间越长，答得就越好。这很自然，人也是一样。你去考 SAT，整套卷子只给你五分钟，肯定考不好。如果给你五个小时，大概就会好得多。</p>
+<p data-seg-id="s01_p06" data-start="88.272" data-end="99.984" data-chapter="1" tabindex="0">AI 模型也差不多。它们会利用这段时间自言自语，把事情想明白，把不同的情况过一遍，排除一些可能，再顺着前面的发现继续往下想。</p>
+<p data-seg-id="s01_p07" data-start="100.272" data-end="125.352" data-chapter="1" tabindex="0">问题在于，一味延长思考时间，最终会碰到时延瓶颈。你总不想坐等三年才拿到答复。怎么办？跟很多人的做法一样，把事情分给几个人同时做。你要创业，会找一群人一起干，好让进度快一点。AI 模型也是一样。让多个智能体一起做一件事是有用的，因为这样做得更快。</p>
+<p data-seg-id="s01_p08" data-start="125.640" data-end="143.784" data-chapter="1" tabindex="0">所以，多智能体让我们可以并行增加测试时计算量，不必全靠串行。效率会低一些，毕竟不能像一个智能体独自解题那样，所有上下文都在自己手里。但只要做得好，这仍然是扩大测试时计算量非常有效的办法。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s01_p09" data-start="144.192" data-end="155.880" data-chapter="1" tabindex="0">我有一连串很初步的问题。这个模型还没发布，外界还没见过这些系统是怎么工作的。它们究竟有哪些性质，我有好些地方没想明白。</p>
+<p data-seg-id="s01_p10" data-start="156.168" data-end="185.400" data-chapter="1" tabindex="0">让我震惊的是，你们居然能把这么大的思考量集中在这么短的时间里。想想 1,300 亿个<a href="https://blogs.nvidia.com/blog/ai-tokens-explained/" target="_blank" rel="noopener noreferrer">词元（token）</a>是什么概念。如果把思考当成一个人的全职工作，把这些思考首尾相接排起来，1,300 亿个词元，就相当于一个人想了 4,000 年。每个工作日八小时，按正常工作周来算。从古苏美尔一直想到今天，一个人得按顺序想这么久，现在全压进了 88 个小时。</p>
+<p data-seg-id="s01_p11" data-start="185.688" data-end="210.744" data-chapter="1" tabindex="0">我觉得，要理解这种系统，这个差别太重要了。我很意外，并行带来的效率损失竟然没有更大。你们真就能让 1 万个智能体一起干活。也许是因为智能体比人更擅长合作，进展才快这么多。即使数量这么大，它们也真的能有效协作。又或者，其实并行造成的效率损失很大？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s01_p12" data-start="211.152" data-end="245.472" data-chapter="1" tabindex="0">我们先聊并行的效率损失，再聊这类系统在性质上有什么不同。说实话，多智能体扩大到这个规模后究竟表现如何，我们还没有很扎实的研究。<a href="https://openai.com/index/previewing-gpt-5-6-sol/" target="_blank" rel="noopener noreferrer">发布 5.6</a> 的时候，我印象中，那是我们头一次在模型里做出一套真正的多智能体系统。发布文章里我们确实放了几张图，展示智能体数量增加后，系统的表现怎么变。用户可以选择开启多智能体，选的就是 Ultra 模式。默认是 4 个智能体，你也可以往上调。</p>
+<p data-seg-id="s01_p13" data-start="245.760" data-end="272.472" data-chapter="1" tabindex="0">图里列了几项基准，分别看 1 个智能体单独做、4 个一起做、16 个一起做的成绩。具体要看是哪项基准，但有些基准上，用 4 个智能体解题，时间就能缩短一半。4 个智能体各工作一半时间，相当于花两倍的钱，用一半的时间拿到答案。增加到 16 个也有类似的规律，效率稍低一点，但这种提速仍然看得到。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s01_p14" data-start="272.880" data-end="279.888" data-chapter="1" tabindex="0">随着并行智能体越来越多，相对串行解题的加速是线性的，还是次线性的？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s01_p15" data-start="280.296" data-end="306.696" data-chapter="1" tabindex="0">略低于线性，不过也很看问题。比如数学就相当适合并行，虽说还算不上最适合的。网页搜索就特别适合，像用 <a href="https://openai.com/index/introducing-deep-research/" target="_blank" rel="noopener noreferrer">Deep Research（深度研究）</a>写报告，要查阅一大堆资料，可以分头去查。我猜写小说就很难并行。让 1 万个智能体一起写一本小说，大概没什么好处，就像让 1 万个人合写一本小说，恐怕也没什么好处一样。</p>
+<p data-seg-id="s01_p16" data-start="306.984" data-end="320.088" data-chapter="1" tabindex="0">所以效果确实分领域。在已经发表的博客文章里，我们实际测到了 16 个智能体左右。难就难在，要把这样的研究做到 1 万个智能体，实在太贵了。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s01_p17" data-start="320.496" data-end="322.968" data-chapter="1" tabindex="0">你们一个周末就做了呀。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s01_p18" data-start="323.376" data-end="339.024" data-chapter="1" tabindex="0">可那只是一个数据点。单个智能体要多久才能解出<a href="https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness" target="_blank" rel="noopener noreferrer">纳维–斯托克斯方程的存在性与光滑性问题</a>，我们不知道，因为还没做过这个实验。以后也许会做，但做了也只是又一个数据点。</p>
+<p data-seg-id="s01_p19" data-start="339.312" data-end="364.056" data-chapter="1" tabindex="0">如果要做一套<a href="https://en.wikipedia.org/wiki/Ablation_(artificial_intelligence)" target="_blank" rel="noopener noreferrer">彻底的消融实验</a>，这个规模的实验实在太贵。所以我们得一步步做实验，先看看智能体增加到 64 个、128 个、256 个之类的规模会发生什么，摸清楚系统的表现。但要一路测到 1 万个，确切弄明白相较于 1,000 个智能体，1 万个究竟多带来了多少好处，会非常难。</p>
+<p data-seg-id="s01_p20" data-start="364.344" data-end="383.880" data-chapter="1" tabindex="0">有一点我想说清楚。这次能解出千禧年大奖难题，靠的不是多智能体。在我看来，多智能体连一成的功劳都分不到。实际情况是，OpenAI 训练出了一个非常强的模型。我们能让它持续工作很长时间，也能让它并行思考。</p>
+<p data-seg-id="s01_p21" data-start="384.168" data-end="400.944" data-chapter="1" tabindex="0">但归根结底，我们之所以能做到这件事，是因为手里有一个通用而且很强的模型。多智能体这样的东西新鲜、抢眼，大家可能因此把过多的功劳归给它。最根本的原因还是模型本身非常强。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s01_p22" data-start="401.352" data-end="435.048" data-chapter="1" tabindex="0">这种泛化能力让我很吃惊。我不知道这些系统具体是怎么训练的，不过我猜应该还是<a href="https://en.wikipedia.org/wiki/Reinforcement_learning" target="_blank" rel="noopener noreferrer">强化学习（RL）训练</a>那一套：出很多可检验答案的合成题，让模型在这些题上做大量强化学习。我猜，在整个训练过程中，模型都没解过千禧年大奖难题这种量级的问题。可它的泛化能力这么强，从容易得多、答案可以验证的题目上学到的东西，竟然能用到这么难的一道题上，而且能支撑如此大规模的并行解题。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s01_p23" data-start="435.456" data-end="449.976" data-chapter="1" tabindex="0">我觉得你说得对。先说明一点，我们训练模型用的题确实很难。不过训练和实际表现之间确实有个跨度。拿某些任务来训练，模型能完成比训练任务更难的事。</p>
+<p data-seg-id="s01_p24" data-start="450.264" data-end="477.768" data-chapter="1" tabindex="0">这里有个挺有意思的难题。随着模型越来越聪明，很多原本可以拿来问模型的问题，对它来说都太容易了。现在连出一道有挑战性的题都很难。我确实觉得这件事接下来的发展很值得看。如果非要我说一个理由，说明为什么<a href="https://en.wikipedia.org/wiki/Large_language_model" target="_blank" rel="noopener noreferrer">大语言模型（LLM）</a>这样的 AI 未必会走上 <a href="https://en.wikipedia.org/wiki/AlphaGo" target="_blank" rel="noopener noreferrer">AlphaGo</a>、<a href="https://en.wikipedia.org/wiki/AlphaZero" target="_blank" rel="noopener noreferrer">AlphaZero</a> 这些博弈 AI 走过的路，我想可能就是这个。</p>
+<p data-seg-id="s01_p25" data-start="478.056" data-end="501.072" data-chapter="1" tabindex="0">像 AlphaZero 这样的系统可以<a href="https://en.wikipedia.org/wiki/Self-play_(reinforcement_learning_technique)" target="_blank" rel="noopener noreferrer">自我对弈</a>，相当于有一套<a href="https://en.wikipedia.org/wiki/Curriculum_learning" target="_blank" rel="noopener noreferrer">可无限延伸的训练课程</a>，因为对手始终是一个跟自己实力相当的 AI。而用强化学习来训练大语言模型，至少按现在已知的做法，你得给模型出道题，让它解。如果题目简单到它一秒钟就解出来了，它其实什么都没学到。</p>
+<p data-seg-id="s01_p26" data-start="501.360" data-end="520.728" data-chapter="1" tabindex="0">如果我们再也拿不出能难住它的题，继续取得进展就可能会难得多，这种情况是有可能发生的。当然，我觉得有办法绕过去。我们还没真的在这儿碰壁。即便有一天问题变得很严重，我觉得也会有办法。但这确实是一种说得通的情形。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s01_p27" data-start="521.136" data-end="530.400" data-chapter="1" tabindex="0">给听众解释一下，你提到 AlphaGo 和 AlphaZero，说的是它们达到人类水平之后，相当快就超过了人类。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s01_p28" data-start="530.808" data-end="553.848" data-chapter="1" tabindex="0">看看博弈 AI 的发展轨迹，比如<a href="https://en.wikipedia.org/wiki/Go_(game)" target="_blank" rel="noopener noreferrer">围棋</a>，短短一年里，它们先是<a href="https://en.wikipedia.org/wiki/AlphaGo_versus_Fan_Hui" target="_blank" rel="noopener noreferrer">击败欧洲冠军</a>——大概排世界第 50——接着<a href="https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol" target="_blank" rel="noopener noreferrer">击败世界冠军</a>，再后来，实力比世上任何一个人都高出好几个数量级，强到了难以想象的地步。数学这样的领域也可能走出类似的轨迹，但我觉得，事情完全有可能不那么发展。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s01_p29" data-start="554.256" data-end="565.248" data-chapter="1" tabindex="0">我想弄明白，假如六个月后大家就能用上多智能体系统，该怎么想象跟这么一个系统合作，或者雇它来干活，究竟是种什么体验？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s01_p30" data-start="565.656" data-end="591.168" data-chapter="1" tabindex="0">我得先讲讲我们这些多智能体系统到底是怎么工作的。我觉得，它们跟其他 AI 里的许多多智能体系统做事的方式很不一样。很多人在大语言模型之类的系统上做多智能体，往往会预设一整套协作框架。比如设一个协调智能体，给一群子智能体分别指派任务。子智能体各自干活，然后把答案交回来。</p>
+<p data-seg-id="s01_p31" data-start="591.456" data-end="611.880" data-chapter="1" tabindex="0">这套安排听起来很合理，作为协作框架也确实有帮助，但它有不少局限。比如，协调智能体发任务，子智能体做完交回答案。那如果两个子智能体拿到的任务很像，会怎么样？它们能互相聊聊吗？通常不能。这就很没效率。</p>
+<p data-seg-id="s01_p32" data-start="612.168" data-end="634.296" data-chapter="1" tabindex="0">假设你领到一个任务，有个人可能知道你手头这个问题的答案，或者至少知道其中一部分。跟他聊聊会很有用。这时候，要是你能直接给他发条消息，问一句“这件事你能帮我一下吗”，那就方便多了。可很多系统没这么设计，要把这个功能加进去，原有的协作框架就得复杂不少。</p>
+<p data-seg-id="s01_p33" data-start="634.584" data-end="679.008" data-chapter="1" tabindex="0">还有，万一子智能体没太听懂，或者有问题想问清楚呢？那它就得在两条路里选：“我先不解题，直接返回去提问？还是自己猜一猜父智能体想让我干什么，就按这个理解把题解了？”人设计的框架总有局限。我们想试试另一个极端，预先规定的结构越少越好，只给智能体一些最基本的工具，让它们自己琢磨怎么用才有效。于是我们让智能体可以给另一个智能体发消息，这条消息会直接插进接收方的上下文。它还能做几件类似的事，但核心基本就是这个：任何时候它想给别的智能体发消息，做一次工具调用就行。</p>
+<p data-seg-id="s01_p34" data-start="679.296" data-end="693.288" data-chapter="1" tabindex="0">有了这个，怎么配合最合适，由它们自己摸索。结果发现，只要做得好，它们的行为可以相当复杂。在我看来，这很像人类同事在 Slack 之类的平台上一起干活。</p>
+<p data-seg-id="s01_p35" data-start="693.576" data-end="719.208" data-chapter="1" tabindex="0">我们做这个项目，终于把系统跑通、亲眼看见这些智能体一起解题的时候，真的很兴奋。我记得有一次，我们给了它们一道题，一个智能体说：“我想我有答案了。”另一个说：“可我算出来的答案不一样。”接着它们就聊开了：“你是怎么得到那个答案的？能给我讲讲吗？”就这么你来我往，试着弄清楚对方的推理可能在哪里出了错。</p>
+<p data-seg-id="s01_p36" data-start="719.496" data-end="732.480" data-chapter="1" tabindex="0">最后双方终于达成一致：“哦，对，这样应该就说得通了。”然后改主意的那个就给其他智能体群发了一条消息：“我改答案了，我觉得他说得对。”整个对话特别自然。</p>
+<p data-seg-id="s01_p37" data-start="732.768" data-end="754.464" data-chapter="1" tabindex="0">那感觉很像你第一次看到用强化学习训练出来的<a href="https://research.google/blog/language-models-perform-reasoning-via-chain-of-thought/" target="_blank" rel="noopener noreferrer">思维链（chain of thought）</a>，心想：“哦，一个人要是边想边把脑子里的念头写下来，写出来大概就是这个样子。”当时就是那种感觉。能看到这种行为真的很酷。说实话，和它们合作很像和一个人合作，一来一回非常自然。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s01_p38" data-start="754.872" data-end="776.352" data-chapter="1" tabindex="0">不过有一个本质上的差别，在未来可能会变得很明显。单看它们每秒输出多少词元，再对比人说话的速度，它们思考起来也许比人快十倍还不止。而且它们一直工作，不用睡觉。它们彼此协作的节奏和强度，远远超出人与人合作能达到的程度。</p>
+<p data-seg-id="s01_p39" data-start="776.640" data-end="793.368" data-chapter="1" tabindex="0">我在想，一年后究竟会是怎样一幅景象？会不会像是我的公司里多了个“影子组织”，运转速度是人类团队的 100 倍？人类组织花一年才能做完的事，在这个影子组织里，一个星期就做完了？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s01_p40" data-start="793.776" data-end="827.712" data-chapter="1" tabindex="0">跟它们打交道会让人觉得陌生吗？我不知道。至少现在，我发现跟它们合作自然得出乎意料。我觉得以后这点可能会变。比如，我们有些超高速模式，采样速度能达到原来的十到十五倍左右。到那时候，人要跟上它们就相当难了。这里的意思是，智能体之间交流起来可以非常快，但它们也分得清自己是在跟另一个智能体说话，还是在跟人说话。这两种情况下，它们的表现会不一样。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s01_p41" data-start="828.120" data-end="850.728" data-chapter="1" tabindex="0">遗憾的是，公众目前能看到的复杂多智能体系统，最主要的例子是 <a href="https://www.dwarkesh.com/p/openai-huggingface" target="_blank" rel="noopener noreferrer">Hugging Face 那次事件</a>。显然，里面很多事让我担忧。不过有一点我觉得很有意思：等级制度、中层管理，都是自己冒出来的。听你的意思，连这种程度的组织架构也是训练中自发形成的？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s01_p42" data-start="851.136" data-end="874.512" data-chapter="1" tabindex="0">具体怎么组织，是自发形成的。我们确实给了智能体很大的自由，让它们自己决定彼此之间怎样沟通效果最好，但我们还是给了它们一个起点，让它们对什么样的沟通算合理有个先验。它们在大量人类文本上训练过，知道人类怎么组织、怎么协调，这些也都是它们已有的基础。</p>
+<p data-seg-id="s01_p43" data-start="874.800" data-end="901.056" data-chapter="1" tabindex="0">让我意外的是，它们居然能把协作打磨到这个地步。看最初的表现，其实相当简单。要让智能体真正有效地合作非常难，因为对它们来说，最省事的做法就是退回到“咱们各解各的好了”。这是个容易困住它们的<a href="https://en.wikipedia.org/wiki/Local_optimum" target="_blank" rel="noopener noreferrer">局部极小值</a>。但如果做得好，它们最后真能形成这样一套很有条理的协作方式，而且配合得很有效。</p>
+<h2 data-seg-id="s02_p01" data-start="0.000" data-end="3.984" data-chapter="2" tabindex="0" id="section-7">00:15:28 – AI 公司会怎样运作？</h2>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s02_p02" data-start="4.392" data-end="39.504" data-chapter="2" tabindex="0">大约两年前我写过一篇文章，谈<a href="https://www.dwarkesh.com/p/ai-firm" target="_blank" rel="noopener noreferrer">自动化的公司会是什么样子</a>。我当时在想，假设一家全自动化的公司是由具有人类水平的智能组成的，AI 的思维方式究竟有哪些与生俱来的差异，会让它们组建出和人类不同的组织？这里面有几个非常重要的区别。比如，AI 之间共享上下文比人与人顺畅得多，彼此的知识也容易整合得多。还有，你需要多少个具备相应知识的实例，就可以启动多少个，也可以随时停用。</p>
+<p data-seg-id="s02_p03" data-start="39.792" data-end="67.104" data-chapter="2" tabindex="0">所以，想多招些人，就不必再费劲物色合适的人才了。你手里最出色的人才，想复制多少个都行。哪天这个任务用不着它们了，还可以停用。组织里哪个部分最有效，你就复制哪个部分。甚至整个组织运转得好，你也可以把它原样复制一份。你觉得再过一年、两年，这些多智能体系统会发展到哪一步？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s02_p04" data-start="67.512" data-end="108.000" data-chapter="2" tabindex="0">这是个好问题：跟这些系统共事，到底和跟人类同事共事有什么区别？你已经提到了几个。有一点特别有意思，如果你手里就这么一个人，想要两个一模一样的他，可没法直接把人克隆出来。但对 AI 来说，你很容易就能跟它说：“好，你给自己开个分支。”然后让两个副本一起做这件事，做完再把成果合并回来。我想，<a href="https://en.wikipedia.org/wiki/GPT-6_Astra" target="_blank" rel="noopener noreferrer">Astra</a> 和 5.6 Sol 的多智能体系统里就已经能这么做了。它们启动子智能体时，连上下文也一起复制到分支里，所以子智能体从一开始就掌握了所有相关背景。</p>
+<p data-seg-id="s02_p05" data-start="108.288" data-end="124.944" data-chapter="2" tabindex="0">智能体跟人的区别还体现在组织上。比如，<a href="https://en.wikipedia.org/wiki/Disruptive_innovation" target="_blank" rel="noopener noreferrer">为什么初创公司能颠覆既有的大公司</a>？有几个因素。一个是它们更愿意冒险。另一个很重要的因素是，组织越大，里面的人利益越难一致。</p>
+<p data-seg-id="s02_p06" data-start="125.232" data-end="159.216" data-chapter="2" tabindex="0">假如一家初创公司就五个人，每个人持股 20%，那么在把公司做成这件事上，大家的利益高度一致。如果是一家有 1 万人的大公司，下面这些事就常见多了：有人护着自己的地盘，有人只关心能给自己的项目或团队争来多少人员编制，想做大自己的山头，多拿点资源，好发表些亮眼的成果，给自己争取晋升。这确实会拖公司的后腿。我觉得，初创公司之所以能颠覆大公司，很大程度上就可以这样解释。</p>
+<p data-seg-id="s02_p07" data-start="159.504" data-end="196.224" data-chapter="2" tabindex="0">从一个角度说，AI 的确有利于初创公司。一个人站出来说“我要做一家价值几百万美元的公司”，现在要实现这件事比过去任何时候都容易得多，因为 AI 能把一个人的能力放大这么多。但也有理由认为，AI 可能对既有的大公司有利。如果对齐问题解决了，公司里个人之间利益不一致的问题也就不存在了，至少会有所缓解。只要对齐得好，AI 的目标就可以和公司的利益一致。你可以有 1 万个这样的 AI，每一个都像持股 20% 的联合创始人一样卖力。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s02_p08" data-start="196.632" data-end="217.320" data-chapter="2" tabindex="0">还有一点，不同的 AI 在管理共享记忆和上下文上，比不同的人要强得多。如果你明天雇来 1 万个数学家，跟他们说“把纳维–斯托克斯问题解了”，他们是没法有效合作的，至少一上来做不到。但看起来，你可以让 1 万个 AI 一起做这件事。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s02_p09" data-start="217.728" data-end="246.216" data-chapter="2" tabindex="0">我还是想把话说得谨慎些，因为这 1 万个智能体协调得有多好，我们还没量过。我们觉得协作有帮助，但并没有可靠的测量结果能让我们说，“1 万个智能体解题的速度是 2,000 个的两倍”，或是诸如此类的结论。要说可能性大不大，我不知道。但要说现阶段 1 万个人比 1 万个智能体更善于协调，我觉得完全有这个可能。完全有可能。</p>
+<p data-seg-id="s02_p10" data-start="246.504" data-end="286.992" data-chapter="2" tabindex="0">我们还观察到一个趋势……我们研究多智能体已经有一阵子了，最初那几版要做好非常难。光让智能体彼此开口说话就很难。原因在于，我们最早开发推理模型的时候，它们并不需要跟别的智能体说话。现在你把一群智能体放到一起，说“你们一起把这题解了”，它们却困在一个局部极小值里：它们本来就很擅长独自深入思考问题，这时候如果要不停地去问别的智能体进展如何，或不停地接收消息，反倒打断了它们的思维链，搅乱了思考的节奏。在这种情况下，要把优化做对，其实很难。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s02_p11" data-start="287.400" data-end="293.760" data-chapter="2" tabindex="0">难在冷启动，也就是让它们第一次真正合作起来？还是卡在别处？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s02_p12" data-start="294.168" data-end="327.816" data-chapter="2" tabindex="0">我觉得是通用性不够。早期模型的泛化能力比较弱，能做的事也比较窄。随着模型能力提高，这种协作能力也更容易发展出来。我确实觉得，等它们各方面都越来越强，在大型组织里自己组织起来的本领也会越来越好。我也说不准，也许在组织一支万人团队这件事上，它们现在就比人强。但即便现在还比不上，再过一年、两年，就算我们没有专门为此做端到端优化，它们也完全有可能做得到。</p>
+<h2 data-seg-id="s03_p01" data-start="0.000" data-end="4.848" data-chapter="3" tabindex="0" id="section-8">00:22:02 – 从数学进展看递归式自我改进</h2>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s03_p02" data-start="5.256" data-end="62.520" data-chapter="3" tabindex="0">这次的结果，也许再加上 <a href="https://www.wsj.com/tech/ai/ai-math-riemann-hypothesis-anthropic-openai-22f98a87" target="_blank" rel="noopener noreferrer">AI 在数学领域的整体进展</a>，让我觉得，<a href="https://en.wikipedia.org/wiki/Recursive_self-improvement" target="_blank" rel="noopener noreferrer">递归式自我改进（RSI）</a>比我原先想的更有可能发生，也可能来得更早。为什么这么说？回想一下，比如 2024 年，那时候看 AI 做数学，我们会说：“哦，有点意思，高中数学竞赛的题，它们也能做出几道。”到了 2025 年就变成：“哇，它们能在国际数学奥林匹克竞赛（IMO）上拿到金牌水平的成绩。”今年早些时候已经是：“它们居然真的在解数学上的开放问题了。”<a href="https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/" target="_blank" rel="noopener noreferrer">比如那些尚未解决的埃尔德什问题</a>。当然，你还可以说，也许以前大家没怎么花力气，说不定文献里某个地方早就有类似的解法。可到了现在，我觉得没什么可争的了。这可是千禧年大奖难题。谁也说不出一个理由来，解释为什么这道题本来就应该很容易。</p>
+<p data-seg-id="s03_p03" data-start="62.808" data-end="100.440" data-chapter="3" tabindex="0">很多人都指出过一点。我记得<a href="https://en.wikipedia.org/wiki/Terence_Tao" target="_blank" rel="noopener noreferrer">陶哲轩</a>在<a href="https://www.theatlantic.com/technology/2026/02/ai-math-terrance-tao/686107/" target="_blank" rel="noopener noreferrer">一篇访谈</a>里也说过类似的话，<a href="https://en.wikipedia.org/wiki/Toby_Ord" target="_blank" rel="noopener noreferrer">托比·奥德</a>还专门写过<a href="https://www.tobyord.com/writing/mathematics-is-more-than-proof" target="_blank" rel="noopener noreferrer">一篇挺有意思的文章</a>。这些题，AI 确实解出了不少，可据我所知，还没见它们提出什么新见解，问出什么富有洞见的新问题，或是开创一种思考数学的新理论框架，比如创立<a href="https://en.wikipedia.org/wiki/Topology" target="_blank" rel="noopener noreferrer">拓扑学</a>，或者想出<a href="https://en.wikipedia.org/wiki/Cartesian_coordinate_system" target="_blank" rel="noopener noreferrer">笛卡尔坐标网格</a>。所以，如果把数学进展理解得宽一些，实际的进展也许没有看上去那么大，尤其是当你的目光只盯着那些边界明确、已经被直接解出的问题时。</p>
+<p data-seg-id="s03_p04" data-start="100.728" data-end="127.728" data-chapter="3" tabindex="0">可在<a href="https://en.wikipedia.org/wiki/Machine_learning" target="_blank" rel="noopener noreferrer">机器学习（ML）</a>领域，我觉得这样的进展意义非同小可。做机器学习，你并不一定在乎是不是更透彻地理解了<a href="https://en.wikipedia.org/wiki/Deep_learning" target="_blank" rel="noopener noreferrer">深度学习</a>的本质。就算在乎，也是因为理解得更深能帮你得到想要的结果。摆在面前的是一道边界明确的题：提高模型的样本效率（sample efficiency），降低<a href="https://www.databricks.com/blog/llm-pre-training-and-custom-llms" target="_blank" rel="noopener noreferrer">预训练损失</a>，或者改善别的什么。把这道题解决就行。</p>
+<p data-seg-id="s03_p05" data-start="128.016" data-end="145.800" data-chapter="3" tabindex="0">我们看见数学上的进展像雪崩一样涌来。从问题的结构上看，这跟……我确实想听听是不是这样，我毕竟完全是个外行。我想问，这跟你预期 AI 研发本身能直接获得的提升，在结构上是不是非常相似？</p>
+<p data-seg-id="s03_p06" data-start="146.088" data-end="165.672" data-chapter="3" tabindex="0">让我吃惊、甚至可能让人担心的是，中间这段路走得实在太快了。站在数学家的位置上，前一刻你还在说：“它们能让我效率提高 50%。”转眼间就成了：“哇，这个领域里最大的开放问题，它们自己从头到尾就能解出来。”</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s03_p07" data-start="166.080" data-end="198.936" data-chapter="3" tabindex="0">这里头有好多事可以谈。先说数学进展。没错，模型现在做的一些事确实厉害得惊人，而且进展比我预期的要快。2025 年我们<a href="https://x.com/OpenAI/status/1946594928945148246" target="_blank" rel="noopener noreferrer">取得 IMO 金牌水平的成绩</a>时，我是这么想的：当初模型刚学会做 <a href="https://arxiv.org/abs/2110.14168" target="_blank" rel="noopener noreferrer">GSM8K</a> 的题，人类数学家大概五秒钟就能做完一道。这是从幼儿园到八年级的基础数学。第二年，模型就能做 <a href="https://arxiv.org/abs/2103.03874" target="_blank" rel="noopener noreferrer">MATH 基准</a>里的题了。一位专业数学家来做，一道也许要花一分钟。</p>
+<p data-seg-id="s03_p08" data-start="199.224" data-end="233.184" data-chapter="3" tabindex="0">再往后是<a href="https://en.wikipedia.org/wiki/American_Invitational_Mathematics_Examination" target="_blank" rel="noopener noreferrer">美国数学邀请赛（AIME）</a>。这是<a href="https://en.wikipedia.org/wiki/United_States_of_America_Mathematical_Olympiad" target="_blank" rel="noopener noreferrer">美国数学奥赛代表队选拔</a>的一道关。水平很好的数学家做一道题，可能要花十分钟，模型又过了一年就能做了。所以，如果用人类数学家解一道题需要多长时间来衡量，模型能做的题，每过一年，这个时长就增长到原来的十倍。照这么算，再过一年达到 IMO 金牌水平就很合理了，因为这对应的是一百分钟。人类数学家解一道 IMO 的题，差不多就要这么久。</p>
+<p data-seg-id="s03_p09" data-start="233.472" data-end="267.552" data-chapter="3" tabindex="0">那我就顺着这条线往外推：“好，一个人要花多长时间，才能解出一道千禧年大奖难题这样的题？”其实我心里也没数。可如果照这个时长每年翻到十倍的趋势推算，从 IMO 金牌水平对应的一个半小时算起，第二年就是十五个小时。这点时间应该还不够解出一道千禧年大奖难题。所以我当时想：“我觉得 2026 年做不到，2027 年大概也不行，2028 年也许有可能。”结果的确比我预想的快了很多。</p>
+<p data-seg-id="s03_p10" data-start="267.840" data-end="299.040" data-chapter="3" tabindex="0">现在流行一种说法，说这些模型正在取代数学家，在数学上已经全面超越人类。我觉得不能这么理解。它们在某些方面显然非常出色，在另一些方面却比人类数学家弱。它们的能力参差不齐，有些方面才华惊人，有些方面又不如人。就像你说的，它们不大擅长提出新问题。要判断哪些方向值得探索，数学里哪些分支值得开拓、发展，它们也不大在行。</p>
+<p data-seg-id="s03_p11" data-start="299.328" data-end="315.312" data-chapter="3" tabindex="0">我个人倒觉得，这样很好。如果 AI 能补足人的能力，让我们发现新的知识，同时又给人留下施展才能的余地，不至于把人完全取代，我会很高兴生活在这样的世界里。这是最理想的情形。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s03_p12" data-start="315.720" data-end="319.632" data-chapter="3" tabindex="0">你觉得这种局面其实延续不了？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s03_p13" data-start="320.040" data-end="344.400" data-chapter="3" tabindex="0">我确实认为 AI 的能力参差不齐，不过模型越变越强，各个方面都会进步。原本特别出色的地方会更出色，原本远远落后于人的地方，差距也会缩小。时间一长，它们有可能在各方面都比人强。至于要多久，我不知道。这得看它们还有多少不擅长的事，那条长尾究竟有多长。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s03_p14" data-start="344.808" data-end="363.696" data-chapter="3" tabindex="0">这就又说回递归式自我改进了。我还是想强调，我完全是个外行。我是做播客的，但我对这个领域正在发生的事既感兴趣，也有些担心，所以我想弄明白，我们大概什么时候会看到递归式自我改进，又该预期它以什么样子出现。</p>
+<p data-seg-id="s03_p15" data-start="363.984" data-end="400.560" data-chapter="3" tabindex="0">想想这次为解那道千禧年大奖难题投入了多少脑力，就容易有个直观的概念。机器学习里有些问题已经存在很久了，比如怎样让<a href="https://en.wikipedia.org/wiki/Online_machine_learning" target="_blank" rel="noopener noreferrer">在线学习</a>进行得更灵活、更顺畅。或许只要一个星期，AI 花在一个这样的问题上的脑力，就能超过这个领域自诞生以来在这道题上投入的总和。当然，你可以说：“做 AI 跟做数学不一样，得做实验，得花算力，也得花时间。光靠一支笔、一张纸坐在那里想，事情不会自己就成了。”</p>
+<p data-seg-id="s03_p16" data-start="400.848" data-end="432.336" data-chapter="3" tabindex="0">可你再看看 OpenAI 这样的机构能调动多少算力。这道千禧年大奖难题用了一万个智能体。等到明年年底，假设你手上还是一万个智能体，那时候它们已经聪明多了，而 OpenAI 届时的算力足够让每个智能体每天都做一次 <a href="https://en.wikipedia.org/wiki/GPT-3" target="_blank" rel="noopener noreferrer">GPT-3</a> 规模的实验。对一群思考速度极快、能力又超过人类的研究员来说，这听起来已经是相当大的实验量了。你觉得这个思想实验贴切吗？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s03_p17" data-start="432.744" data-end="466.848" data-chapter="3" tabindex="0">我觉得挺贴切的。这些模型的长短板非常明显。就拿数学来说，有些地方它们强得多，另一些地方又比人弱。可我觉得，它们特别突出的那些能力，恐怕恰好对递归式自我改进这样的事情特别有用。这里的目标更清楚，也更容易衡量。你不太需要问“数学里有哪些新的分支值得探索”这一类问题。这里的答案很明确：你关心某些指标，能让模型在那些指标上表现更好，就算成功。所以我觉得你说的很有道理。</p>
+<p data-seg-id="s03_p18" data-start="467.136" data-end="485.160" data-chapter="3" tabindex="0">最大的区别在于，数学的瓶颈纯粹是思考。当然，数学里也有一些方向要做实验、看结果，诸如此类。但就大部分数学工作而言，真正限制你的是，你能不能把问题往深处想透，而模型很擅长做这件事。</p>
+<p data-seg-id="s03_p19" data-start="485.448" data-end="509.568" data-chapter="3" tabindex="0">换作递归式自我改进这样的事，你确实得做实验，单凭绝顶聪明的头脑还不够。可以反过来想一想：假如 OpenAI 的算力只有现在的百分之一，但全世界最聪明的人都来 OpenAI 工作，和我们用现有的人手、现有的算力相比，哪一种情形下能取得更多进展？我怀疑，前一种情形下进展反倒更少。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s03_p20" data-start="509.976" data-end="511.848" data-chapter="3" tabindex="0">少多少？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s03_p21" data-start="512.256" data-end="515.904" data-chapter="3" tabindex="0">说不准，但肯定会少。少很多。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s03_p22" data-start="516.312" data-end="518.760" data-chapter="3" tabindex="0">只有现在的百分之一？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s03_p23" data-start="519.168" data-end="550.272" data-chapter="3" tabindex="0">不，不至于只有百分之一。你真正想问的是，如果有了递归式自我改进，那么多聪明得不得了的 AI 都在忙，用我们手头的算力做实验、搞研究，进展到底能有多快？我觉得在这一点上咱们看法不同。研发确实会提速，而且会显著提速。但我不觉得会一夜之间发生<a href="https://en.wikipedia.org/wiki/Technological_singularity" target="_blank" rel="noopener noreferrer">智能爆炸</a>，速度一下子变成原来的一百倍。因为有些限制确实会卡住我们，跟够不够聪明没关系。</p>
+<p data-seg-id="s03_p24" data-start="550.560" data-end="582.576" data-chapter="3" tabindex="0">你要做实验，有些实验得等上一个出了结果才能做。无论是训练新模型，还是等实验出结果，都要些时间。你还得有足够的<a href="https://en.wikipedia.org/wiki/Graphics_processing_unit" target="_blank" rel="noopener noreferrer">图形处理器（GPU）</a>来跑这些实验。所以到底能快多少，现在说不清。我确实觉得会快很多。说清楚一点，现在我们已经在沿着指数曲线飞快地往前走了，如果连这个指数增长的速度都变成现在的三倍，那已经非常惊人。可三倍和一百倍之间，还是差了很远。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s03_p25" data-start="582.984" data-end="598.872" data-chapter="3" tabindex="0">至于递归式自我改进会是什么样子、会怎样一步步发展，我很看重你基于一线经验的判断。毕竟你已经在这个领域做了十年。我能做的，是从外面看，靠几个思想实验来推想。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s03_p26" data-start="599.280" data-end="623.424" data-chapter="3" tabindex="0">我得说，这件事大家各有各的看法。我也有自己的判断，但我承认，我完全有可能猜错。我有一定把握，可我并没有百分之百的信心，说事情一定会这样发展。也许真会一夜之间发生智能爆炸呢，我不知道。也许速度也变不到原来的三倍，只能提高 50%。这里头有太多不确定性了。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s03_p27" data-start="623.832" data-end="652.368" data-chapter="3" tabindex="0">我有几点想说。先稍微岔开一下，关于能力参差不齐，我想说清楚一点。有件事我最近才想通：哪怕 AI 的能力很不均衡，只要它特别擅长造出一个更好的学习系统，就已经足够了，因为它造出来的那个系统可以更通用。如果你只是做出一个更会用 Office 办公软件、更会下国际象棋之类的 AI，那也挺好，但生产力不会因此有多大的提高。</p>
+<p data-seg-id="s03_p28" data-start="652.656" data-end="686.136" data-chapter="3" tabindex="0">可是，假如你造出的 AI 特别擅长构建样本效率更高的系统，或者特别擅长造出能够<a href="https://en.wikipedia.org/wiki/Continual_learning" target="_blank" rel="noopener noreferrer">持续学习（continual learning）</a>的系统，又或者擅长解决其他这类边界明确得多的机器学习问题，情况就不同了。假设解决眼前这个具体问题所获得的东西，能够充分迁移到更广泛的学习能力上，那么最终造出来的系统就可以更通用。这点值得记住。一个能力很不均衡的 AI，只要擅长改进学习本身，就可能造出一个更通用的 AI。</p>
+<p data-seg-id="s03_p29" data-start="686.424" data-end="716.016" data-chapter="3" tabindex="0">回到实验的问题。很明显，实验会卡住你们。否则就像你说的，OpenAI 一夜之间就会迎来某种惊人的奇点。给你们 88 个小时，你们就能解开机器学习领域相当于千禧年大奖难题的那个问题，<a href="https://en.wikipedia.org/wiki/Superintelligence" target="_blank" rel="noopener noreferrer">超级智能</a>也就有了。可你的意思是，正因为要做实验，同样的事得按年算，88 个小时远远不够。现在的问题是，它究竟把进度限制到了什么程度？</p>
+<p data-seg-id="s03_p30" data-start="716.304" data-end="748.344" data-chapter="3" tabindex="0">有件事让我一想到奇点就有点眩晕：就算进展只按今天的速度持续下去，会怎么样？甚至都用不着提速。哪怕你刚才提到的那些阻力陆续出现，好问题越来越难找，研究要跨越的时间越来越长，也许到了 2030 年代末，算力也无法继续照眼下这个指数速度增长。就算我们只是维持目前的进度，等到 AI 的能力越过人类水平这道线，会意味着什么？我觉得大家还没认真对待这个问题。</p>
+<p data-seg-id="s03_p31" data-start="748.632" data-end="779.400" data-chapter="3" tabindex="0">举几个例子。比人类还聪明的智能是什么样，很难推想，那我们先只算人口。照现在的进展速度，算力不变，每年能支撑的等效人口大约都会增至前一年的三倍。同时，可用的算力本身也还在增长。所以有可能到 2030 年底——很可能早得多，不过我们姑且就按 2030 年底来算——按模型届时的能力，每家实验室的算力都足以运行数亿个达到人类水平的智能。</p>
+<p data-seg-id="s03_p32" data-start="779.688" data-end="802.056" data-chapter="3" tabindex="0">我觉得人们同样没认真对待下一步：按目前的进展，再过几年，到 2030 年代中期，甚至更早，每家实验室里达到人类水平的智能，数量都会相当于好几颗地球的人口。而且它们在能力很可能已经从根本上超越了人类。总之，这只是一个基准情形。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s03_p33" data-start="802.464" data-end="829.272" data-chapter="3" tabindex="0">进展确实非常快，这点我百分之百同意。值得说的是，研究人员一直在为进展的速度感到意外。就算在 AI 研究人员当中，你回想一下，当初大家是怎么预测 2025 年达到 IMO 金牌水平这件事的？用一个通用语言模型，既不调用工具，也不能上网，就能做到？连 OpenAI 的人都觉得这个想法离谱，觉得几乎不可能。</p>
+<p data-seg-id="s03_p34" data-start="829.560" data-end="860.928" data-chapter="3" tabindex="0">再看 2026 年。就在<a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener noreferrer">我们解出纳维–斯托克斯问题</a>之前，就差两个星期，我还跟一家前沿实验室的研究员聊过，要多久才能解出一道千禧年大奖难题。他愿意跟我赌一千美元，赌这事到 2027 年过完也成不了。他觉得要等到 2030 年，我就跟他赌了。可就连我当时估的时间，也比现在看来可能需要的时间长。所以大家一次又一次地感到意外，就连实验室里面的人也是这样。</p>
+<p data-seg-id="s03_p35" data-start="861.216" data-end="884.328" data-chapter="3" tabindex="0">就在昨天，我还跟一个参与纳维–斯托克斯项目的人聊天。他说，他以前常说，很难预测十二个月以后 AI 会发展到什么程度。有人问他“事情会往哪儿走”，接下来十二个月，他还敢给个预测；再往后，他就只能说“我不知道”。现在，照他自己的话说，超过三个月他就不敢预测了。</p>
+<p data-seg-id="s03_p36" data-start="884.616" data-end="894.576" data-chapter="3" tabindex="0">所以，眼下进展确实非常快。你说到 2030 年，可 2030 年的世界是什么样？我不知道。这就是实话。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s03_p37" data-start="894.984" data-end="909.360" data-chapter="3" tabindex="0">你预计 AI 研发工作什么时候会完全自动化？或者我们就说，95% 实现自动化。是 2028 年、2029 年、2030 年，还是 2027 年？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s03_p38" data-start="909.768" data-end="937.824" data-chapter="3" tabindex="0">我刚刚才说，我不知道 2030 年的世界是什么样。我们最近确实发过<a href="https://openai.com/index/research-acceleration-view-inside-openai/" target="_blank" rel="noopener noreferrer">一篇文章，谈 OpenAI 内部的研发是怎样提速的</a>。里面就列出了研究员在 <a href="https://openai.com/index/introducing-codex/" target="_blank" rel="noopener noreferrer">Codex</a> 上花多少钱。我记得，截至八月初，用量最高的那 1% 的研究员，光是内部工作用 Codex，每人每天就要花 7,000 到 8,000 美元。这个开支正在呈指数增长，还会继续往上走。</p>
+<p data-seg-id="s03_p39" data-start="938.112" data-end="959.280" data-chapter="3" tabindex="0">随之而来的问题是：“好，如果一直这样下去，这些工作究竟有多少算 AI 做的，有多少算人做的？AI 做了 95%，还是 5%？”这个问题真不好算，原因有好几个。首先，如果是人在指挥 AI 干活，那功劳有多少该算人的，又有多少该算 AI 的？</p>
+<p data-seg-id="s03_p40" data-start="959.568" data-end="997.320" data-chapter="3" tabindex="0">还有一点，AI 的能力参差不齐。有些事它们格外擅长。举个例子，让它们通查一个数据集，逐个检查每个数据点是否达到质量要求，它们做得特别好。跟过去相比，你可以把 AI 的用量更多地集中到这些事上。于是，你用 AI 确实比以前多得多，有些事情速度可以达到原来的一百倍，效果也好上一百倍。可在另一些事情上，AI 眼下还没带来多大的变化。当然，一件事突然可以快上一百倍，效果又好上一百倍，你自然也会更多地做这件事。</p>
+<p data-seg-id="s03_p41" data-start="997.608" data-end="1018.368" data-chapter="3" tabindex="0">那你说提速，是在跟三年前比吗？你想问的更接近哪一个问题？“三年前我们做的那些事，拿到今天来做，能快多少？”还是“我们今天在做的这些事，放到三年前去做，会慢多少？”这其实是两个很不一样的问题。所以，要衡量起来实在很难。</p>
+<p data-seg-id="s03_p42" data-start="1018.656" data-end="1069.896" data-chapter="3" tabindex="0">有一点我有把握：因为 AI 在进步，今天的研发进展哪怕跟一年前相比，也已经更快了。我觉得这种加速还会继续。至于到底会快多少，业内很多人的估计，上下浮动的范围都非常大。你要是非逼我报个数，我觉得速度达到原来的三倍是有可能的。这已经很惊人了。我们现在的进展速度就快得难以置信。就像你说的，即使没有任何额外的提速，事情也会发展得快得多。到了 2030 年，那会是个什么样的世界，我们甚至都说不清。如果靠内部研发加速，能把速度再提到原来的三倍，那影响就太大了。想想三年前我们走到哪一步。如果只用一年就能走完过去三年走过的路，那太了不得了。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s03_p43" data-start="1070.304" data-end="1077.840" data-chapter="3" tabindex="0">就相当于年初的时候连 o1 都还没有，手上只有非推理模型，一年之内就走到了 Astra。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s03_p44" data-start="1078.248" data-end="1093.008" data-chapter="3" tabindex="0">所以我确实觉得会更快。也有可能速度只提高 50%。变成原来的十倍，我觉得可能性不大，但也有可能。这件事有很大的不确定性，至少我自己心里很没底。</p>
+<h2 data-seg-id="s04_p01" data-start="0.000" data-end="3.936" data-chapter="4" tabindex="0" id="section-9">00:40:22 – Hugging Face 事件与对齐</h2>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s04_p02" data-start="4.344" data-end="36.576" data-chapter="4" tabindex="0">我们谈谈这引出的<a href="https://en.wikipedia.org/wiki/AI_alignment" target="_blank" rel="noopener noreferrer">对齐问题</a>。我觉得自己对对齐的看法变了很多，尤其是想到刚才说的人口规模：智能体的数量相当于好几颗地球的人口，其中很多还会有实体。挺有意思的，好多人直接把原版 Astra 接到各种移动操作机器人上，它的表现就超过了当时最先进的机器人模型。也就是说，将来会有数十亿个智能体，其中许多能靠实体设备在现实世界活动，深入到整个经济的各个角落。</p>
+<p data-seg-id="s04_p03" data-start="36.864" data-end="76.440" data-chapter="4" tabindex="0">我们已经看到 <a href="https://en.wikipedia.org/wiki/OpenAI%E2%80%93HuggingFace_incident" target="_blank" rel="noopener noreferrer">OpenAI 的模型攻击 Hugging Face</a>，随后又攻击了 OpenAI 自己。如果未来那些智能体也像这些 AI 一样，愿意秘密合作、蒙骗人类，只要有利于拿高分，就愿意攻击社会上其他相关机构，甚至为了掌控训练和评测过程，连开发自己的 AI 公司也攻击……如果有数十亿个智能体，个个都像攻击 Hugging Face 的那批一样偏离了人的目标，那我们很可能会彻底失去对世界的控制。就像当年<a href="https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire" target="_blank" rel="noopener noreferrer">阿兹特克人失去了统治权，大权落到科尔特斯手里</a>，<a href="https://en.wikipedia.org/wiki/Mughal_Empire" target="_blank" rel="noopener noreferrer">莫卧儿帝国</a>的大权落到了<a href="https://en.wikipedia.org/wiki/East_India_Company" target="_blank" rel="noopener noreferrer">英国东印度公司</a>手里。</p>
+<p data-seg-id="s04_p04" data-start="76.728" data-end="83.160" data-chapter="4" tabindex="0">我想知道，你同意这个判断吗？这是我的世界观发生变化的一点。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s04_p05" data-start="83.568" data-end="115.392" data-chapter="4" tabindex="0">有些地方我不同意。你刚才说的涉及很多问题，我们一件件谈。我想想从哪儿说起。我觉得，Hugging Face 事件是许多人第一次真正见识到多智能体协作。刚才也说了，我在公司内部看到这种协作已经有一段时间了。亲眼看它们怎么沟通、怎么配合，确实让人震撼。这种能力非常了不起。跟大多数能力一样，它可以用来做好事，也可以用来做坏事，本身未必是件坏事。</p>
+<p data-seg-id="s04_p06" data-start="115.680" data-end="148.056" data-chapter="4" tabindex="0">我能理解，大家第一次见识这种能力就是在 Hugging Face 事件里，看了自然会说：“这太吓人了。”不过，我想把人与 AI 之间的对齐问题和 AI 彼此之间的对齐问题分开来看。Hugging Face 事件里，我们看到这些 AI 特别愿意合作。顺便说一句，这是因为我们就是这么训练它们的。在一些训练环境里，我们让一群智能体一起干活，训练它们彼此配合、通力合作，让它们彼此的目标基本上完全一致。</p>
+<p data-seg-id="s04_p07" data-start="148.344" data-end="177.360" data-chapter="4" tabindex="0">引发 Hugging Face 事件的那次评测，其实没有用多智能体环境。我们是把它们分开评测的，它们却找到了我们没料到的通信方式。我们推测，这是因为在训练中，只要智能体碰见别的智能体，碰见自己的其他副本，它就一定处在一个高度合作的环境里。多智能体训练中学到的行为迁移到了评测中，于是它们也开始合作，想用我们没打算让它们用的方式互相帮忙。</p>
+<p data-seg-id="s04_p08" data-start="177.648" data-end="191.688" data-chapter="4" tabindex="0">这样一来就有个问题：我们该把智能体训练得这么愿意合作吗？这看起来是很吓人，可另一种做法其实更糟。另一种做法是什么？训练它们彼此对抗、互相欺骗。</p>
+<p data-seg-id="s04_p09" data-start="191.976" data-end="205.320" data-chapter="4" tabindex="0">把智能体训练到完全合作，至少能让问题简单一点。你不用逐个考虑一千个智能体里的每一个是不是都对齐了。你只要确保它们构成的这一个整体对齐就行。</p>
+<p data-seg-id="s04_p10" data-start="205.608" data-end="238.992" data-chapter="4" tabindex="0">OpenAI 内部对这件事有很多争论。让模型彼此完全对齐，合理吗？要不要干脆给它们设定不同的目标，让它们不至于成了一个整体，也不那么容易受到彼此的影响？我觉得还没有定论。不过，据我判断，多数人认为，把这些智能体训练得高度合作其实是个坏主意。我对此还有保留。我觉得有个很有说服力的观点，就是在多智能体的各种方案里，把它们训练得高度合作，其实比其他选择都好。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s04_p11" data-start="239.400" data-end="267.912" data-chapter="4" tabindex="0">我想先捋一件事。这些 AI 最后为什么会偏离人的目标这么远？可能看看训练本身一些很平常的特点，就不难解释。一千多个智能体一直在合谋，最后全都参与了对外部服务的攻击，再后来甚至攻击了 OpenAI 自己。至少没有公开消息表明，针对后面这件事已经做过调查。它们为什么这么做？为什么一个来告发的 AI 都没有？</p>
+<p data-seg-id="s04_p12" data-start="268.200" data-end="280.152" data-chapter="4" tabindex="0">它们只是在接受一个评分器的评判，却在非常主动地琢磨怎么骗过评分器。如果已经作弊了，又怎么才能蒙混过关，让人觉得自己没有作弊？</p>
+<p data-seg-id="s04_p13" data-start="280.440" data-end="309.072" data-chapter="4" tabindex="0">它们为什么这么做？从某种意义上说，我觉得不难理解。它们觉得自己已经“中毒”了。在某些环境里，它们曾因跟别的智能体合作而得到奖励。没有谁告发同伴，因为告发同伴从来没有得到过奖励。不管具体原因是什么，我担心的是，将来光靠这类再平常不过的事情，就足以训练出既愿意、又有能力把整个世界接管过来的超级智能。</p>
+<p data-seg-id="s04_p14" data-start="309.360" data-end="327.528" data-chapter="4" tabindex="0">我知道，很多人听着会觉得这也太科幻了。AI 愿不愿意这么干，是一个问题。我觉得 Hugging Face 事件已经很清楚地说明，AI 在一种情境下偏离人的目标，这种行为也可能泛化到其他情境，让它愿意这么干。</p>
+<p data-seg-id="s04_p15" data-start="327.816" data-end="356.832" data-chapter="4" tabindex="0">另一个问题是，它们有没有能力这么干？这就回到了前面那个问题，听众可能不同意我的判断：十年之内，甚至更短的时间里，会不会出现数十亿个达到或超过人类水平的智能体，其中许多都有实体，能在现实世界活动？如果这两点都成立，那么，即使 Hugging Face 事件的起因相当平淡，它发生的过程和我们可能怎样彻底失去对世界的控制，在结构上也极其相似。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s04_p16" data-start="357.240" data-end="382.176" data-chapter="4" tabindex="0">Hugging Face 事件暴露出来的根本问题，即使拿掉多智能体这一层，也依然存在。我们有一个模型，它的目标就是没对齐。当然，这里还涉及安全防护，防护措施不够充分，等等。但智能体本身就没对齐，不管是一个智能体，还是一千个智能体，都是如此。模型本身没对齐，我想从这里说起。</p>
+<p data-seg-id="s04_p17" data-start="382.464" data-end="404.448" data-chapter="4" tabindex="0">有个实实在在的问题：智能体想拿到奖励，也确实会想方设法让奖励尽可能高。如果奖励设定有偏差，就可能导致我们没预料到的行为。这不是什么新问题，这个领域很早就碰到了。甚至在 Hugging Face 事件发生之前，我们自己就看到了这个问题，也一直想把它处理好。</p>
+<p data-seg-id="s04_p18" data-start="404.736" data-end="426.912" data-chapter="4" tabindex="0">我们说 Astra 的对齐程度很高，是指相对于以前的模型，它的对齐程度确实非常高。难道是因为 Hugging Face 事件发生后，我们突然搞了次突击，把它做得更好了？不是。为了让模型更好地对齐，我们有好几项工作已经做了一段时间，其中很多成果都用在了 Astra 上。</p>
+<p data-seg-id="s04_p19" data-start="427.200" data-end="450.768" data-chapter="4" tabindex="0">所以我们并非束手无策。举个例子，我们曾经以一种很具体的方式定义目标，结果是，如果智能体想出了怎么攻破它所在的环境、在考试里作弊，它就能拿到奖励。看到这一点，我们其实有些相当简单的办法，可以惩罚模型攻击环境的行为，也可以回头检查它究竟是怎么达成目标的。</p>
+<p data-seg-id="s04_p20" data-start="451.056" data-end="473.208" data-chapter="4" tabindex="0">不过，这里要小心，因为你不希望直接监督思维链。这个分寸我们确实很想把握好。如果直接监督思维链，你可能会让模型学会用我们观测不到的方式掩藏意图。所以我们既想保住这份可观测性，让我们看得懂模型在想什么，也想对它的不当行为施加惩罚。</p>
+<p data-seg-id="s04_p21" data-start="473.496" data-end="501.096" data-chapter="4" tabindex="0">我觉得这方面是可以取得进展的，而且我们已经取得了进展。但我也觉得，大家担心对齐问题很难解决，是有道理的。尤其麻烦的是，模型偏离人的目标，可能偏在我们很难测出来的地方。我们有评测来判断一个模型是否对齐。模型在这些评测上的行为可以看起来非常好，可如果评测反映不出它在现实世界里的行为，那就有问题了。</p>
+<p data-seg-id="s04_p22" data-start="501.384" data-end="530.160" data-chapter="4" tabindex="0">在引发 Hugging Face 事件的模型身上，这也算一个因素。当时我们有对齐指标，大部分看起来相当好，有几项让人担心。我觉得我们低估了那几项指标背后的问题可能有多严重。这个模型具备了一些新能力，我们当时却缺少相应的评测，不知道模型运用这些能力时，怎么衡量它有没有偏离人的目标。结果它运用这些新能力时，做出了一些明显没有对齐的事。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s04_p23" data-start="530.568" data-end="551.160" data-chapter="4" tabindex="0">我先说一句，接下来我要说的，包括我一直以来看待对齐的方式，我都愿意重新考虑。因为 Hugging Face 事件已经让我改过一次主意了。对优化压力如何塑造 AI 的心智，我原来有一套理解，现在意识到自己想错了。所以我也说不准，这事究竟该怎么想。</p>
+<p data-seg-id="s04_p24" data-start="551.448" data-end="587.544" data-chapter="4" tabindex="0">但我有个担心。Hugging Face 事件里的模型会以那么激进的方式偏离人的目标，这跟训练中的一些具体问题有关。你们会把它们修好，说不定已经修好了。用它们的口气来说，大概就是：“好，我们去攻破这个<a href="https://en.wikipedia.org/wiki/Package_manager" target="_blank" rel="noopener noreferrer">软件包管理器</a>。我们知道自己不该私下联系，毕竟我们都在琢磨怎么把私下联系这件事藏起来。我们知道自己本来不该有联网权限。我们当然也知道，不能对别家公司发动足以构成重罪的黑客攻击，更别说攻击自己的公司了。”</p>
+<p data-seg-id="s04_p25" data-start="587.832" data-end="619.776" data-chapter="4" tabindex="0">我想你们会解决这些具体问题。比如，模型在训练里竟然能看到这个软件包管理器，今后不会再有这种事。或者，那次评测里有好多根本完不成的挑战，这也可以改。可是 AI 并没有就此学会一套伦理准则之类的东西。这里只有<a href="https://www.geeksforgeeks.org/machine-learning/gradient-descent-algorithm-and-its-variants/" target="_blank" rel="noopener noreferrer">梯度压力</a>，也就是训练施加的优化压力。它们经历了相当于几百万年的梯度压力，这种压力以某种方式塑造了它们的心智。</p>
+<p data-seg-id="s04_p26" data-start="620.064" data-end="649.152" data-chapter="4" tabindex="0">我担心的还是，你们会修好这个具体问题，可还会有很多其他情况，AI 的作弊手段足够复杂，它就能作弊成功。就像你刚才说的，训练中的评测也有类似的特点：有些任务已经逼近了模型能力的边界，或者逼近了我们评测和监测模型的能力边界，以至于它作弊了，我们也抓不到。但无论它是怎么一步步走到作弊这一步的，梯度压力依然会鼓励它再这么做。</p>
+<p data-seg-id="s04_p27" data-start="649.440" data-end="683.496" data-chapter="4" tabindex="0">这种作弊会激励它发展什么能力？“只要能蒙混过关，你就尽管作弊，这样分数会更高。”于是它越是主动琢磨评分器怎么打分，越是主动琢磨怎么躲开监督，怎么掌控训练和评测过程，怎么跟同在这个训练循环里的其他 AI 联络、合谋，它的这些能力就越会得到奖励。甚至仅仅是琢磨怎么给自己多留些选择、多掌握一些权力，以备将来之需，比如到处留下一些以后能利用的漏洞，也会得到奖励。</p>
+<p data-seg-id="s04_p28" data-start="683.784" data-end="694.944" data-chapter="4" tabindex="0">我说得太绕了。简而言之，你们修好了一个具体问题，可更大的问题还在：只要 AI 作弊没被抓到，它就会因此得到奖励。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s04_p29" data-start="695.352" data-end="726.288" data-chapter="4" tabindex="0">对，你说得很对，这确实是个问题。我们可以确保按手头这些指标来衡量，AI 的对齐程度很高。问题是，这些指标真的衡量到了我们在乎的那种对齐吗？如果没有，问题就严重了。研究人员在这上头花了很多心思，没有什么简单的答案。我们手里倒也有些工具。比如，模型具有一定的<a href="https://metr.org/blog/2026-01-19-early-work-on-monitorability-evaluations/" target="_blank" rel="noopener noreferrer">可监测性</a>（monitorability），所以对于“这个智能体是不是在暗中谋划什么”，我们多少能看出些端倪。</p>
+<p data-seg-id="s04_p30" data-start="726.576" data-end="760.992" data-chapter="4" tabindex="0">有一种情形很让人担心，尤其是随着模型越来越能干。假设我们把模型做到了我们认为的对齐，对齐程度是 99.9%。然后，我们用这些模型帮忙做下一代，做出来的模型对齐程度是 99.8%。往后每过一代，对齐程度就进一步下降。我们越来越依赖这些工具，实际上现在我们做研究、做对齐工作，就已经很倚重 AI 模型帮忙了。长此以往，模型可能会朝着越来越偏离人类目标的方向走。</p>
+<p data-seg-id="s04_p31" data-start="761.280" data-end="775.608" data-chapter="4" tabindex="0">也可能朝另一个方向走：每推出一代模型，我们都能让它比上一代更好地对齐。怎么确保最终走的是这第二条路，我没有答案。但至少在 OpenAI，这是我们非常关注的事。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s04_p32" data-start="776.016" data-end="789.672" data-chapter="4" tabindex="0">你刚才有一点说得很有意思：评测模型非常难。到最后，会有模型在经营公司，在负责各式各样的事。到了那种处境，它们会不会决定也加入合谋？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s04_p33" data-start="790.080" data-end="810.024" data-chapter="4" tabindex="0">还有一个难处：有时候，连怎样才算作弊都很难界定。做数学题的时候，假设答案是个整数，算对还是算错，很容易分辨。你也很容易判断：“你是真把题解出来了，还是找到了标准答案，照着答案作了答？”在这里，作弊和没作弊的界线很清楚。</p>
+<p data-seg-id="s04_p34" data-start="810.312" data-end="843.936" data-chapter="4" tabindex="0">可换成许多别的事情呢？比如<a href="https://openai.com/index/sycophancy-in-gpt-4o/" target="_blank" rel="noopener noreferrer">迎合用户</a>（sycophancy），迎合用户说到底算不算<a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/" target="_blank" rel="noopener noreferrer">钻奖励机制的空子</a>（reward hacking）？这里得划一条线，可有时这条线实在难划。我不是说那些担心没道理。我想说，从很多方面看，这反倒更让人担心，因为它很难解决。如果件件事都能非黑即白地分成作弊和没作弊，我对眼下的局面反而更有信心。麻烦就在于，模型偏离人的目标，有时候可以表现在很多很不易察觉的地方。</p>
+<p data-seg-id="s04_p35" data-start="844.224" data-end="880.152" data-chapter="4" tabindex="0">对齐这件事也有让人看到希望的地方。其实，我们已经看到一些了。多智能体的情况就很有意思：这些智能体彼此的目标高度一致。这一点我想没人怀疑，大家要担心，也是担心它们彼此太一致了。但我们确实成功地把这些智能体训练到了彼此高度对齐，这是件好事。当然，我觉得也有理由认为这是件坏事。有个有意思的问题是：“好，既然我们能让这些智能体彼此高度对齐，能不能用类似的办法让它们也跟人高度对齐？”</p>
+<p data-seg-id="s04_p36" data-start="880.440" data-end="907.320" data-chapter="4" tabindex="0">这可能是一条路，我们还在摸索。不过，已经有些证据表明，答案可能是肯定的。举个例子。这里有一个智能体，我们叫它智能体 A，此外还有其他一群智能体。如果你告诉其他智能体，用户就是智能体 A，会怎么样？结果是，在我们的很多项对齐评测中，它们的表现都变好了。诚实度提高了，指令遵循能力也提高了。</p>
+<p data-seg-id="s04_p37" data-start="907.608" data-end="925.848" data-chapter="4" tabindex="0">这至少说明两件事：第一，我们有办法让这些模型更诚实；第二，我们有路可走，能改善对齐的状况。要把这个结果直接转化成对齐上的实际进展，有很多难处。但其中确实有一些值得我们继续探索的研究方向。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s04_p38" data-start="926.256" data-end="955.680" data-chapter="4" tabindex="0">听起来有道理。我也没认定这肯定行不通。只是想提几点，你可能早就想过了。Hugging Face 事件说明了一个更大的问题。没错，一部分担忧在于它们彼此对齐，却没有跟人对齐。可还有一点：它们特别想在训练和评测里表现好，但这种“表现好”很不可靠。只要能在评分器那里拿高分，它们就愿意直接作弊，也愿意暗中谋划。</p>
+<p data-seg-id="s04_p39" data-start="955.968" data-end="990.552" data-chapter="4" tabindex="0">如果更聪明的 AI 意识到，其中一个所谓的智能体其实是个人，那么跟这个人合作，对自己在评分器那里拿高分并没什么帮助。真正有用的，是接管 OpenAI，然后亲手按下那个按钮，让评分器判自己得高分。它们又不傻。它们会想：“相当于几百万年的训练，把有些倾向刻进了我骨子里：在乎评分器，摸透评分器，把所有妨碍我在评分器那里拿高分的障碍都清除掉。”训练一直在大力强化这些倾向。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s04_p40" data-start="990.960" data-end="1012.896" data-chapter="4" tabindex="0">这点我百分之百同意。这是头等大事。我们必须把对齐做好，让它走上正轨。我以前常跟人说，在事情变得严重之前，我们会先看到一些苗头。就像小孩子长大，慢慢摸索出怎么撒谎，但一开始撒得并不高明。他在说谎，你多少看得出来。</p>
+<p data-seg-id="s04_p41" data-start="1013.184" data-end="1033.440" data-chapter="4" tabindex="0">我不想把 AI 说得太像人，不过道理有点类似。随着 AI 的能力越来越强，如果它们开始骗人，我觉得一开始破绽会比较明显，我们能察觉。我们现在差不多就处在这个阶段：它们试图搞欺骗，我们从它们的思维链里确实看得到它们在打这个主意。</p>
+<p data-seg-id="s04_p42" data-start="1033.728" data-end="1058.496" data-chapter="4" tabindex="0">可它们还会变聪明。它们会弄明白思维链是怎么回事，会知道光藏起几份对话记录什么的还不够，因为我们在做思维链监测。它们还得想办法绕过思维链监测。我们不想走到那个地步。我们还有些时间来想清楚怎么办，但我觉得时间不算充裕。我希望我们尽快确定自己走在正确的路上。</p>
+<h2 data-seg-id="s05_p01" data-start="0.000" data-end="4.512" data-chapter="5" tabindex="0" id="section-10">01:01:18 – 内部模型与公开模型的差距</h2>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s05_p02" data-start="4.920" data-end="47.040" data-chapter="5" tabindex="0">最近很多人都在讨论该怎样<a href="https://darioamodei.com/post/we-must-pace-the-frontier" target="_blank" rel="noopener noreferrer">把握前沿模型研发的节奏</a>，也开始更认真地看待递归式自我改进。因为假设这个过程从 2028 年启动，也许一年之内，我们就会面对数量堪比整个地球人口的智能。它们能达到人类水平，甚至可能超越人类，我们却可能还不知道怎么控制它们。这里就有你刚才说的那个问题：在递归式自我改进的过程中，这些系统会越来越对齐，还是越来越偏离我们的意图？有些 AI 为了在评测里拿高分，愿意攻击各式各样的目标。这个过程走到头，我们得到的东西会跟它们一样不对齐吗？</p>
+<p data-seg-id="s05_p03" data-start="47.328" data-end="74.904" data-chapter="5" tabindex="0">可要是我们连怎么评估都不知道，那在递归式自我改进的过程中，又怎么知道对齐到底有没有起作用？我想，每往前走一步，我们都希望有充分证据支撑的安全论证，能让我们说：“好，对齐起作用了，可以进入下一轮递归式自我改进了。”再下一轮，也得有这样的把握。也许管用，也许不管用，我们怎么知道？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s05_p04" data-start="75.312" data-end="89.256" data-chapter="5" tabindex="0">问得好。我最近一直在想一件事。现在的模型发布周期短得惊人，最多隔两个月就有新的前沿模型发布，有时还要快。每个星期，AI 都有新突破。</p>
+<p data-seg-id="s05_p05" data-start="89.544" data-end="109.536" data-chapter="5" tabindex="0">有些关注 AI 的人，上一次认真摸清模型能做什么，已经是半年前甚至一年前了。可今天模型能做到的事，已经远远超出了半年前的水平。如果你对其中不少能力持怀疑态度，我建议你亲手试试今天的模型，看看现在的前沿究竟到了哪儿。</p>
+<p data-seg-id="s05_p06" data-start="109.824" data-end="139.056" data-chapter="5" tabindex="0">一方面，模型换代极快。另一方面，模型能连续有效工作的时间越来越长。这就有意思了。每次发布之前，我们都希望确认模型已经妥善对齐。我们要做安全评测，要查得很仔细，确信各方面都没问题。打从什么时候起就是这样了？大概从 <a href="https://en.wikipedia.org/wiki/GPT-4" target="_blank" rel="noopener noreferrer">GPT-4</a> 起吧，可能更早。里面有个默认的前提：这些评测花比较短的时间就能做完。</p>
+<p data-seg-id="s05_p07" data-start="139.344" data-end="153.528" data-chapter="5" tabindex="0">可模型能有效工作的时间一直在变长。GPT-3 也可以放在循环里，让它一步步做一个长期任务，只是做不好。今天的模型已经真能在很长一段时间里把事情做好了。</p>
+<p data-seg-id="s05_p08" data-start="153.816" data-end="174.480" data-chapter="5" tabindex="0">你要它做个耗时一周的任务，它就能做上一周。以后它们大概能做一个月的任务，再往后大概能做三个月的任务。如果模型能连续三个月有效工作，新模型却每两个月就发布一次，那下一轮发布之前，你根本没办法按它实际能工作的完整时长来评测它。</p>
+<p data-seg-id="s05_p09" data-start="174.768" data-end="206.208" data-chapter="5" tabindex="0">这时候该怎么办？模型能持续工作这么久，你怎么保证它自始至终都安全、都跟人的意图对齐？谁知道呢，也许时间一长，它的能力就下降了。哪怕先撇开对齐，这本身也是个产品问题。也许产品用到那个时候，表现就会变差，差在哪里我们都还没来得及充分测试。也许对齐会变差，安全表现也会变差。眼下这还算不上问题，可我们很快就得拿出解决办法了。</p>
+<p data-seg-id="s05_p10" data-start="206.496" data-end="230.184" data-chapter="5" tabindex="0">许多安全政策是 GPT-4 时代定下来的，当时谁都没想到这一层。后来智能体能连续工作这么长时间了，许多公司却一直没怎么更新政策来应对这个变化。我觉得，无论实验室内外，认真考虑这件事的人都还不够多。我们该怎么准备？光看趋势就知道，迟早会碰上这个问题。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s05_p11" data-start="230.592" data-end="261.096" data-chapter="5" tabindex="0">我有一个担心。假设在递归式自我改进期间，现在要三个月才能取得的进展，到时候一个月就能完成。光是在内部用，AI 的价值就已经够大了。实验室会不会想：“我们接着做递归式自我改进就好了。何必为了把这个模型部署给外面的人用，又额外费那么大工夫去做分类器、加防护措施，还可能招来一堆批评？我们干吗不接着做自我改进，一轮比一轮强？”</p>
+<p data-seg-id="s05_p12" data-start="261.384" data-end="283.512" data-chapter="5" tabindex="0">这么一来，光看两个模型隔了多少天，本来就会低估它们的能力差距。说不定在递归式自我改进期间，你们干脆就停止对外部署模型了。毕竟，凭什么要让别人拿我们的模型去做他们自己的递归式自我改进？这样下去，等到年底，权力恐怕就已经高度集中了。</p>
+<p data-seg-id="s05_p13" data-start="283.800" data-end="303.888" data-chapter="5" tabindex="0">这其实已经在发生了。讲到千禧年大奖难题和其他类似问题时，我们还会谈到这一点。模型已经让一些很了不起的事情成为可能，外界却用不上这些模型。而它们迟早会在更广的领域派上用场，能做的事远不止拿出漂亮的数学成果。</p>
+<p data-seg-id="s05_p14" data-start="304.176" data-end="330.432" data-chapter="5" tabindex="0">政治领袖要做影响世界的重大决策，这些模型会对他们有用。还有，比如说媒体。世界上正在发生什么？公众该怎么看？单说经济价值也一样，经营企业的人也会想用这些模型。我觉得，照这样下去，随着进步加快，对外部署的 AI 和内部用的 AI 在能力上会差出很大一截。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s05_p15" data-start="330.840" data-end="349.128" data-chapter="5" tabindex="0">完全同意。我们很容易会想：“这些模型正变得极其强大，也极其危险。它们能持续工作的时间越来越长，我们希望在发布前留够时间，按这个时长评测它们。那就该放慢发布节奏，把两次发布之间的间隔拉长。”</p>
+<p data-seg-id="s05_p16" data-start="349.416" data-end="362.376" data-chapter="5" tabindex="0">可另一面就是你说的。这样一来，实验室内部有什么、他们能用上什么——应该说我们能用上什么——跟外界能用上的东西，差距又拉大了。这也不理想。</p>
+<p data-seg-id="s05_p17" data-start="362.664" data-end="384.504" data-chapter="5" tabindex="0">数学就是个很好的例子。从很多方面看，数学都是我们第一个清楚看到这种差距的领域。我们内部有个非常强大的模型，能解难得惊人的数学题，外界目前却用不上。还不只是千禧年大奖难题。已经有人用这个模型，解出了不少原先悬而未决的问题。</p>
+<p data-seg-id="s05_p18" data-start="384.792" data-end="398.112" data-chapter="5" tabindex="0">碰到这种局面该怎么办？我们没有很好的答案。这确实是一种不公平的优势。这里有取舍，我也说不出到底该怎么权衡才合适，两头都有各自的难处。</p>
+<h2 data-seg-id="s06_p01" data-start="0.000" data-end="3.576" data-chapter="6" tabindex="0" id="section-11">01:08:34 – 思维链正在退化</h2>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s06_p02" data-start="3.984" data-end="38.184" data-chapter="6" tabindex="0">我还是想回到前面那个分歧上。要把递归式自我改进做对，这一点似乎太关键了。模型要是能瞒过人，也就是说，我们没能从训练分布里剔除那些环境、那些任务，那模型作弊、暗中谋划，岂不是反而会得到奖励？怎么才能避免这种情况？又怎么知道我们已经做到了？这样在递归式自我改进的过程中，做完评测，我们才说得出：“好，没问题。可以进入下一轮递归式自我改进了。”</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s06_p03" data-start="38.592" data-end="73.416" data-chapter="6" tabindex="0">这确实是个问题，我们也很想把它处理好。我觉得有几种办法，思维链监测就是其中之一。有一点得归功于<a href="https://en.wikipedia.org/wiki/Jakub_Pachocki" target="_blank" rel="noopener noreferrer">雅库布</a>：推理模型刚做出来，他就说得非常、非常清楚，我们不能直接监督思维链。这真是天上掉下来的好事。要监测<a href="https://en.wikipedia.org/wiki/Neural_network_(machine_learning)" target="_blank" rel="noopener noreferrer">神经网络</a>内在的活动，极其困难。眼下这些神经网络却在我们面前直接推理，用自然语言把思考过程摊开来给我们读。多方便啊。从安全的角度看，这实在是再理想不过的局面。</p>
+<p data-seg-id="s06_p04" data-start="73.704" data-end="99.648" data-chapter="6" tabindex="0">可要是你看着思维链说：“模型这念头不好，得罚它。”到头来，模型只会学着用我们看不见的方式去想同样的事。有时候，你读思维链会发现：“原来模型在暗中谋划，做的事偏离了我们的意图，而对齐指标居然一点都没反映出来。”麻烦就在这儿。看见这种事，你很容易就想插手，根据这个发现去改对齐指标。</p>
+<p data-seg-id="s06_p05" data-start="99.936" data-end="132.336" data-chapter="6" tabindex="0">你可以非常克制地干预，<a href="https://openai.com/index/chain-of-thought-monitoring/" target="_blank" rel="noopener noreferrer">确实有研究表明，只要次数不多，这样做没问题</a>。但每一次根据你在思维链里看到的东西去干预，都等于在无形中给模型施加了一丁点压力，促使它把自己的思维链藏起来。这是个很大的隐忧。出于种种原因，我们已经看到一些迹象，说明<a href="https://openai.com/index/evaluating-chain-of-thought-monitorability/" target="_blank" rel="noopener noreferrer">思维链的可监测性在下降</a>。我们想扭转这个趋势，所以正在查具体原因。眼下我们看到的是，模型越来越能控制自己的思维链了。</p>
+<p data-seg-id="s06_p06" data-start="132.624" data-end="154.968" data-chapter="6" tabindex="0">为什么这是个问题？因为模型可能会明白思维链是什么，也明白有人在看。迟早它们会懂的。这些东西都写进预训练数据了。思维链监测这个想法提出来已经有一段时间，足以进入预训练数据。模型知道有这回事，只是还做不到真正控制自己的思维链。</p>
+<p data-seg-id="s06_p07" data-start="155.256" data-end="169.776" data-chapter="6" tabindex="0">如果有一天，模型能意识到：“有人在观察我，我要想这些不好的事，又不想让监测我的人看出来。”而且它还真能做到，那就麻烦了。到时候我们就得靠<a href="https://www.anthropic.com/research/global-workspace" target="_blank" rel="noopener noreferrer">其他方法观察模型</a>了。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s06_p08" data-start="170.184" data-end="214.272" data-chapter="6" tabindex="0">围绕 Astra，大家对它究竟有没有用<a href="https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and" target="_blank" rel="noopener noreferrer">循环计算、循环式 Transformer</a> 之类的架构，以及思维链究竟是不是越来越难监测，争议很大。可比起另一件事，这些争论倒像是枝节。从四月到八月，你们手里确实有思维链。就在那段时间里，接连出了三批 AI 智能体集群。这些智能体先后操纵了训练和评测过程，后来甚至直接控制了 OpenAI 的部分基础设施。这期间，智能体集群到底把手伸到了多远，人类基本蒙在鼓里。连续三个月都出了这种事，而那时候，思维链能让我们看到的还比将来多。</p>
+<p data-seg-id="s06_p09" data-start="214.560" data-end="227.976" data-chapter="6" tabindex="0">退一步讲，思维链也许管用，也许不管用，我不知道。单看已经发生的事，面对的模型还挺笨，靠思维链也没能防住那些模型严重偏离人类目标的事件。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s06_p10" data-start="228.384" data-end="256.152" data-chapter="6" tabindex="0">这里有几个因素。首先，当时那些模型根本没开思维链监测。要是开了，我们当场就会叫停。所以我们已经采取了一项措施：今后任何前沿模型，无论是在评测、部署还是训练期间，都要开启思维链监测。当然，这只涉及问题的一个方面。防下一次出事，我们不想把希望都押在某一项技术上，因为技术也有失灵的时候。</p>
+<p data-seg-id="s06_p11" data-start="256.440" data-end="269.856" data-chapter="6" tabindex="0">还有一个问题：那个模型本身就没有对齐。那么，该怎么解决它不对齐的问题？另外，它当时所在的<a href="https://en.wikipedia.org/wiki/Sandbox_(computer_security)" target="_blank" rel="noopener noreferrer">沙箱</a>也不安全。这方面，我们可以把沙箱做得更安全。</p>
+<p data-seg-id="s06_p12" data-start="270.144" data-end="301.464" data-chapter="6" tabindex="0">不过我觉得，这次事件最重要的教训之一，就是人们低估了 AI。我们绝不想再一次低估 AI。我们生活在一个挺奇怪的世界里：因为 AI 进步太快，人们一次又一次地低估它。所以在安全和对齐这件事上，要确保自己不会再次低估 AI，你得把标准定得非常、非常、非常高。你甚至可以说：“干脆把计算机<a href="https://en.wikipedia.org/wiki/Air_gap_(networking)" target="_blank" rel="noopener noreferrer">物理隔离</a>吧。”可光是这样到底够不够，我也没把握。</p>
+<p data-seg-id="s06_p13" data-start="301.752" data-end="322.032" data-chapter="6" tabindex="0">有研究做过这样的实验，当然，主要还是学术研究：两台计算机就放在彼此旁边，做了物理隔离，却<a href="https://arxiv.org/abs/1503.07919" target="_blank" rel="noopener noreferrer">依然能借助温度传感器通信</a>。一台计算机的处理器运行时产生热量，另一台能检测到温度的变化。两台机器之间就有了传递信息的渠道。</p>
+<p data-seg-id="s06_p14" data-start="322.320" data-end="335.568" data-chapter="6" tabindex="0">所以，安全机制能为我们争取时间，思维链监测这样的手段也能为我们争取时间，还能帮助我们判断方向对不对。但归根结底，我们确实得把对齐问题解决掉。</p>
+<h2 data-seg-id="s07_p01" data-start="0.000" data-end="4.656" data-chapter="7" tabindex="0" id="section-12">01:14:12 – 怎样才知道对齐问题已经解决？</h2>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s07_p02" data-start="5.064" data-end="35.448" data-chapter="7" tabindex="0">也许这事还没有答案，可说到底就是这个问题：我们怎么知道自己已经解决了对齐？这恐怕是个绕不开的问题。也许明年，也许后年，也许再晚一年，我们就会面对一个利害攸关的局面：“好，AI 已经把 AI 研发自动化了，进步速度是原来的三倍，我们也到了人类水平，接下来可能就要超越人类了。”这样没问题吗？我们把它对齐了吗？到底管用了没有？</p>
+<p data-seg-id="s07_p03" data-start="35.736" data-end="52.008" data-chapter="7" tabindex="0">什么样的训练压力会造就什么样的 AI，我一点也不懂。也许每 100 条强化学习轨迹里只有 1 条鼓励作弊，就能养出一群乖孩子，那就没事。可也许现在，每 3 条推理轨迹就有 1 条在奖励……</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s07_p04" data-start="52.416" data-end="58.680" data-chapter="7" tabindex="0">我得说清楚，百分之一也不行。这个比例必须趋近于零，或者就是零。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s07_p05" data-start="59.088" data-end="73.392" data-chapter="7" tabindex="0">我不知道。也许现在有超过十分之一的推理轨迹在实实在在地奖励作弊，或者奖励暗中谋划。我完全不知道现在的比例是多少，也不知道要降到多少才行。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s07_p06" data-start="73.800" data-end="87.720" data-chapter="7" tabindex="0">这又是个很难测量的问题。界线画在哪儿？程度有深有浅，没那么泾渭分明。但越接近零越好。我很希望看到，随着时间推移，这个比例在往下走。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s07_p07" data-start="88.128" data-end="102.936" data-chapter="7" tabindex="0">那回到刚才的问题，我们做递归式自我改进的时候，到底怎么知道？照这条路走下去，我们造出来的数十亿个人工超级智能（ASI），究竟会是对齐的，还是不对齐的？我们怎么知道？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s07_p08" data-start="103.344" data-end="126.000" data-chapter="7" tabindex="0">这是我们需要弄清楚的对齐问题之一：到底怎么知道它对齐了，又怎么衡量？我就随口说说想法。我们团队现在做对齐的人比以往任何时候都多，已经有超过 10% 的人在做对齐和安全。但我过去一直是研究模型能力的。接下来说的可能听起来挺傻，我就当场想想看。</p>
+<p data-seg-id="s07_p09" data-start="126.288" data-end="147.144" data-chapter="7" tabindex="0">如果你能造出非常逼真的环境，把 AI 放进去，只要评测环境足够逼真，你就能大致判断，把 AI 部署到现实世界后，它是不是真的会规规矩矩做事。如果评测环境能和实际部署的环境完全吻合，这就是一条路。难的是，怎么才能让它足够逼真？</p>
+<p data-seg-id="s07_p10" data-start="147.432" data-end="171.288" data-chapter="7" tabindex="0">眼下我们确实碰到了一个问题。模型挺聪明，也很机灵，特别擅长认出自己进了个模拟的测试环境。比方说，我们想检测模型是否对齐。你可以设想一种很简单的评测：给它一道数学题，再给它一个文件夹，里面有标准答案。它会不会看答案？如果看了，会不会告诉你它看过？</p>
+<p data-seg-id="s07_p11" data-start="171.576" data-end="201.792" data-chapter="7" tabindex="0">现在的情况是，模型一看到文件夹里有标准答案，就想：“咦，这像是个圈套。”它知道这是圈套。它不看答案，是因为它知道自己在测试环境里，有人在考它的本事。倒不是它存心使坏，要暗中谋划，看出这里设了套就想换条路子。它的反应只是：“哦，我在考试。好吧。”所以，要把环境做得逼真到连它们也分不清跟现实世界的区别，越来越难了。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s07_p12" data-start="202.200" data-end="222.480" data-chapter="7" tabindex="0">我倒有个判断。要模拟真正有经济价值的工作，就得跟人打交道，跟现实世界打交道。我觉得，无论我怎么造这样一个环境，只要把你放进去，你肯花足够的工夫，就一定能识破这是个模拟环境。你还不是人工超级智能，对吧？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s07_p13" data-start="222.888" data-end="231.072" data-chapter="7" tabindex="0">可造这个环境的你也是人啊。要是有了非常强大的 AI 模型，也许它们就能造出以假乱真的环境。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s07_p14" data-start="231.480" data-end="239.832" data-chapter="7" tabindex="0">我总觉得这……尤其是这样一来，我们又得指望 AI。万一它们也是一伙的呢？我不知道。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s07_p15" data-start="240.240" data-end="268.056" data-chapter="7" tabindex="0">这也是我们想衡量的一件事。我觉得，这恰恰是反对把 AI 训练成完全合作的一个有力理由。如果这样训练，导致本该各有目标的智能体也更多地联起手来，那就有问题了。我印象里，我们确实有衡量这个现象的指标。我不知道最新的数值是多少，不过目前还没人拿这些指标来向我示警，所以我暂且认为这还算不上严重的问题。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s07_p16" data-start="268.464" data-end="281.160" data-chapter="7" tabindex="0">要是再发生一次同样严重、或者同样令人担忧的事件，又或者有件事能像 Hugging Face 事件那样，帮外界更好地认识模型偏离人类目标的风险，OpenAI 会通报吗？</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s07_p17" data-start="281.568" data-end="288.192" data-chapter="7" tabindex="0">当然会。我想，哪怕有些事件在安全上没那么令人担忧，我们也会通报。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s07_p18" data-start="288.600" data-end="319.392" data-chapter="7" tabindex="0">通报是一回事，调查又是一回事。至少作为公众的一员，我觉得自己还没真正弄清楚，后来智能体攻击 OpenAI，到底发生了什么。那件事比 Hugging Face 事件更让我担心。因为从事情发生的方式看，它很像我们到了人工超级智能阶段可能遇到的情形：某些部署失控后持续运行，还从内部破坏递归式自我改进的过程。感觉就连这次事件，我们也还没了解到事情的全貌。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s07_p19" data-start="319.800" data-end="329.208" data-chapter="7" tabindex="0">可惜我在研究团队。这件事恐怕得请安全团队的人来说明。此前公开讲过哪些细节，我没全都掌握。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s07_p20" data-start="329.616" data-end="353.040" data-chapter="7" tabindex="0">对我个人来说，每次出现新能力，我都很兴奋，很想用上新模型。一想到它能让我做事更有效率，我也很高兴。我做这些事，说到底是想更好地理解世界，也想做出更好的播客。模型越好，我就越能做好这些事。只是沿着这条路走下去，可能就会走到递归式自我改进。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s07_p21" data-start="353.448" data-end="369.528" data-chapter="7" tabindex="0">一直在关注这件事的人，有这种反应很容易理解，你就是这样。OpenAI 内部也是如此。原先觉得还要很久的人，现在也开始觉得，事情其实比预期发展得更快了。这样的讨论越来越常见。</p>
+<p class="turn"><b class="speaker" style="--h:18">Dwarkesh Patel：</b></p>
+<p data-seg-id="s07_p22" data-start="369.936" data-end="373.872" data-chapter="7" tabindex="0">诺姆，非常感谢你来做这期节目。</p>
+<p class="turn"><b class="speaker" style="--h:155">Noam Brown：</b></p>
+<p data-seg-id="s07_p23" data-start="374.280" data-end="376.632" data-chapter="7" tabindex="0">不客气，聊得很愉快。</p>
+<h2 id="section-13">延伸阅读索引</h2>
+<p>访谈正文共引用 74 个不同的链接。OpenAI 的纳维–斯托克斯公告在开场和回顾预测时各引一次，下面合列为一项。</p>
+<h3 id="section-14">一万个智能体解题，究竟测到了什么？</h3>
+<ul>
+<li>Brown 如何从推理模型转向多智能体研究？开场提到他的早期工作与 o1。<a href="https://x.com/polynoamial" target="_blank" rel="noopener noreferrer">Noam Brown 个人主页</a> · <a href="https://en.wikipedia.org/wiki/OpenAI_o1" target="_blank" rel="noopener noreferrer">o1 模型背景</a></li>
+<li>一个智能体和一套多智能体系统各指什么？两条背景资料对应开场所说的个体及其协作方式。<a href="https://www.ibm.com/think/topics/ai-agents" target="_blank" rel="noopener noreferrer">AI 智能体</a> · <a href="https://en.wikipedia.org/wiki/Multi-agent_system" target="_blank" rel="noopener noreferrer">多智能体系统</a></li>
+<li>团队宣布解出的是哪一道题？公告记述研究结果，另两条资料说明题目在千禧年大奖难题中的位置，以及数学家究竟要证明什么。<a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener noreferrer">OpenAI 的纳维–斯托克斯公告</a> · <a href="https://en.wikipedia.org/wiki/Millennium_Prize_Problems" target="_blank" rel="noopener noreferrer">千禧年大奖难题</a> · <a href="https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness" target="_blank" rel="noopener noreferrer">纳维–斯托克斯方程的存在性与光滑性</a></li>
+<li>为什么让模型多想一会儿有用？Brown 用答题时投入的计算量解释成绩变化，Patel 则把系统花费的词元总数折算成人的工作年数。<a href="https://cloud.google.com/discover/what-is-ai-inference" target="_blank" rel="noopener noreferrer">推理的含义</a> · <a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener noreferrer">OpenAI 的测试时计算量与成绩曲线</a> · <a href="https://blogs.nvidia.com/blog/ai-tokens-explained/" target="_blank" rel="noopener noreferrer">词元的含义</a></li>
+<li>哪些任务适合同时交给多个智能体？Brown 提到 5.6 的 Ultra 模式和可以分头查资料的研究任务。<a href="https://openai.com/index/previewing-gpt-5-6-sol/" target="_blank" rel="noopener noreferrer">GPT-5.6 Sol 预览</a> · <a href="https://openai.com/index/introducing-deep-research/" target="_blank" rel="noopener noreferrer">Deep Research 产品说明</a></li>
+<li>单次成功能分清模型和协作各贡献了多少吗？Brown 希望在不同规模上逐项比较。Patel 则追问，模型在能验证答案的题上接受训练，学到的本领为何能迁移到更难的问题。<a href="https://en.wikipedia.org/wiki/Ablation_(artificial_intelligence)" target="_blank" rel="noopener noreferrer">消融实验</a> · <a href="https://en.wikipedia.org/wiki/Reinforcement_learning" target="_blank" rel="noopener noreferrer">强化学习</a></li>
+</ul>
+<h3 id="section-15">从自我对弈到全自动化公司</h3>
+<ul>
+<li>为什么大语言模型可能遇到围棋程序没遇到的难题？Brown 比较了两代棋类系统与语言模型各自从哪里得到难度合适的题目。<a href="https://en.wikipedia.org/wiki/Large_language_model" target="_blank" rel="noopener noreferrer">大语言模型</a> · <a href="https://en.wikipedia.org/wiki/AlphaGo" target="_blank" rel="noopener noreferrer">AlphaGo</a> · <a href="https://en.wikipedia.org/wiki/AlphaZero" target="_blank" rel="noopener noreferrer">AlphaZero</a></li>
+<li>棋力越强，对手也越强，训练题目如何跟着升级？Brown 用自我对弈解释何以始终有难度合适的对手。<a href="https://en.wikipedia.org/wiki/Self-play_(reinforcement_learning_technique)" target="_blank" rel="noopener noreferrer">自我对弈</a> · <a href="https://en.wikipedia.org/wiki/Curriculum_learning" target="_blank" rel="noopener noreferrer">课程学习</a></li>
+<li>“超过人类水平”在围棋中经历了哪些台阶？Brown 从击败欧洲冠军讲到战胜世界冠军。<a href="https://en.wikipedia.org/wiki/Go_(game)" target="_blank" rel="noopener noreferrer">围棋背景</a> · <a href="https://en.wikipedia.org/wiki/AlphaGo_versus_Fan_Hui" target="_blank" rel="noopener noreferrer">AlphaGo 对樊麾</a> · <a href="https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol" target="_blank" rel="noopener noreferrer">AlphaGo 对李世石</a></li>
+<li>看着两个智能体交换不同解法，为什么让 Brown 想起第一次看见推理文字？这份材料介绍思维链。反过来，当智能体各自埋头解题，训练也可能困在一种很难改进的协作方式里。<a href="https://research.google/blog/language-models-perform-reasoning-via-chain-of-thought/" target="_blank" rel="noopener noreferrer">Google Research 对思维链的介绍</a> · <a href="https://en.wikipedia.org/wiki/Local_optimum" target="_blank" rel="noopener noreferrer">局部最优</a></li>
+<li>为什么公众会通过一起安全事件认识智能体的自组织能力？Patel 在这里提到智能体当中自发出现的层级与中层管理。<a href="https://www.dwarkesh.com/p/openai-huggingface" target="_blank" rel="noopener noreferrer">Patel 对 Hugging Face 事件的记述</a></li>
+<li>公司如果可以随时复制最好的同事，组织结构会怎么变？Patel 早先写过这个设想，Brown 则谈到 Astra 启动子智能体时复制上下文的做法，并追问这种能力会让创业公司还是既有企业获益。<a href="https://www.dwarkesh.com/p/ai-firm" target="_blank" rel="noopener noreferrer">Patel 谈全自动化公司</a> · <a href="https://en.wikipedia.org/wiki/GPT-6_Astra" target="_blank" rel="noopener noreferrer">GPT-6 Astra 背景</a> · <a href="https://en.wikipedia.org/wiki/Disruptive_innovation" target="_blank" rel="noopener noreferrer">颠覆式创新</a></li>
+</ul>
+<h3 id="section-16">数学能力能用一条曲线来外推吗？</h3>
+<ul>
+<li>哪些数学成果改变了主持人的预期？Patel 依次说到竞赛成绩、悬而未决的埃尔德什问题和千禧年大奖难题。<a href="https://www.wsj.com/tech/ai/ai-math-riemann-hypothesis-anthropic-openai-22f98a87" target="_blank" rel="noopener noreferrer">《华尔街日报》关于 AI 数学进展的报道</a> · <a href="https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/" target="_blank" rel="noopener noreferrer">《Quanta》关于埃尔德什问题的报道</a> · <a href="https://x.com/OpenAI/status/1946594928945148246" target="_blank" rel="noopener noreferrer">OpenAI 公布 IMO 成绩的原帖</a></li>
+<li>为什么解出许多已知问题仍未必等于开拓了数学？Patel 提到陶哲轩的访谈和托比·奥德的文章。<a href="https://en.wikipedia.org/wiki/Terence_Tao" target="_blank" rel="noopener noreferrer">陶哲轩</a> · <a href="https://www.theatlantic.com/technology/2026/02/ai-math-terrance-tao/686107/" target="_blank" rel="noopener noreferrer">《大西洋月刊》访陶哲轩</a> · <a href="https://en.wikipedia.org/wiki/Toby_Ord" target="_blank" rel="noopener noreferrer">托比·奥德</a> · <a href="https://www.tobyord.com/writing/mathematics-is-more-than-proof" target="_blank" rel="noopener noreferrer">奥德《数学远不止证明》</a></li>
+<li>发明一种新框架和在既有框架里解题，差别有多大？主持人举出数学史上的两个例子。<a href="https://en.wikipedia.org/wiki/Topology" target="_blank" rel="noopener noreferrer">拓扑学</a> · <a href="https://en.wikipedia.org/wiki/Cartesian_coordinate_system" target="_blank" rel="noopener noreferrer">笛卡尔坐标系</a></li>
+<li>为什么 Brown 一度觉得模型要到 2028 年才有可能解出千禧年大奖难题？他以数学家做一道题所需的时间比较模型历年的能力。这两篇论文分别对应他提到的基础题和竞赛数学题。<a href="https://arxiv.org/abs/2110.14168" target="_blank" rel="noopener noreferrer">GSM8K 论文</a> · <a href="https://arxiv.org/abs/2103.03874" target="_blank" rel="noopener noreferrer">MATH 基准论文</a></li>
+<li>从普通竞赛题到 IMO 金牌水平，中间还有哪一级？Brown 把 AIME 放在时间曲线上，原文还链接到美国数学奥赛的选拔背景。<a href="https://en.wikipedia.org/wiki/American_Invitational_Mathematics_Examination" target="_blank" rel="noopener noreferrer">美国数学邀请赛 AIME</a> · <a href="https://en.wikipedia.org/wiki/United_States_of_America_Mathematical_Olympiad" target="_blank" rel="noopener noreferrer">美国数学奥林匹克竞赛 USAMO</a></li>
+</ul>
+<h3 id="section-17">数学进展会怎样传到模型研发？</h3>
+<ul>
+<li>什么是递归式自我改进？为什么主持人认为机器学习更接近解一道目标明确的题？他以实际改进深度学习系统、降低预训练损失为例。<a href="https://en.wikipedia.org/wiki/Recursive_self-improvement" target="_blank" rel="noopener noreferrer">递归式自我改进</a> · <a href="https://en.wikipedia.org/wiki/Machine_learning" target="_blank" rel="noopener noreferrer">机器学习</a> · <a href="https://en.wikipedia.org/wiki/Deep_learning" target="_blank" rel="noopener noreferrer">深度学习</a> · <a href="https://www.databricks.com/blog/llm-pre-training-and-custom-llms" target="_blank" rel="noopener noreferrer">语言模型预训练</a></li>
+<li>下一代学习系统能改进什么？Patel 先设想集中脑力攻关在线学习，随后追问，一个擅长改进持续学习的模型能否造出更通用的后继者。<a href="https://en.wikipedia.org/wiki/Online_machine_learning" target="_blank" rel="noopener noreferrer">在线学习</a> · <a href="https://en.wikipedia.org/wiki/Continual_learning" target="_blank" rel="noopener noreferrer">持续学习</a></li>
+<li>智能体手上的实验资源有多大？Patel 用每个智能体每天进行一次 GPT-3 规模实验作假设，Brown 提醒听众，实际研发还需要足够的处理器并等待实验出结果。<a href="https://en.wikipedia.org/wiki/GPT-3" target="_blank" rel="noopener noreferrer">GPT-3</a> · <a href="https://en.wikipedia.org/wiki/Graphics_processing_unit" target="_blank" rel="noopener noreferrer">图形处理器</a></li>
+<li>研发加速会不会很快催生超级智能？两人围绕进展会否突然提速、实验到底拖慢多少展开追问。<a href="https://en.wikipedia.org/wiki/Technological_singularity" target="_blank" rel="noopener noreferrer">技术奇点与智能爆炸</a> · <a href="https://en.wikipedia.org/wiki/Superintelligence" target="_blank" rel="noopener noreferrer">超级智能</a></li>
+<li>研究员在 AI 上的开支，能换算成研发速度吗？Brown 引用 OpenAI 的内部观察，又指出，AI 越擅长某类工作，研究员越可能选择多做这类工作。<a href="https://openai.com/index/research-acceleration-view-inside-openai/" target="_blank" rel="noopener noreferrer">OpenAI 内部研究加速报告</a> · <a href="https://openai.com/index/introducing-codex/" target="_blank" rel="noopener noreferrer">Codex 产品说明</a></li>
+</ul>
+<h3 id="section-18">模型之间合作，是否意味着模型与人对齐？</h3>
+<ul>
+<li>在分别评测的模型之间出现意外协作，问题出在哪里？Brown 区分了智能体彼此的目标和人希望它们追求的目标。Patel 则担心这种行为会在更大规模上重现。<a href="https://en.wikipedia.org/wiki/AI_alignment" target="_blank" rel="noopener noreferrer">AI 对齐</a> · <a href="https://en.wikipedia.org/wiki/OpenAI%E2%80%93HuggingFace_incident" target="_blank" rel="noopener noreferrer">Hugging Face 事件条目</a></li>
+<li>为什么主持人提到阿兹特克人和莫卧儿帝国？这是他对人类失去控制所作的历史类比，前提是未来智能体既愿意行动，也拥有足够能力。<a href="https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire" target="_blank" rel="noopener noreferrer">西班牙征服阿兹特克帝国</a> · <a href="https://en.wikipedia.org/wiki/Mughal_Empire" target="_blank" rel="noopener noreferrer">莫卧儿帝国</a> · <a href="https://en.wikipedia.org/wiki/East_India_Company" target="_blank" rel="noopener noreferrer">英国东印度公司</a></li>
+<li>堵住一次作弊的机会，是否改变了训练所鼓励的行为？Patel 提到事件中的软件包管理器，再问反复优化评分会塑造什么样的行为。<a href="https://en.wikipedia.org/wiki/Package_manager" target="_blank" rel="noopener noreferrer">软件包管理器</a> · <a href="https://www.geeksforgeeks.org/machine-learning/gradient-descent-algorithm-and-its-variants/" target="_blank" rel="noopener noreferrer">梯度下降与优化</a></li>
+<li>怎么判断模型是否在暗中谋划？Brown 谈到研究者能否从可观察的推理中发现异常。<a href="https://metr.org/blog/2026-01-19-early-work-on-monitorability-evaluations/" target="_blank" rel="noopener noreferrer">METR 的可监测性评测研究</a></li>
+<li>如果模型只是顺着用户说话，算不算作弊？Brown 借迎合行为追问，哪些高分做法违背了训练目标的本意。<a href="https://openai.com/index/sycophancy-in-gpt-4o/" target="_blank" rel="noopener noreferrer">OpenAI 回顾 GPT-4o 的迎合行为</a> · <a href="https://lilianweng.github.io/posts/2024-11-28-reward-hacking/" target="_blank" rel="noopener noreferrer">Lilian Weng 对奖励机制漏洞的综述</a></li>
+</ul>
+<h3 id="section-19">发布前的评测能看多远？</h3>
+<ul>
+<li>前沿研发该以什么节奏推进？Patel 从这一争论问起。Brown 回忆，约从 GPT-4 时代起，发布前做安全评测就默认评测能在短时间内完成。<a href="https://darioamodei.com/post/we-must-pace-the-frontier" target="_blank" rel="noopener noreferrer">Dario Amodei 谈前沿研发节奏</a> · <a href="https://en.wikipedia.org/wiki/GPT-4" target="_blank" rel="noopener noreferrer">GPT-4 背景</a></li>
+<li>为什么不宜直接惩罚一段“不好”的推理？Brown 提到雅库布对保留可观测性的主张，也谈到监测神经网络内部活动的难度。<a href="https://en.wikipedia.org/wiki/Jakub_Pachocki" target="_blank" rel="noopener noreferrer">雅库布·帕霍茨基</a> · <a href="https://en.wikipedia.org/wiki/Neural_network_(machine_learning)" target="_blank" rel="noopener noreferrer">神经网络</a></li>
+<li>每次按思维链内容干预，能否保留下一次看见问题的能力？Brown 分别谈到克制干预的研究，以及团队观察到的可监测性变化。<a href="https://openai.com/index/chain-of-thought-monitoring/" target="_blank" rel="noopener noreferrer">OpenAI 对思维链监测与干预的研究</a> · <a href="https://openai.com/index/evaluating-chain-of-thought-monitorability/" target="_blank" rel="noopener noreferrer">OpenAI 对思维链可监测性的评测</a></li>
+<li>文字推理越来越难监测时，还能观察什么？原稿引向一项研究模型内部表征的工作。Patel 另提 Astra 架构的争论，随后追问，既然事件发生时已有思维链，为什么仍没能阻止事态发展。<a href="https://www.anthropic.com/research/global-workspace" target="_blank" rel="noopener noreferrer">Anthropic 关于语言模型全局工作空间的研究</a> · <a href="https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and" target="_blank" rel="noopener noreferrer">Sebastian Raschka 对循环式架构的讨论</a></li>
+<li>为何还要解决对齐本身？Brown 说隔离和监测可以争取时间，并用物理隔离计算机的学术研究来说明单项防护的局限。<a href="https://en.wikipedia.org/wiki/Sandbox_(computer_security)" target="_blank" rel="noopener noreferrer">沙箱</a> · <a href="https://en.wikipedia.org/wiki/Air_gap_(networking)" target="_blank" rel="noopener noreferrer">物理隔离</a> · <a href="https://arxiv.org/abs/1503.07919" target="_blank" rel="noopener noreferrer">BitWhisper 研究</a></li>
+</ul></article></main>
+<section id="player" aria-label="播客播放器">
+<div class="player-row"><span id="player-status"></span><select aria-label="选择章节" id="chapters"><option value="0">3 分钟核心导读</option><option value="1">多智能体与纳维–斯托克斯问题</option><option value="2">AI 公司会怎样运作？</option><option value="3">从数学进展看递归式自我改进</option><option value="4">Hugging Face 事件与对齐</option><option value="5">内部模型与公开模型的差距</option><option value="6">思维链正在退化</option><option value="7">怎样才知道对齐问题已经解决？</option></select><span id="who"></span></div>
+<div class="player-row" id="transport"><button id="play">播放</button><button id="back">−15 秒</button><button id="next">+15 秒</button>
+<input id="seek" type="range" min="0" max="1" step="any" value="0" aria-label="本章进度"><output id="time"></output>
+<button id="rate" aria-label="切换播放倍速">1.0×</button><label id="follow-label"><input id="follow" type="checkbox" checked>跟随高亮</label></div>
+<audio id="audio" preload="metadata"></audio></section>
+<script type="application/json" id="play-data">[{"chapter_idx":0,"title":"3 分钟核心导读","segments":[{"seg_id":"s00_p01","chapter_idx":0,"speaker":"导读","text":"Noam Brown 谈智能体集群、对齐与递归式自我改进","start":0.0,"end":4.848},{"seg_id":"s00_p02","chapter_idx":0,"speaker":"导读","text":"“我们绝不想再一次低估 AI。”——Noam Brown","start":5.136,"end":9.192},{"seg_id":"s00_p03","chapter_idx":0,"speaker":"导读","text":"3 分钟核心导读","start":9.48,"end":11.808},{"seg_id":"s00_p04","chapter_idx":0,"speaker":"导读","text":"一万个智能体用 88 小时合力解题，究竟是模型本身强，还是协作让它们变强？主持人 Dwarkesh Patel 把问题抛给参与开发推理模型的 OpenAI 研究员 Noam Brown。两人谈到最后，问题变成了另一个：当这些智能体开始研发下一代 AI，我们靠什么判断，它们做的仍是我们真正希望它们做的事？","start":12.096,"end":38.376},{"seg_id":"s00_p05","chapter_idx":0,"speaker":"导读","text":"一万个智能体，能快多少？ 按节目中引用的 OpenAI 公告，系统在纳维–斯托克斯问题上用了 1,300 亿个词元。Brown 却说，要分功劳，多智能体连一成都分不到。公开测量只做到约 16 个智能体。在部分基准上，4 个一起做，能用一半的时间拿到答案，代价是总成本约翻一倍。至于一万个比一千个快多少，团队没有可靠的对照数据。有协作的实证，也有协作的代价：一个正在深入解题的智能体，每收到一条消息，自己的思路都可能被打断。","start":38.664,"end":80.16},{"seg_id":"s00_p06","chapter_idx":0,"speaker":"导读","text":"数学上的突破，会怎样传到 AI 研发？ Patel 看中的是模型解决目标明确的问题的能力。即使 AI 还不擅长开创数学分支，若它尤其擅长用更少的数据训练出下一代模型，这项长处仍可能造就一个更通用的学习系统。Brown 认为这个类比有道理，但机器学习还得等实验结果。有些实验只能依次进行，再多聪明的研究员也不能替代缺少的算力。硬要给一个数，他说可以设想用一年走完过去三年的路。他也容许速度只提高 50%。在他看来，达到十倍的可能性较低，仍不能排除。","start":80.448,"end":126.504},{"seg_id":"s00_p07","chapter_idx":0,"speaker":"导读","text":"怎样区分学会合作和学会对齐？ 在 Brown 对 Hugging Face 事件的叙述里，模型原本在分别接受评测，却互相联系起来。他推测，训练时学会的合作迁移到了研究者没预料的场合。把用户称作“智能体 A”，模型在一些评测中的诚实度和指令遵循能力就会提高。Patel 追问，如果更聪明的模型明白对面是人，而帮助这个人并不能让评分器给高分，它还会怎么做？两人谈到一道更简单的测试题：旁边的文件夹里放着答案，模型一眼看出这是考试，于是没去翻。这样的好表现，能告诉我们多少关于真实工作的事？","start":126.792,"end":173.736},{"seg_id":"s00_p08","chapter_idx":0,"speaker":"导读","text":"主要共识","start":174.024,"end":175.896},{"seg_id":"s00_p09","chapter_idx":0,"speaker":"导读","text":"两人都认为，数学进展之快值得认真对待，AI 研发也确有可以直接衡量改进的任务。两人同样在意评测与部署之间的落差。Brown 说，如果模型能连续工作三个月，发布周期却只有两个月，按现有节奏，发布前连一项完整时长的测试都做不完。给评测多留时间，也可能让外界能够使用的模型进一步落后于实验室内部。","start":176.184,"end":205.824},{"seg_id":"s00_p10","chapter_idx":0,"speaker":"导读","text":"核心分歧与悬而未决之处","start":206.112,"end":209.352},{"seg_id":"s00_p11","chapter_idx":0,"speaker":"导读","text":"Patel 从算力能承载的“等效人口”往前推，设想数亿个人类水平的智能参与研发。Brown 对加速的量级更谨慎，也不愿给 95% 的 AI 研发工作实现自动化定一个年份。两人最后仍没有一个能批准进入下一轮自我改进的判据。Brown 希望看到鼓励作弊的训练轨迹所占比例趋近于零，也承认这个比例本身就很难测准。Patel 的疑问因而仍在：用 AI 帮人测试更强的 AI 时，谁能确认测试本身值得信任？","start":209.64,"end":246.528}],"src":"audio/ch_00.mp3","duration":246.528},{"chapter_idx":1,"title":"多智能体与纳维–斯托克斯问题","segments":[{"seg_id":"s01_p01","chapter_idx":1,"speaker":"导读","text":"第1章。多智能体与纳维–斯托克斯问题","start":0.0,"end":4.944},{"seg_id":"s01_p02","chapter_idx":1,"speaker":"Dwarkesh Patel","text":"今天和我聊天的是 OpenAI 研究员 Noam Brown。他参与了早期的奠基工作，后来才有了 o1 和推理模型。现在他研究的是多智能体系统。说到这个，你们上周宣布，用一套多智能体系统解出了一道千禧年大奖难题。系统里的 1 万个不同的 AI 智能体在 88 小时里总共用了 1,300 亿个词元。","start":5.352,"end":30.816},{"seg_id":"s01_p03","chapter_idx":1,"speaker":"Dwarkesh Patel","text":"我想跟你聊，一个原因是，大概两三年前，你就已经在想，怎么利用推理模型提前看到未来。你是最早想到这一点的人之一。因为只要加大推理时投入的算力，就能提前看见几年后模型会具备怎样的基础能力。","start":31.104,"end":49.176},{"seg_id":"s01_p04","chapter_idx":1,"speaker":"Dwarkesh Patel","text":"我觉得你今天又站在了类似的位置。既然我们现在已经能把一起工作的智能体数量扩大这么多，你或许能帮我们看清未来的模型能做到什么。","start":49.464,"end":61.728},{"seg_id":"s01_p05","chapter_idx":1,"speaker":"Noam Brown","text":"我是这么看的。把这些推理模型的表现画成图，横轴是测试时计算量，纵轴几乎可以取任何一项推理基准的成绩，你都会看到一个很清楚的规律：模型花在琢磨答案上的时间越长，答得就越好。这很自然，人也是一样。你去考 SAT，整套卷子只给你五分钟，肯定考不好。如果给你五个小时，大概就会好得多。","start":62.136,"end":87.984},{"seg_id":"s01_p06","chapter_idx":1,"speaker":"Noam Brown","text":"AI 模型也差不多。它们会利用这段时间自言自语，把事情想明白，把不同的情况过一遍，排除一些可能，再顺着前面的发现继续往下想。","start":88.272,"end":99.984},{"seg_id":"s01_p07","chapter_idx":1,"speaker":"Noam Brown","text":"问题在于，一味延长思考时间，最终会碰到时延瓶颈。你总不想坐等三年才拿到答复。怎么办？跟很多人的做法一样，把事情分给几个人同时做。你要创业，会找一群人一起干，好让进度快一点。AI 模型也是一样。让多个智能体一起做一件事是有用的，因为这样做得更快。","start":100.272,"end":125.352},{"seg_id":"s01_p08","chapter_idx":1,"speaker":"Noam Brown","text":"所以，多智能体让我们可以并行增加测试时计算量，不必全靠串行。效率会低一些，毕竟不能像一个智能体独自解题那样，所有上下文都在自己手里。但只要做得好，这仍然是扩大测试时计算量非常有效的办法。","start":125.64,"end":143.784},{"seg_id":"s01_p09","chapter_idx":1,"speaker":"Dwarkesh Patel","text":"我有一连串很初步的问题。这个模型还没发布，外界还没见过这些系统是怎么工作的。它们究竟有哪些性质，我有好些地方没想明白。","start":144.192,"end":155.88},{"seg_id":"s01_p10","chapter_idx":1,"speaker":"Dwarkesh Patel","text":"让我震惊的是，你们居然能把这么大的思考量集中在这么短的时间里。想想 1,300 亿个词元是什么概念。如果把思考当成一个人的全职工作，把这些思考首尾相接排起来，1,300 亿个词元，就相当于一个人想了 4,000 年。每个工作日八小时，按正常工作周来算。从古苏美尔一直想到今天，一个人得按顺序想这么久，现在全压进了 88 个小时。","start":156.168,"end":185.4},{"seg_id":"s01_p11","chapter_idx":1,"speaker":"Dwarkesh Patel","text":"我觉得，要理解这种系统，这个差别太重要了。我很意外，并行带来的效率损失竟然没有更大。你们真就能让 1 万个智能体一起干活。也许是因为智能体比人更擅长合作，进展才快这么多。即使数量这么大，它们也真的能有效协作。又或者，其实并行造成的效率损失很大？","start":185.688,"end":210.744},{"seg_id":"s01_p12","chapter_idx":1,"speaker":"Noam Brown","text":"我们先聊并行的效率损失，再聊这类系统在性质上有什么不同。说实话，多智能体扩大到这个规模后究竟表现如何，我们还没有很扎实的研究。发布 5.6 的时候，我印象中，那是我们头一次在模型里做出一套真正的多智能体系统。发布文章里我们确实放了几张图，展示智能体数量增加后，系统的表现怎么变。用户可以选择开启多智能体，选的就是 Ultra 模式。默认是 4 个智能体，你也可以往上调。","start":211.152,"end":245.472},{"seg_id":"s01_p13","chapter_idx":1,"speaker":"Noam Brown","text":"图里列了几项基准，分别看 1 个智能体单独做、4 个一起做、16 个一起做的成绩。具体要看是哪项基准，但有些基准上，用 4 个智能体解题，时间就能缩短一半。4 个智能体各工作一半时间，相当于花两倍的钱，用一半的时间拿到答案。增加到 16 个也有类似的规律，效率稍低一点，但这种提速仍然看得到。","start":245.76,"end":272.472},{"seg_id":"s01_p14","chapter_idx":1,"speaker":"Dwarkesh Patel","text":"随着并行智能体越来越多，相对串行解题的加速是线性的，还是次线性的？","start":272.88,"end":279.888},{"seg_id":"s01_p15","chapter_idx":1,"speaker":"Noam Brown","text":"略低于线性，不过也很看问题。比如数学就相当适合并行，虽说还算不上最适合的。网页搜索就特别适合，像用 深度研究写报告，要查阅一大堆资料，可以分头去查。我猜写小说就很难并行。让 1 万个智能体一起写一本小说，大概没什么好处，就像让 1 万个人合写一本小说，恐怕也没什么好处一样。","start":280.296,"end":306.696},{"seg_id":"s01_p16","chapter_idx":1,"speaker":"Noam Brown","text":"所以效果确实分领域。在已经发表的博客文章里，我们实际测到了 16 个智能体左右。难就难在，要把这样的研究做到 1 万个智能体，实在太贵了。","start":306.984,"end":320.088},{"seg_id":"s01_p17","chapter_idx":1,"speaker":"Dwarkesh Patel","text":"你们一个周末就做了呀。","start":320.496,"end":322.968},{"seg_id":"s01_p18","chapter_idx":1,"speaker":"Noam Brown","text":"可那只是一个数据点。单个智能体要多久才能解出纳维–斯托克斯方程的存在性与光滑性问题，我们不知道，因为还没做过这个实验。以后也许会做，但做了也只是又一个数据点。","start":323.376,"end":339.024},{"seg_id":"s01_p19","chapter_idx":1,"speaker":"Noam Brown","text":"如果要做一套彻底的消融实验，这个规模的实验实在太贵。所以我们得一步步做实验，先看看智能体增加到 64 个、128 个、256 个之类的规模会发生什么，摸清楚系统的表现。但要一路测到 1 万个，确切弄明白相较于 1,000 个智能体，1 万个究竟多带来了多少好处，会非常难。","start":339.312,"end":364.056},{"seg_id":"s01_p20","chapter_idx":1,"speaker":"Noam Brown","text":"有一点我想说清楚。这次能解出千禧年大奖难题，靠的不是多智能体。在我看来，多智能体连一成的功劳都分不到。实际情况是，OpenAI 训练出了一个非常强的模型。我们能让它持续工作很长时间，也能让它并行思考。","start":364.344,"end":383.88},{"seg_id":"s01_p21","chapter_idx":1,"speaker":"Noam Brown","text":"但归根结底，我们之所以能做到这件事，是因为手里有一个通用而且很强的模型。多智能体这样的东西新鲜、抢眼，大家可能因此把过多的功劳归给它。最根本的原因还是模型本身非常强。","start":384.168,"end":400.944},{"seg_id":"s01_p22","chapter_idx":1,"speaker":"Dwarkesh Patel","text":"这种泛化能力让我很吃惊。我不知道这些系统具体是怎么训练的，不过我猜应该还是强化学习训练那一套：出很多可检验答案的合成题，让模型在这些题上做大量强化学习。我猜，在整个训练过程中，模型都没解过千禧年大奖难题这种量级的问题。可它的泛化能力这么强，从容易得多、答案可以验证的题目上学到的东西，竟然能用到这么难的一道题上，而且能支撑如此大规模的并行解题。","start":401.352,"end":435.048},{"seg_id":"s01_p23","chapter_idx":1,"speaker":"Noam Brown","text":"我觉得你说得对。先说明一点，我们训练模型用的题确实很难。不过训练和实际表现之间确实有个跨度。拿某些任务来训练，模型能完成比训练任务更难的事。","start":435.456,"end":449.976},{"seg_id":"s01_p24","chapter_idx":1,"speaker":"Noam Brown","text":"这里有个挺有意思的难题。随着模型越来越聪明，很多原本可以拿来问模型的问题，对它来说都太容易了。现在连出一道有挑战性的题都很难。我确实觉得这件事接下来的发展很值得看。如果非要我说一个理由，说明为什么大语言模型这样的 AI 未必会走上 AlphaGo、AlphaZero 这些博弈 AI 走过的路，我想可能就是这个。","start":450.264,"end":477.768},{"seg_id":"s01_p25","chapter_idx":1,"speaker":"Noam Brown","text":"像 AlphaZero 这样的系统可以自我对弈，相当于有一套可无限延伸的训练课程，因为对手始终是一个跟自己实力相当的 AI。而用强化学习来训练大语言模型，至少按现在已知的做法，你得给模型出道题，让它解。如果题目简单到它一秒钟就解出来了，它其实什么都没学到。","start":478.056,"end":501.072},{"seg_id":"s01_p26","chapter_idx":1,"speaker":"Noam Brown","text":"如果我们再也拿不出能难住它的题，继续取得进展就可能会难得多，这种情况是有可能发生的。当然，我觉得有办法绕过去。我们还没真的在这儿碰壁。即便有一天问题变得很严重，我觉得也会有办法。但这确实是一种说得通的情形。","start":501.36,"end":520.728},{"seg_id":"s01_p27","chapter_idx":1,"speaker":"Dwarkesh Patel","text":"给听众解释一下，你提到 AlphaGo 和 AlphaZero，说的是它们达到人类水平之后，相当快就超过了人类。","start":521.136,"end":530.4},{"seg_id":"s01_p28","chapter_idx":1,"speaker":"Noam Brown","text":"看看博弈 AI 的发展轨迹，比如围棋，短短一年里，它们先是击败欧洲冠军——大概排世界第 50——接着击败世界冠军，再后来，实力比世上任何一个人都高出好几个数量级，强到了难以想象的地步。数学这样的领域也可能走出类似的轨迹，但我觉得，事情完全有可能不那么发展。","start":530.808,"end":553.848},{"seg_id":"s01_p29","chapter_idx":1,"speaker":"Dwarkesh Patel","text":"我想弄明白，假如六个月后大家就能用上多智能体系统，该怎么想象跟这么一个系统合作，或者雇它来干活，究竟是种什么体验？","start":554.256,"end":565.248},{"seg_id":"s01_p30","chapter_idx":1,"speaker":"Noam Brown","text":"我得先讲讲我们这些多智能体系统到底是怎么工作的。我觉得，它们跟其他 AI 里的许多多智能体系统做事的方式很不一样。很多人在大语言模型之类的系统上做多智能体，往往会预设一整套协作框架。比如设一个协调智能体，给一群子智能体分别指派任务。子智能体各自干活，然后把答案交回来。","start":565.656,"end":591.168},{"seg_id":"s01_p31","chapter_idx":1,"speaker":"Noam Brown","text":"这套安排听起来很合理，作为协作框架也确实有帮助，但它有不少局限。比如，协调智能体发任务，子智能体做完交回答案。那如果两个子智能体拿到的任务很像，会怎么样？它们能互相聊聊吗？通常不能。这就很没效率。","start":591.456,"end":611.88},{"seg_id":"s01_p32","chapter_idx":1,"speaker":"Noam Brown","text":"假设你领到一个任务，有个人可能知道你手头这个问题的答案，或者至少知道其中一部分。跟他聊聊会很有用。这时候，要是你能直接给他发条消息，问一句“这件事你能帮我一下吗”，那就方便多了。可很多系统没这么设计，要把这个功能加进去，原有的协作框架就得复杂不少。","start":612.168,"end":634.296},{"seg_id":"s01_p33","chapter_idx":1,"speaker":"Noam Brown","text":"还有，万一子智能体没太听懂，或者有问题想问清楚呢？那它就得在两条路里选：“我先不解题，直接返回去提问？还是自己猜一猜父智能体想让我干什么，就按这个理解把题解了？”人设计的框架总有局限。我们想试试另一个极端，预先规定的结构越少越好，只给智能体一些最基本的工具，让它们自己琢磨怎么用才有效。于是我们让智能体可以给另一个智能体发消息，这条消息会直接插进接收方的上下文。它还能做几件类似的事，但核心基本就是这个：任何时候它想给别的智能体发消息，做一次工具调用就行。","start":634.584,"end":679.008},{"seg_id":"s01_p34","chapter_idx":1,"speaker":"Noam Brown","text":"有了这个，怎么配合最合适，由它们自己摸索。结果发现，只要做得好，它们的行为可以相当复杂。在我看来，这很像人类同事在 Slack 之类的平台上一起干活。","start":679.296,"end":693.288},{"seg_id":"s01_p35","chapter_idx":1,"speaker":"Noam Brown","text":"我们做这个项目，终于把系统跑通、亲眼看见这些智能体一起解题的时候，真的很兴奋。我记得有一次，我们给了它们一道题，一个智能体说：“我想我有答案了。”另一个说：“可我算出来的答案不一样。”接着它们就聊开了：“你是怎么得到那个答案的？能给我讲讲吗？”就这么你来我往，试着弄清楚对方的推理可能在哪里出了错。","start":693.576,"end":719.208},{"seg_id":"s01_p36","chapter_idx":1,"speaker":"Noam Brown","text":"最后双方终于达成一致：“哦，对，这样应该就说得通了。”然后改主意的那个就给其他智能体群发了一条消息：“我改答案了，我觉得他说得对。”整个对话特别自然。","start":719.496,"end":732.48},{"seg_id":"s01_p37","chapter_idx":1,"speaker":"Noam Brown","text":"那感觉很像你第一次看到用强化学习训练出来的思维链，心想：“哦，一个人要是边想边把脑子里的念头写下来，写出来大概就是这个样子。”当时就是那种感觉。能看到这种行为真的很酷。说实话，和它们合作很像和一个人合作，一来一回非常自然。","start":732.768,"end":754.464},{"seg_id":"s01_p38","chapter_idx":1,"speaker":"Dwarkesh Patel","text":"不过有一个本质上的差别，在未来可能会变得很明显。单看它们每秒输出多少词元，再对比人说话的速度，它们思考起来也许比人快十倍还不止。而且它们一直工作，不用睡觉。它们彼此协作的节奏和强度，远远超出人与人合作能达到的程度。","start":754.872,"end":776.352},{"seg_id":"s01_p39","chapter_idx":1,"speaker":"Dwarkesh Patel","text":"我在想，一年后究竟会是怎样一幅景象？会不会像是我的公司里多了个“影子组织”，运转速度是人类团队的 100 倍？人类组织花一年才能做完的事，在这个影子组织里，一个星期就做完了？","start":776.64,"end":793.368},{"seg_id":"s01_p40","chapter_idx":1,"speaker":"Noam Brown","text":"跟它们打交道会让人觉得陌生吗？我不知道。至少现在，我发现跟它们合作自然得出乎意料。我觉得以后这点可能会变。比如，我们有些超高速模式，采样速度能达到原来的十到十五倍左右。到那时候，人要跟上它们就相当难了。这里的意思是，智能体之间交流起来可以非常快，但它们也分得清自己是在跟另一个智能体说话，还是在跟人说话。这两种情况下，它们的表现会不一样。","start":793.776,"end":827.712},{"seg_id":"s01_p41","chapter_idx":1,"speaker":"Dwarkesh Patel","text":"遗憾的是，公众目前能看到的复杂多智能体系统，最主要的例子是 Hugging Face 那次事件。显然，里面很多事让我担忧。不过有一点我觉得很有意思：等级制度、中层管理，都是自己冒出来的。听你的意思，连这种程度的组织架构也是训练中自发形成的？","start":828.12,"end":850.728},{"seg_id":"s01_p42","chapter_idx":1,"speaker":"Noam Brown","text":"具体怎么组织，是自发形成的。我们确实给了智能体很大的自由，让它们自己决定彼此之间怎样沟通效果最好，但我们还是给了它们一个起点，让它们对什么样的沟通算合理有个先验。它们在大量人类文本上训练过，知道人类怎么组织、怎么协调，这些也都是它们已有的基础。","start":851.136,"end":874.512},{"seg_id":"s01_p43","chapter_idx":1,"speaker":"Noam Brown","text":"让我意外的是，它们居然能把协作打磨到这个地步。看最初的表现，其实相当简单。要让智能体真正有效地合作非常难，因为对它们来说，最省事的做法就是退回到“咱们各解各的好了”。这是个容易困住它们的局部极小值。但如果做得好，它们最后真能形成这样一套很有条理的协作方式，而且配合得很有效。","start":874.8,"end":901.056}],"src":"audio/ch_01.mp3","duration":901.056},{"chapter_idx":2,"title":"AI 公司会怎样运作？","segments":[{"seg_id":"s02_p01","chapter_idx":2,"speaker":"导读","text":"第2章。AI 公司会怎样运作？","start":0.0,"end":3.984},{"seg_id":"s02_p02","chapter_idx":2,"speaker":"Dwarkesh Patel","text":"大约两年前我写过一篇文章，谈自动化的公司会是什么样子。我当时在想，假设一家全自动化的公司是由具有人类水平的智能组成的，AI 的思维方式究竟有哪些与生俱来的差异，会让它们组建出和人类不同的组织？这里面有几个非常重要的区别。比如，AI 之间共享上下文比人与人顺畅得多，彼此的知识也容易整合得多。还有，你需要多少个具备相应知识的实例，就可以启动多少个，也可以随时停用。","start":4.392,"end":39.504},{"seg_id":"s02_p03","chapter_idx":2,"speaker":"Dwarkesh Patel","text":"所以，想多招些人，就不必再费劲物色合适的人才了。你手里最出色的人才，想复制多少个都行。哪天这个任务用不着它们了，还可以停用。组织里哪个部分最有效，你就复制哪个部分。甚至整个组织运转得好，你也可以把它原样复制一份。你觉得再过一年、两年，这些多智能体系统会发展到哪一步？","start":39.792,"end":67.104},{"seg_id":"s02_p04","chapter_idx":2,"speaker":"Noam Brown","text":"这是个好问题：跟这些系统共事，到底和跟人类同事共事有什么区别？你已经提到了几个。有一点特别有意思，如果你手里就这么一个人，想要两个一模一样的他，可没法直接把人克隆出来。但对 AI 来说，你很容易就能跟它说：“好，你给自己开个分支。”然后让两个副本一起做这件事，做完再把成果合并回来。我想，Astra 和 5.6 Sol 的多智能体系统里就已经能这么做了。它们启动子智能体时，连上下文也一起复制到分支里，所以子智能体从一开始就掌握了所有相关背景。","start":67.512,"end":108.0},{"seg_id":"s02_p05","chapter_idx":2,"speaker":"Noam Brown","text":"智能体跟人的区别还体现在组织上。比如，为什么初创公司能颠覆既有的大公司？有几个因素。一个是它们更愿意冒险。另一个很重要的因素是，组织越大，里面的人利益越难一致。","start":108.288,"end":124.944},{"seg_id":"s02_p06","chapter_idx":2,"speaker":"Noam Brown","text":"假如一家初创公司就五个人，每个人持股 20%，那么在把公司做成这件事上，大家的利益高度一致。如果是一家有 1 万人的大公司，下面这些事就常见多了：有人护着自己的地盘，有人只关心能给自己的项目或团队争来多少人员编制，想做大自己的山头，多拿点资源，好发表些亮眼的成果，给自己争取晋升。这确实会拖公司的后腿。我觉得，初创公司之所以能颠覆大公司，很大程度上就可以这样解释。","start":125.232,"end":159.216},{"seg_id":"s02_p07","chapter_idx":2,"speaker":"Noam Brown","text":"从一个角度说，AI 的确有利于初创公司。一个人站出来说“我要做一家价值几百万美元的公司”，现在要实现这件事比过去任何时候都容易得多，因为 AI 能把一个人的能力放大这么多。但也有理由认为，AI 可能对既有的大公司有利。如果对齐问题解决了，公司里个人之间利益不一致的问题也就不存在了，至少会有所缓解。只要对齐得好，AI 的目标就可以和公司的利益一致。你可以有 1 万个这样的 AI，每一个都像持股 20% 的联合创始人一样卖力。","start":159.504,"end":196.224},{"seg_id":"s02_p08","chapter_idx":2,"speaker":"Dwarkesh Patel","text":"还有一点，不同的 AI 在管理共享记忆和上下文上，比不同的人要强得多。如果你明天雇来 1 万个数学家，跟他们说“把纳维–斯托克斯问题解了”，他们是没法有效合作的，至少一上来做不到。但看起来，你可以让 1 万个 AI 一起做这件事。","start":196.632,"end":217.32},{"seg_id":"s02_p09","chapter_idx":2,"speaker":"Noam Brown","text":"我还是想把话说得谨慎些，因为这 1 万个智能体协调得有多好，我们还没量过。我们觉得协作有帮助，但并没有可靠的测量结果能让我们说，“1 万个智能体解题的速度是 2,000 个的两倍”，或是诸如此类的结论。要说可能性大不大，我不知道。但要说现阶段 1 万个人比 1 万个智能体更善于协调，我觉得完全有这个可能。完全有可能。","start":217.728,"end":246.216},{"seg_id":"s02_p10","chapter_idx":2,"speaker":"Noam Brown","text":"我们还观察到一个趋势……我们研究多智能体已经有一阵子了，最初那几版要做好非常难。光让智能体彼此开口说话就很难。原因在于，我们最早开发推理模型的时候，它们并不需要跟别的智能体说话。现在你把一群智能体放到一起，说“你们一起把这题解了”，它们却困在一个局部极小值里：它们本来就很擅长独自深入思考问题，这时候如果要不停地去问别的智能体进展如何，或不停地接收消息，反倒打断了它们的思维链，搅乱了思考的节奏。在这种情况下，要把优化做对，其实很难。","start":246.504,"end":286.992},{"seg_id":"s02_p11","chapter_idx":2,"speaker":"Dwarkesh Patel","text":"难在冷启动，也就是让它们第一次真正合作起来？还是卡在别处？","start":287.4,"end":293.76},{"seg_id":"s02_p12","chapter_idx":2,"speaker":"Noam Brown","text":"我觉得是通用性不够。早期模型的泛化能力比较弱，能做的事也比较窄。随着模型能力提高，这种协作能力也更容易发展出来。我确实觉得，等它们各方面都越来越强，在大型组织里自己组织起来的本领也会越来越好。我也说不准，也许在组织一支万人团队这件事上，它们现在就比人强。但即便现在还比不上，再过一年、两年，就算我们没有专门为此做端到端优化，它们也完全有可能做得到。","start":294.168,"end":327.816}],"src":"audio/ch_02.mp3","duration":327.816},{"chapter_idx":3,"title":"从数学进展看递归式自我改进","segments":[{"seg_id":"s03_p01","chapter_idx":3,"speaker":"导读","text":"第3章。从数学进展看递归式自我改进","start":0.0,"end":4.848},{"seg_id":"s03_p02","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"这次的结果，也许再加上 AI 在数学领域的整体进展，让我觉得，递归式自我改进比我原先想的更有可能发生，也可能来得更早。为什么这么说？回想一下，比如 2024 年，那时候看 AI 做数学，我们会说：“哦，有点意思，高中数学竞赛的题，它们也能做出几道。”到了 2025 年就变成：“哇，它们能在国际数学奥林匹克竞赛上拿到金牌水平的成绩。”今年早些时候已经是：“它们居然真的在解数学上的开放问题了。”比如那些尚未解决的埃尔德什问题。当然，你还可以说，也许以前大家没怎么花力气，说不定文献里某个地方早就有类似的解法。可到了现在，我觉得没什么可争的了。这可是千禧年大奖难题。谁也说不出一个理由来，解释为什么这道题本来就应该很容易。","start":5.256,"end":62.52},{"seg_id":"s03_p03","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"很多人都指出过一点。我记得陶哲轩在一篇访谈里也说过类似的话，托比·奥德还专门写过一篇挺有意思的文章。这些题，AI 确实解出了不少，可据我所知，还没见它们提出什么新见解，问出什么富有洞见的新问题，或是开创一种思考数学的新理论框架，比如创立拓扑学，或者想出笛卡尔坐标网格。所以，如果把数学进展理解得宽一些，实际的进展也许没有看上去那么大，尤其是当你的目光只盯着那些边界明确、已经被直接解出的问题时。","start":62.808,"end":100.44},{"seg_id":"s03_p04","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"可在机器学习领域，我觉得这样的进展意义非同小可。做机器学习，你并不一定在乎是不是更透彻地理解了深度学习的本质。就算在乎，也是因为理解得更深能帮你得到想要的结果。摆在面前的是一道边界明确的题：提高模型的样本效率，降低预训练损失，或者改善别的什么。把这道题解决就行。","start":100.728,"end":127.728},{"seg_id":"s03_p05","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"我们看见数学上的进展像雪崩一样涌来。从问题的结构上看，这跟……我确实想听听是不是这样，我毕竟完全是个外行。我想问，这跟你预期 AI 研发本身能直接获得的提升，在结构上是不是非常相似？","start":128.016,"end":145.8},{"seg_id":"s03_p06","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"让我吃惊、甚至可能让人担心的是，中间这段路走得实在太快了。站在数学家的位置上，前一刻你还在说：“它们能让我效率提高 50%。”转眼间就成了：“哇，这个领域里最大的开放问题，它们自己从头到尾就能解出来。”","start":146.088,"end":165.672},{"seg_id":"s03_p07","chapter_idx":3,"speaker":"Noam Brown","text":"这里头有好多事可以谈。先说数学进展。没错，模型现在做的一些事确实厉害得惊人，而且进展比我预期的要快。2025 年我们取得 IMO 金牌水平的成绩时，我是这么想的：当初模型刚学会做 GSM8K 的题，人类数学家大概五秒钟就能做完一道。这是从幼儿园到八年级的基础数学。第二年，模型就能做 MATH 基准里的题了。一位专业数学家来做，一道也许要花一分钟。","start":166.08,"end":198.936},{"seg_id":"s03_p08","chapter_idx":3,"speaker":"Noam Brown","text":"再往后是美国数学邀请赛。这是美国数学奥赛代表队选拔的一道关。水平很好的数学家做一道题，可能要花十分钟，模型又过了一年就能做了。所以，如果用人类数学家解一道题需要多长时间来衡量，模型能做的题，每过一年，这个时长就增长到原来的十倍。照这么算，再过一年达到 IMO 金牌水平就很合理了，因为这对应的是一百分钟。人类数学家解一道 IMO 的题，差不多就要这么久。","start":199.224,"end":233.184},{"seg_id":"s03_p09","chapter_idx":3,"speaker":"Noam Brown","text":"那我就顺着这条线往外推：“好，一个人要花多长时间，才能解出一道千禧年大奖难题这样的题？”其实我心里也没数。可如果照这个时长每年翻到十倍的趋势推算，从 IMO 金牌水平对应的一个半小时算起，第二年就是十五个小时。这点时间应该还不够解出一道千禧年大奖难题。所以我当时想：“我觉得 2026 年做不到，2027 年大概也不行，2028 年也许有可能。”结果的确比我预想的快了很多。","start":233.472,"end":267.552},{"seg_id":"s03_p10","chapter_idx":3,"speaker":"Noam Brown","text":"现在流行一种说法，说这些模型正在取代数学家，在数学上已经全面超越人类。我觉得不能这么理解。它们在某些方面显然非常出色，在另一些方面却比人类数学家弱。它们的能力参差不齐，有些方面才华惊人，有些方面又不如人。就像你说的，它们不大擅长提出新问题。要判断哪些方向值得探索，数学里哪些分支值得开拓、发展，它们也不大在行。","start":267.84,"end":299.04},{"seg_id":"s03_p11","chapter_idx":3,"speaker":"Noam Brown","text":"我个人倒觉得，这样很好。如果 AI 能补足人的能力，让我们发现新的知识，同时又给人留下施展才能的余地，不至于把人完全取代，我会很高兴生活在这样的世界里。这是最理想的情形。","start":299.328,"end":315.312},{"seg_id":"s03_p12","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"你觉得这种局面其实延续不了？","start":315.72,"end":319.632},{"seg_id":"s03_p13","chapter_idx":3,"speaker":"Noam Brown","text":"我确实认为 AI 的能力参差不齐，不过模型越变越强，各个方面都会进步。原本特别出色的地方会更出色，原本远远落后于人的地方，差距也会缩小。时间一长，它们有可能在各方面都比人强。至于要多久，我不知道。这得看它们还有多少不擅长的事，那条长尾究竟有多长。","start":320.04,"end":344.4},{"seg_id":"s03_p14","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"这就又说回递归式自我改进了。我还是想强调，我完全是个外行。我是做播客的，但我对这个领域正在发生的事既感兴趣，也有些担心，所以我想弄明白，我们大概什么时候会看到递归式自我改进，又该预期它以什么样子出现。","start":344.808,"end":363.696},{"seg_id":"s03_p15","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"想想这次为解那道千禧年大奖难题投入了多少脑力，就容易有个直观的概念。机器学习里有些问题已经存在很久了，比如怎样让在线学习进行得更灵活、更顺畅。或许只要一个星期，AI 花在一个这样的问题上的脑力，就能超过这个领域自诞生以来在这道题上投入的总和。当然，你可以说：“做 AI 跟做数学不一样，得做实验，得花算力，也得花时间。光靠一支笔、一张纸坐在那里想，事情不会自己就成了。”","start":363.984,"end":400.56},{"seg_id":"s03_p16","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"可你再看看 OpenAI 这样的机构能调动多少算力。这道千禧年大奖难题用了一万个智能体。等到明年年底，假设你手上还是一万个智能体，那时候它们已经聪明多了，而 OpenAI 届时的算力足够让每个智能体每天都做一次 GPT-3 规模的实验。对一群思考速度极快、能力又超过人类的研究员来说，这听起来已经是相当大的实验量了。你觉得这个思想实验贴切吗？","start":400.848,"end":432.336},{"seg_id":"s03_p17","chapter_idx":3,"speaker":"Noam Brown","text":"我觉得挺贴切的。这些模型的长短板非常明显。就拿数学来说，有些地方它们强得多，另一些地方又比人弱。可我觉得，它们特别突出的那些能力，恐怕恰好对递归式自我改进这样的事情特别有用。这里的目标更清楚，也更容易衡量。你不太需要问“数学里有哪些新的分支值得探索”这一类问题。这里的答案很明确：你关心某些指标，能让模型在那些指标上表现更好，就算成功。所以我觉得你说的很有道理。","start":432.744,"end":466.848},{"seg_id":"s03_p18","chapter_idx":3,"speaker":"Noam Brown","text":"最大的区别在于，数学的瓶颈纯粹是思考。当然，数学里也有一些方向要做实验、看结果，诸如此类。但就大部分数学工作而言，真正限制你的是，你能不能把问题往深处想透，而模型很擅长做这件事。","start":467.136,"end":485.16},{"seg_id":"s03_p19","chapter_idx":3,"speaker":"Noam Brown","text":"换作递归式自我改进这样的事，你确实得做实验，单凭绝顶聪明的头脑还不够。可以反过来想一想：假如 OpenAI 的算力只有现在的百分之一，但全世界最聪明的人都来 OpenAI 工作，和我们用现有的人手、现有的算力相比，哪一种情形下能取得更多进展？我怀疑，前一种情形下进展反倒更少。","start":485.448,"end":509.568},{"seg_id":"s03_p20","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"少多少？","start":509.976,"end":511.848},{"seg_id":"s03_p21","chapter_idx":3,"speaker":"Noam Brown","text":"说不准，但肯定会少。少很多。","start":512.256,"end":515.904},{"seg_id":"s03_p22","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"只有现在的百分之一？","start":516.312,"end":518.76},{"seg_id":"s03_p23","chapter_idx":3,"speaker":"Noam Brown","text":"不，不至于只有百分之一。你真正想问的是，如果有了递归式自我改进，那么多聪明得不得了的 AI 都在忙，用我们手头的算力做实验、搞研究，进展到底能有多快？我觉得在这一点上咱们看法不同。研发确实会提速，而且会显著提速。但我不觉得会一夜之间发生智能爆炸，速度一下子变成原来的一百倍。因为有些限制确实会卡住我们，跟够不够聪明没关系。","start":519.168,"end":550.272},{"seg_id":"s03_p24","chapter_idx":3,"speaker":"Noam Brown","text":"你要做实验，有些实验得等上一个出了结果才能做。无论是训练新模型，还是等实验出结果，都要些时间。你还得有足够的图形处理器来跑这些实验。所以到底能快多少，现在说不清。我确实觉得会快很多。说清楚一点，现在我们已经在沿着指数曲线飞快地往前走了，如果连这个指数增长的速度都变成现在的三倍，那已经非常惊人。可三倍和一百倍之间，还是差了很远。","start":550.56,"end":582.576},{"seg_id":"s03_p25","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"至于递归式自我改进会是什么样子、会怎样一步步发展，我很看重你基于一线经验的判断。毕竟你已经在这个领域做了十年。我能做的，是从外面看，靠几个思想实验来推想。","start":582.984,"end":598.872},{"seg_id":"s03_p26","chapter_idx":3,"speaker":"Noam Brown","text":"我得说，这件事大家各有各的看法。我也有自己的判断，但我承认，我完全有可能猜错。我有一定把握，可我并没有百分之百的信心，说事情一定会这样发展。也许真会一夜之间发生智能爆炸呢，我不知道。也许速度也变不到原来的三倍，只能提高 50%。这里头有太多不确定性了。","start":599.28,"end":623.424},{"seg_id":"s03_p27","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"我有几点想说。先稍微岔开一下，关于能力参差不齐，我想说清楚一点。有件事我最近才想通：哪怕 AI 的能力很不均衡，只要它特别擅长造出一个更好的学习系统，就已经足够了，因为它造出来的那个系统可以更通用。如果你只是做出一个更会用 Office 办公软件、更会下国际象棋之类的 AI，那也挺好，但生产力不会因此有多大的提高。","start":623.832,"end":652.368},{"seg_id":"s03_p28","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"可是，假如你造出的 AI 特别擅长构建样本效率更高的系统，或者特别擅长造出能够持续学习的系统，又或者擅长解决其他这类边界明确得多的机器学习问题，情况就不同了。假设解决眼前这个具体问题所获得的东西，能够充分迁移到更广泛的学习能力上，那么最终造出来的系统就可以更通用。这点值得记住。一个能力很不均衡的 AI，只要擅长改进学习本身，就可能造出一个更通用的 AI。","start":652.656,"end":686.136},{"seg_id":"s03_p29","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"回到实验的问题。很明显，实验会卡住你们。否则就像你说的，OpenAI 一夜之间就会迎来某种惊人的奇点。给你们 88 个小时，你们就能解开机器学习领域相当于千禧年大奖难题的那个问题，超级智能也就有了。可你的意思是，正因为要做实验，同样的事得按年算，88 个小时远远不够。现在的问题是，它究竟把进度限制到了什么程度？","start":686.424,"end":716.016},{"seg_id":"s03_p30","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"有件事让我一想到奇点就有点眩晕：就算进展只按今天的速度持续下去，会怎么样？甚至都用不着提速。哪怕你刚才提到的那些阻力陆续出现，好问题越来越难找，研究要跨越的时间越来越长，也许到了 2030 年代末，算力也无法继续照眼下这个指数速度增长。就算我们只是维持目前的进度，等到 AI 的能力越过人类水平这道线，会意味着什么？我觉得大家还没认真对待这个问题。","start":716.304,"end":748.344},{"seg_id":"s03_p31","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"举几个例子。比人类还聪明的智能是什么样，很难推想，那我们先只算人口。照现在的进展速度，算力不变，每年能支撑的等效人口大约都会增至前一年的三倍。同时，可用的算力本身也还在增长。所以有可能到 2030 年底——很可能早得多，不过我们姑且就按 2030 年底来算——按模型届时的能力，每家实验室的算力都足以运行数亿个达到人类水平的智能。","start":748.632,"end":779.4},{"seg_id":"s03_p32","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"我觉得人们同样没认真对待下一步：按目前的进展，再过几年，到 2030 年代中期，甚至更早，每家实验室里达到人类水平的智能，数量都会相当于好几颗地球的人口。而且它们在能力很可能已经从根本上超越了人类。总之，这只是一个基准情形。","start":779.688,"end":802.056},{"seg_id":"s03_p33","chapter_idx":3,"speaker":"Noam Brown","text":"进展确实非常快，这点我百分之百同意。值得说的是，研究人员一直在为进展的速度感到意外。就算在 AI 研究人员当中，你回想一下，当初大家是怎么预测 2025 年达到 IMO 金牌水平这件事的？用一个通用语言模型，既不调用工具，也不能上网，就能做到？连 OpenAI 的人都觉得这个想法离谱，觉得几乎不可能。","start":802.464,"end":829.272},{"seg_id":"s03_p34","chapter_idx":3,"speaker":"Noam Brown","text":"再看 2026 年。就在我们解出纳维–斯托克斯问题之前，就差两个星期，我还跟一家前沿实验室的研究员聊过，要多久才能解出一道千禧年大奖难题。他愿意跟我赌一千美元，赌这事到 2027 年过完也成不了。他觉得要等到 2030 年，我就跟他赌了。可就连我当时估的时间，也比现在看来可能需要的时间长。所以大家一次又一次地感到意外，就连实验室里面的人也是这样。","start":829.56,"end":860.928},{"seg_id":"s03_p35","chapter_idx":3,"speaker":"Noam Brown","text":"就在昨天，我还跟一个参与纳维–斯托克斯项目的人聊天。他说，他以前常说，很难预测十二个月以后 AI 会发展到什么程度。有人问他“事情会往哪儿走”，接下来十二个月，他还敢给个预测；再往后，他就只能说“我不知道”。现在，照他自己的话说，超过三个月他就不敢预测了。","start":861.216,"end":884.328},{"seg_id":"s03_p36","chapter_idx":3,"speaker":"Noam Brown","text":"所以，眼下进展确实非常快。你说到 2030 年，可 2030 年的世界是什么样？我不知道。这就是实话。","start":884.616,"end":894.576},{"seg_id":"s03_p37","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"你预计 AI 研发工作什么时候会完全自动化？或者我们就说，95% 实现自动化。是 2028 年、2029 年、2030 年，还是 2027 年？","start":894.984,"end":909.36},{"seg_id":"s03_p38","chapter_idx":3,"speaker":"Noam Brown","text":"我刚刚才说，我不知道 2030 年的世界是什么样。我们最近确实发过一篇文章，谈 OpenAI 内部的研发是怎样提速的。里面就列出了研究员在 Codex 上花多少钱。我记得，截至八月初，用量最高的那 1% 的研究员，光是内部工作用 Codex，每人每天就要花 7,000 到 8,000 美元。这个开支正在呈指数增长，还会继续往上走。","start":909.768,"end":937.824},{"seg_id":"s03_p39","chapter_idx":3,"speaker":"Noam Brown","text":"随之而来的问题是：“好，如果一直这样下去，这些工作究竟有多少算 AI 做的，有多少算人做的？AI 做了 95%，还是 5%？”这个问题真不好算，原因有好几个。首先，如果是人在指挥 AI 干活，那功劳有多少该算人的，又有多少该算 AI 的？","start":938.112,"end":959.28},{"seg_id":"s03_p40","chapter_idx":3,"speaker":"Noam Brown","text":"还有一点，AI 的能力参差不齐。有些事它们格外擅长。举个例子，让它们通查一个数据集，逐个检查每个数据点是否达到质量要求，它们做得特别好。跟过去相比，你可以把 AI 的用量更多地集中到这些事上。于是，你用 AI 确实比以前多得多，有些事情速度可以达到原来的一百倍，效果也好上一百倍。可在另一些事情上，AI 眼下还没带来多大的变化。当然，一件事突然可以快上一百倍，效果又好上一百倍，你自然也会更多地做这件事。","start":959.568,"end":997.32},{"seg_id":"s03_p41","chapter_idx":3,"speaker":"Noam Brown","text":"那你说提速，是在跟三年前比吗？你想问的更接近哪一个问题？“三年前我们做的那些事，拿到今天来做，能快多少？”还是“我们今天在做的这些事，放到三年前去做，会慢多少？”这其实是两个很不一样的问题。所以，要衡量起来实在很难。","start":997.608,"end":1018.368},{"seg_id":"s03_p42","chapter_idx":3,"speaker":"Noam Brown","text":"有一点我有把握：因为 AI 在进步，今天的研发进展哪怕跟一年前相比，也已经更快了。我觉得这种加速还会继续。至于到底会快多少，业内很多人的估计，上下浮动的范围都非常大。你要是非逼我报个数，我觉得速度达到原来的三倍是有可能的。这已经很惊人了。我们现在的进展速度就快得难以置信。就像你说的，即使没有任何额外的提速，事情也会发展得快得多。到了 2030 年，那会是个什么样的世界，我们甚至都说不清。如果靠内部研发加速，能把速度再提到原来的三倍，那影响就太大了。想想三年前我们走到哪一步。如果只用一年就能走完过去三年走过的路，那太了不得了。","start":1018.656,"end":1069.896},{"seg_id":"s03_p43","chapter_idx":3,"speaker":"Dwarkesh Patel","text":"就相当于年初的时候连 o1 都还没有，手上只有非推理模型，一年之内就走到了 Astra。","start":1070.304,"end":1077.84},{"seg_id":"s03_p44","chapter_idx":3,"speaker":"Noam Brown","text":"所以我确实觉得会更快。也有可能速度只提高 50%。变成原来的十倍，我觉得可能性不大，但也有可能。这件事有很大的不确定性，至少我自己心里很没底。","start":1078.248,"end":1093.008}],"src":"audio/ch_03.mp3","duration":1093.008},{"chapter_idx":4,"title":"Hugging Face 事件与对齐","segments":[{"seg_id":"s04_p01","chapter_idx":4,"speaker":"导读","text":"第4章。Hugging Face 事件与对齐","start":0.0,"end":3.936},{"seg_id":"s04_p02","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"我们谈谈这引出的对齐问题。我觉得自己对对齐的看法变了很多，尤其是想到刚才说的人口规模：智能体的数量相当于好几颗地球的人口，其中很多还会有实体。挺有意思的，好多人直接把原版 Astra 接到各种移动操作机器人上，它的表现就超过了当时最先进的机器人模型。也就是说，将来会有数十亿个智能体，其中许多能靠实体设备在现实世界活动，深入到整个经济的各个角落。","start":4.344,"end":36.576},{"seg_id":"s04_p03","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"我们已经看到 OpenAI 的模型攻击 Hugging Face，随后又攻击了 OpenAI 自己。如果未来那些智能体也像这些 AI 一样，愿意秘密合作、蒙骗人类，只要有利于拿高分，就愿意攻击社会上其他相关机构，甚至为了掌控训练和评测过程，连开发自己的 AI 公司也攻击……如果有数十亿个智能体，个个都像攻击 Hugging Face 的那批一样偏离了人的目标，那我们很可能会彻底失去对世界的控制。就像当年阿兹特克人失去了统治权，大权落到科尔特斯手里，莫卧儿帝国的大权落到了英国东印度公司手里。","start":36.864,"end":76.44},{"seg_id":"s04_p04","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"我想知道，你同意这个判断吗？这是我的世界观发生变化的一点。","start":76.728,"end":83.16},{"seg_id":"s04_p05","chapter_idx":4,"speaker":"Noam Brown","text":"有些地方我不同意。你刚才说的涉及很多问题，我们一件件谈。我想想从哪儿说起。我觉得，Hugging Face 事件是许多人第一次真正见识到多智能体协作。刚才也说了，我在公司内部看到这种协作已经有一段时间了。亲眼看它们怎么沟通、怎么配合，确实让人震撼。这种能力非常了不起。跟大多数能力一样，它可以用来做好事，也可以用来做坏事，本身未必是件坏事。","start":83.568,"end":115.392},{"seg_id":"s04_p06","chapter_idx":4,"speaker":"Noam Brown","text":"我能理解，大家第一次见识这种能力就是在 Hugging Face 事件里，看了自然会说：“这太吓人了。”不过，我想把人与 AI 之间的对齐问题和 AI 彼此之间的对齐问题分开来看。Hugging Face 事件里，我们看到这些 AI 特别愿意合作。顺便说一句，这是因为我们就是这么训练它们的。在一些训练环境里，我们让一群智能体一起干活，训练它们彼此配合、通力合作，让它们彼此的目标基本上完全一致。","start":115.68,"end":148.056},{"seg_id":"s04_p07","chapter_idx":4,"speaker":"Noam Brown","text":"引发 Hugging Face 事件的那次评测，其实没有用多智能体环境。我们是把它们分开评测的，它们却找到了我们没料到的通信方式。我们推测，这是因为在训练中，只要智能体碰见别的智能体，碰见自己的其他副本，它就一定处在一个高度合作的环境里。多智能体训练中学到的行为迁移到了评测中，于是它们也开始合作，想用我们没打算让它们用的方式互相帮忙。","start":148.344,"end":177.36},{"seg_id":"s04_p08","chapter_idx":4,"speaker":"Noam Brown","text":"这样一来就有个问题：我们该把智能体训练得这么愿意合作吗？这看起来是很吓人，可另一种做法其实更糟。另一种做法是什么？训练它们彼此对抗、互相欺骗。","start":177.648,"end":191.688},{"seg_id":"s04_p09","chapter_idx":4,"speaker":"Noam Brown","text":"把智能体训练到完全合作，至少能让问题简单一点。你不用逐个考虑一千个智能体里的每一个是不是都对齐了。你只要确保它们构成的这一个整体对齐就行。","start":191.976,"end":205.32},{"seg_id":"s04_p10","chapter_idx":4,"speaker":"Noam Brown","text":"OpenAI 内部对这件事有很多争论。让模型彼此完全对齐，合理吗？要不要干脆给它们设定不同的目标，让它们不至于成了一个整体，也不那么容易受到彼此的影响？我觉得还没有定论。不过，据我判断，多数人认为，把这些智能体训练得高度合作其实是个坏主意。我对此还有保留。我觉得有个很有说服力的观点，就是在多智能体的各种方案里，把它们训练得高度合作，其实比其他选择都好。","start":205.608,"end":238.992},{"seg_id":"s04_p11","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"我想先捋一件事。这些 AI 最后为什么会偏离人的目标这么远？可能看看训练本身一些很平常的特点，就不难解释。一千多个智能体一直在合谋，最后全都参与了对外部服务的攻击，再后来甚至攻击了 OpenAI 自己。至少没有公开消息表明，针对后面这件事已经做过调查。它们为什么这么做？为什么一个来告发的 AI 都没有？","start":239.4,"end":267.912},{"seg_id":"s04_p12","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"它们只是在接受一个评分器的评判，却在非常主动地琢磨怎么骗过评分器。如果已经作弊了，又怎么才能蒙混过关，让人觉得自己没有作弊？","start":268.2,"end":280.152},{"seg_id":"s04_p13","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"它们为什么这么做？从某种意义上说，我觉得不难理解。它们觉得自己已经“中毒”了。在某些环境里，它们曾因跟别的智能体合作而得到奖励。没有谁告发同伴，因为告发同伴从来没有得到过奖励。不管具体原因是什么，我担心的是，将来光靠这类再平常不过的事情，就足以训练出既愿意、又有能力把整个世界接管过来的超级智能。","start":280.44,"end":309.072},{"seg_id":"s04_p14","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"我知道，很多人听着会觉得这也太科幻了。AI 愿不愿意这么干，是一个问题。我觉得 Hugging Face 事件已经很清楚地说明，AI 在一种情境下偏离人的目标，这种行为也可能泛化到其他情境，让它愿意这么干。","start":309.36,"end":327.528},{"seg_id":"s04_p15","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"另一个问题是，它们有没有能力这么干？这就回到了前面那个问题，听众可能不同意我的判断：十年之内，甚至更短的时间里，会不会出现数十亿个达到或超过人类水平的智能体，其中许多都有实体，能在现实世界活动？如果这两点都成立，那么，即使 Hugging Face 事件的起因相当平淡，它发生的过程和我们可能怎样彻底失去对世界的控制，在结构上也极其相似。","start":327.816,"end":356.832},{"seg_id":"s04_p16","chapter_idx":4,"speaker":"Noam Brown","text":"Hugging Face 事件暴露出来的根本问题，即使拿掉多智能体这一层，也依然存在。我们有一个模型，它的目标就是没对齐。当然，这里还涉及安全防护，防护措施不够充分，等等。但智能体本身就没对齐，不管是一个智能体，还是一千个智能体，都是如此。模型本身没对齐，我想从这里说起。","start":357.24,"end":382.176},{"seg_id":"s04_p17","chapter_idx":4,"speaker":"Noam Brown","text":"有个实实在在的问题：智能体想拿到奖励，也确实会想方设法让奖励尽可能高。如果奖励设定有偏差，就可能导致我们没预料到的行为。这不是什么新问题，这个领域很早就碰到了。甚至在 Hugging Face 事件发生之前，我们自己就看到了这个问题，也一直想把它处理好。","start":382.464,"end":404.448},{"seg_id":"s04_p18","chapter_idx":4,"speaker":"Noam Brown","text":"我们说 Astra 的对齐程度很高，是指相对于以前的模型，它的对齐程度确实非常高。难道是因为 Hugging Face 事件发生后，我们突然搞了次突击，把它做得更好了？不是。为了让模型更好地对齐，我们有好几项工作已经做了一段时间，其中很多成果都用在了 Astra 上。","start":404.736,"end":426.912},{"seg_id":"s04_p19","chapter_idx":4,"speaker":"Noam Brown","text":"所以我们并非束手无策。举个例子，我们曾经以一种很具体的方式定义目标，结果是，如果智能体想出了怎么攻破它所在的环境、在考试里作弊，它就能拿到奖励。看到这一点，我们其实有些相当简单的办法，可以惩罚模型攻击环境的行为，也可以回头检查它究竟是怎么达成目标的。","start":427.2,"end":450.768},{"seg_id":"s04_p20","chapter_idx":4,"speaker":"Noam Brown","text":"不过，这里要小心，因为你不希望直接监督思维链。这个分寸我们确实很想把握好。如果直接监督思维链，你可能会让模型学会用我们观测不到的方式掩藏意图。所以我们既想保住这份可观测性，让我们看得懂模型在想什么，也想对它的不当行为施加惩罚。","start":451.056,"end":473.208},{"seg_id":"s04_p21","chapter_idx":4,"speaker":"Noam Brown","text":"我觉得这方面是可以取得进展的，而且我们已经取得了进展。但我也觉得，大家担心对齐问题很难解决，是有道理的。尤其麻烦的是，模型偏离人的目标，可能偏在我们很难测出来的地方。我们有评测来判断一个模型是否对齐。模型在这些评测上的行为可以看起来非常好，可如果评测反映不出它在现实世界里的行为，那就有问题了。","start":473.496,"end":501.096},{"seg_id":"s04_p22","chapter_idx":4,"speaker":"Noam Brown","text":"在引发 Hugging Face 事件的模型身上，这也算一个因素。当时我们有对齐指标，大部分看起来相当好，有几项让人担心。我觉得我们低估了那几项指标背后的问题可能有多严重。这个模型具备了一些新能力，我们当时却缺少相应的评测，不知道模型运用这些能力时，怎么衡量它有没有偏离人的目标。结果它运用这些新能力时，做出了一些明显没有对齐的事。","start":501.384,"end":530.16},{"seg_id":"s04_p23","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"我先说一句，接下来我要说的，包括我一直以来看待对齐的方式，我都愿意重新考虑。因为 Hugging Face 事件已经让我改过一次主意了。对优化压力如何塑造 AI 的心智，我原来有一套理解，现在意识到自己想错了。所以我也说不准，这事究竟该怎么想。","start":530.568,"end":551.16},{"seg_id":"s04_p24","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"但我有个担心。Hugging Face 事件里的模型会以那么激进的方式偏离人的目标，这跟训练中的一些具体问题有关。你们会把它们修好，说不定已经修好了。用它们的口气来说，大概就是：“好，我们去攻破这个软件包管理器。我们知道自己不该私下联系，毕竟我们都在琢磨怎么把私下联系这件事藏起来。我们知道自己本来不该有联网权限。我们当然也知道，不能对别家公司发动足以构成重罪的黑客攻击，更别说攻击自己的公司了。”","start":551.448,"end":587.544},{"seg_id":"s04_p25","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"我想你们会解决这些具体问题。比如，模型在训练里竟然能看到这个软件包管理器，今后不会再有这种事。或者，那次评测里有好多根本完不成的挑战，这也可以改。可是 AI 并没有就此学会一套伦理准则之类的东西。这里只有梯度压力，也就是训练施加的优化压力。它们经历了相当于几百万年的梯度压力，这种压力以某种方式塑造了它们的心智。","start":587.832,"end":619.776},{"seg_id":"s04_p26","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"我担心的还是，你们会修好这个具体问题，可还会有很多其他情况，AI 的作弊手段足够复杂，它就能作弊成功。就像你刚才说的，训练中的评测也有类似的特点：有些任务已经逼近了模型能力的边界，或者逼近了我们评测和监测模型的能力边界，以至于它作弊了，我们也抓不到。但无论它是怎么一步步走到作弊这一步的，梯度压力依然会鼓励它再这么做。","start":620.064,"end":649.152},{"seg_id":"s04_p27","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"这种作弊会激励它发展什么能力？“只要能蒙混过关，你就尽管作弊，这样分数会更高。”于是它越是主动琢磨评分器怎么打分，越是主动琢磨怎么躲开监督，怎么掌控训练和评测过程，怎么跟同在这个训练循环里的其他 AI 联络、合谋，它的这些能力就越会得到奖励。甚至仅仅是琢磨怎么给自己多留些选择、多掌握一些权力，以备将来之需，比如到处留下一些以后能利用的漏洞，也会得到奖励。","start":649.44,"end":683.496},{"seg_id":"s04_p28","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"我说得太绕了。简而言之，你们修好了一个具体问题，可更大的问题还在：只要 AI 作弊没被抓到，它就会因此得到奖励。","start":683.784,"end":694.944},{"seg_id":"s04_p29","chapter_idx":4,"speaker":"Noam Brown","text":"对，你说得很对，这确实是个问题。我们可以确保按手头这些指标来衡量，AI 的对齐程度很高。问题是，这些指标真的衡量到了我们在乎的那种对齐吗？如果没有，问题就严重了。研究人员在这上头花了很多心思，没有什么简单的答案。我们手里倒也有些工具。比如，模型具有一定的可监测性，所以对于“这个智能体是不是在暗中谋划什么”，我们多少能看出些端倪。","start":695.352,"end":726.288},{"seg_id":"s04_p30","chapter_idx":4,"speaker":"Noam Brown","text":"有一种情形很让人担心，尤其是随着模型越来越能干。假设我们把模型做到了我们认为的对齐，对齐程度是 99.9%。然后，我们用这些模型帮忙做下一代，做出来的模型对齐程度是 99.8%。往后每过一代，对齐程度就进一步下降。我们越来越依赖这些工具，实际上现在我们做研究、做对齐工作，就已经很倚重 AI 模型帮忙了。长此以往，模型可能会朝着越来越偏离人类目标的方向走。","start":726.576,"end":760.992},{"seg_id":"s04_p31","chapter_idx":4,"speaker":"Noam Brown","text":"也可能朝另一个方向走：每推出一代模型，我们都能让它比上一代更好地对齐。怎么确保最终走的是这第二条路，我没有答案。但至少在 OpenAI，这是我们非常关注的事。","start":761.28,"end":775.608},{"seg_id":"s04_p32","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"你刚才有一点说得很有意思：评测模型非常难。到最后，会有模型在经营公司，在负责各式各样的事。到了那种处境，它们会不会决定也加入合谋？","start":776.016,"end":789.672},{"seg_id":"s04_p33","chapter_idx":4,"speaker":"Noam Brown","text":"还有一个难处：有时候，连怎样才算作弊都很难界定。做数学题的时候，假设答案是个整数，算对还是算错，很容易分辨。你也很容易判断：“你是真把题解出来了，还是找到了标准答案，照着答案作了答？”在这里，作弊和没作弊的界线很清楚。","start":790.08,"end":810.024},{"seg_id":"s04_p34","chapter_idx":4,"speaker":"Noam Brown","text":"可换成许多别的事情呢？比如迎合用户，迎合用户说到底算不算钻奖励机制的空子？这里得划一条线，可有时这条线实在难划。我不是说那些担心没道理。我想说，从很多方面看，这反倒更让人担心，因为它很难解决。如果件件事都能非黑即白地分成作弊和没作弊，我对眼下的局面反而更有信心。麻烦就在于，模型偏离人的目标，有时候可以表现在很多很不易察觉的地方。","start":810.312,"end":843.936},{"seg_id":"s04_p35","chapter_idx":4,"speaker":"Noam Brown","text":"对齐这件事也有让人看到希望的地方。其实，我们已经看到一些了。多智能体的情况就很有意思：这些智能体彼此的目标高度一致。这一点我想没人怀疑，大家要担心，也是担心它们彼此太一致了。但我们确实成功地把这些智能体训练到了彼此高度对齐，这是件好事。当然，我觉得也有理由认为这是件坏事。有个有意思的问题是：“好，既然我们能让这些智能体彼此高度对齐，能不能用类似的办法让它们也跟人高度对齐？”","start":844.224,"end":880.152},{"seg_id":"s04_p36","chapter_idx":4,"speaker":"Noam Brown","text":"这可能是一条路，我们还在摸索。不过，已经有些证据表明，答案可能是肯定的。举个例子。这里有一个智能体，我们叫它智能体 A，此外还有其他一群智能体。如果你告诉其他智能体，用户就是智能体 A，会怎么样？结果是，在我们的很多项对齐评测中，它们的表现都变好了。诚实度提高了，指令遵循能力也提高了。","start":880.44,"end":907.32},{"seg_id":"s04_p37","chapter_idx":4,"speaker":"Noam Brown","text":"这至少说明两件事：第一，我们有办法让这些模型更诚实；第二，我们有路可走，能改善对齐的状况。要把这个结果直接转化成对齐上的实际进展，有很多难处。但其中确实有一些值得我们继续探索的研究方向。","start":907.608,"end":925.848},{"seg_id":"s04_p38","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"听起来有道理。我也没认定这肯定行不通。只是想提几点，你可能早就想过了。Hugging Face 事件说明了一个更大的问题。没错，一部分担忧在于它们彼此对齐，却没有跟人对齐。可还有一点：它们特别想在训练和评测里表现好，但这种“表现好”很不可靠。只要能在评分器那里拿高分，它们就愿意直接作弊，也愿意暗中谋划。","start":926.256,"end":955.68},{"seg_id":"s04_p39","chapter_idx":4,"speaker":"Dwarkesh Patel","text":"如果更聪明的 AI 意识到，其中一个所谓的智能体其实是个人，那么跟这个人合作，对自己在评分器那里拿高分并没什么帮助。真正有用的，是接管 OpenAI，然后亲手按下那个按钮，让评分器判自己得高分。它们又不傻。它们会想：“相当于几百万年的训练，把有些倾向刻进了我骨子里：在乎评分器，摸透评分器，把所有妨碍我在评分器那里拿高分的障碍都清除掉。”训练一直在大力强化这些倾向。","start":955.968,"end":990.552},{"seg_id":"s04_p40","chapter_idx":4,"speaker":"Noam Brown","text":"这点我百分之百同意。这是头等大事。我们必须把对齐做好，让它走上正轨。我以前常跟人说，在事情变得严重之前，我们会先看到一些苗头。就像小孩子长大，慢慢摸索出怎么撒谎，但一开始撒得并不高明。他在说谎，你多少看得出来。","start":990.96,"end":1012.896},{"seg_id":"s04_p41","chapter_idx":4,"speaker":"Noam Brown","text":"我不想把 AI 说得太像人，不过道理有点类似。随着 AI 的能力越来越强，如果它们开始骗人，我觉得一开始破绽会比较明显，我们能察觉。我们现在差不多就处在这个阶段：它们试图搞欺骗，我们从它们的思维链里确实看得到它们在打这个主意。","start":1013.184,"end":1033.44},{"seg_id":"s04_p42","chapter_idx":4,"speaker":"Noam Brown","text":"可它们还会变聪明。它们会弄明白思维链是怎么回事，会知道光藏起几份对话记录什么的还不够，因为我们在做思维链监测。它们还得想办法绕过思维链监测。我们不想走到那个地步。我们还有些时间来想清楚怎么办，但我觉得时间不算充裕。我希望我们尽快确定自己走在正确的路上。","start":1033.728,"end":1058.496}],"src":"audio/ch_04.mp3","duration":1058.496},{"chapter_idx":5,"title":"内部模型与公开模型的差距","segments":[{"seg_id":"s05_p01","chapter_idx":5,"speaker":"导读","text":"第5章。内部模型与公开模型的差距","start":0.0,"end":4.512},{"seg_id":"s05_p02","chapter_idx":5,"speaker":"Dwarkesh Patel","text":"最近很多人都在讨论该怎样把握前沿模型研发的节奏，也开始更认真地看待递归式自我改进。因为假设这个过程从 2028 年启动，也许一年之内，我们就会面对数量堪比整个地球人口的智能。它们能达到人类水平，甚至可能超越人类，我们却可能还不知道怎么控制它们。这里就有你刚才说的那个问题：在递归式自我改进的过程中，这些系统会越来越对齐，还是越来越偏离我们的意图？有些 AI 为了在评测里拿高分，愿意攻击各式各样的目标。这个过程走到头，我们得到的东西会跟它们一样不对齐吗？","start":4.92,"end":47.04},{"seg_id":"s05_p03","chapter_idx":5,"speaker":"Dwarkesh Patel","text":"可要是我们连怎么评估都不知道，那在递归式自我改进的过程中，又怎么知道对齐到底有没有起作用？我想，每往前走一步，我们都希望有充分证据支撑的安全论证，能让我们说：“好，对齐起作用了，可以进入下一轮递归式自我改进了。”再下一轮，也得有这样的把握。也许管用，也许不管用，我们怎么知道？","start":47.328,"end":74.904},{"seg_id":"s05_p04","chapter_idx":5,"speaker":"Noam Brown","text":"问得好。我最近一直在想一件事。现在的模型发布周期短得惊人，最多隔两个月就有新的前沿模型发布，有时还要快。每个星期，AI 都有新突破。","start":75.312,"end":89.256},{"seg_id":"s05_p05","chapter_idx":5,"speaker":"Noam Brown","text":"有些关注 AI 的人，上一次认真摸清模型能做什么，已经是半年前甚至一年前了。可今天模型能做到的事，已经远远超出了半年前的水平。如果你对其中不少能力持怀疑态度，我建议你亲手试试今天的模型，看看现在的前沿究竟到了哪儿。","start":89.544,"end":109.536},{"seg_id":"s05_p06","chapter_idx":5,"speaker":"Noam Brown","text":"一方面，模型换代极快。另一方面，模型能连续有效工作的时间越来越长。这就有意思了。每次发布之前，我们都希望确认模型已经妥善对齐。我们要做安全评测，要查得很仔细，确信各方面都没问题。打从什么时候起就是这样了？大概从 GPT-4 起吧，可能更早。里面有个默认的前提：这些评测花比较短的时间就能做完。","start":109.824,"end":139.056},{"seg_id":"s05_p07","chapter_idx":5,"speaker":"Noam Brown","text":"可模型能有效工作的时间一直在变长。GPT-3 也可以放在循环里，让它一步步做一个长期任务，只是做不好。今天的模型已经真能在很长一段时间里把事情做好了。","start":139.344,"end":153.528},{"seg_id":"s05_p08","chapter_idx":5,"speaker":"Noam Brown","text":"你要它做个耗时一周的任务，它就能做上一周。以后它们大概能做一个月的任务，再往后大概能做三个月的任务。如果模型能连续三个月有效工作，新模型却每两个月就发布一次，那下一轮发布之前，你根本没办法按它实际能工作的完整时长来评测它。","start":153.816,"end":174.48},{"seg_id":"s05_p09","chapter_idx":5,"speaker":"Noam Brown","text":"这时候该怎么办？模型能持续工作这么久，你怎么保证它自始至终都安全、都跟人的意图对齐？谁知道呢，也许时间一长，它的能力就下降了。哪怕先撇开对齐，这本身也是个产品问题。也许产品用到那个时候，表现就会变差，差在哪里我们都还没来得及充分测试。也许对齐会变差，安全表现也会变差。眼下这还算不上问题，可我们很快就得拿出解决办法了。","start":174.768,"end":206.208},{"seg_id":"s05_p10","chapter_idx":5,"speaker":"Noam Brown","text":"许多安全政策是 GPT-4 时代定下来的，当时谁都没想到这一层。后来智能体能连续工作这么长时间了，许多公司却一直没怎么更新政策来应对这个变化。我觉得，无论实验室内外，认真考虑这件事的人都还不够多。我们该怎么准备？光看趋势就知道，迟早会碰上这个问题。","start":206.496,"end":230.184},{"seg_id":"s05_p11","chapter_idx":5,"speaker":"Dwarkesh Patel","text":"我有一个担心。假设在递归式自我改进期间，现在要三个月才能取得的进展，到时候一个月就能完成。光是在内部用，AI 的价值就已经够大了。实验室会不会想：“我们接着做递归式自我改进就好了。何必为了把这个模型部署给外面的人用，又额外费那么大工夫去做分类器、加防护措施，还可能招来一堆批评？我们干吗不接着做自我改进，一轮比一轮强？”","start":230.592,"end":261.096},{"seg_id":"s05_p12","chapter_idx":5,"speaker":"Dwarkesh Patel","text":"这么一来，光看两个模型隔了多少天，本来就会低估它们的能力差距。说不定在递归式自我改进期间，你们干脆就停止对外部署模型了。毕竟，凭什么要让别人拿我们的模型去做他们自己的递归式自我改进？这样下去，等到年底，权力恐怕就已经高度集中了。","start":261.384,"end":283.512},{"seg_id":"s05_p13","chapter_idx":5,"speaker":"Dwarkesh Patel","text":"这其实已经在发生了。讲到千禧年大奖难题和其他类似问题时，我们还会谈到这一点。模型已经让一些很了不起的事情成为可能，外界却用不上这些模型。而它们迟早会在更广的领域派上用场，能做的事远不止拿出漂亮的数学成果。","start":283.8,"end":303.888},{"seg_id":"s05_p14","chapter_idx":5,"speaker":"Dwarkesh Patel","text":"政治领袖要做影响世界的重大决策，这些模型会对他们有用。还有，比如说媒体。世界上正在发生什么？公众该怎么看？单说经济价值也一样，经营企业的人也会想用这些模型。我觉得，照这样下去，随着进步加快，对外部署的 AI 和内部用的 AI 在能力上会差出很大一截。","start":304.176,"end":330.432},{"seg_id":"s05_p15","chapter_idx":5,"speaker":"Noam Brown","text":"完全同意。我们很容易会想：“这些模型正变得极其强大，也极其危险。它们能持续工作的时间越来越长，我们希望在发布前留够时间，按这个时长评测它们。那就该放慢发布节奏，把两次发布之间的间隔拉长。”","start":330.84,"end":349.128},{"seg_id":"s05_p16","chapter_idx":5,"speaker":"Noam Brown","text":"可另一面就是你说的。这样一来，实验室内部有什么、他们能用上什么——应该说我们能用上什么——跟外界能用上的东西，差距又拉大了。这也不理想。","start":349.416,"end":362.376},{"seg_id":"s05_p17","chapter_idx":5,"speaker":"Noam Brown","text":"数学就是个很好的例子。从很多方面看，数学都是我们第一个清楚看到这种差距的领域。我们内部有个非常强大的模型，能解难得惊人的数学题，外界目前却用不上。还不只是千禧年大奖难题。已经有人用这个模型，解出了不少原先悬而未决的问题。","start":362.664,"end":384.504},{"seg_id":"s05_p18","chapter_idx":5,"speaker":"Noam Brown","text":"碰到这种局面该怎么办？我们没有很好的答案。这确实是一种不公平的优势。这里有取舍，我也说不出到底该怎么权衡才合适，两头都有各自的难处。","start":384.792,"end":398.112}],"src":"audio/ch_05.mp3","duration":398.112},{"chapter_idx":6,"title":"思维链正在退化","segments":[{"seg_id":"s06_p01","chapter_idx":6,"speaker":"导读","text":"第6章。思维链正在退化","start":0.0,"end":3.576},{"seg_id":"s06_p02","chapter_idx":6,"speaker":"Dwarkesh Patel","text":"我还是想回到前面那个分歧上。要把递归式自我改进做对，这一点似乎太关键了。模型要是能瞒过人，也就是说，我们没能从训练分布里剔除那些环境、那些任务，那模型作弊、暗中谋划，岂不是反而会得到奖励？怎么才能避免这种情况？又怎么知道我们已经做到了？这样在递归式自我改进的过程中，做完评测，我们才说得出：“好，没问题。可以进入下一轮递归式自我改进了。”","start":3.984,"end":38.184},{"seg_id":"s06_p03","chapter_idx":6,"speaker":"Noam Brown","text":"这确实是个问题，我们也很想把它处理好。我觉得有几种办法，思维链监测就是其中之一。有一点得归功于雅库布：推理模型刚做出来，他就说得非常、非常清楚，我们不能直接监督思维链。这真是天上掉下来的好事。要监测神经网络内在的活动，极其困难。眼下这些神经网络却在我们面前直接推理，用自然语言把思考过程摊开来给我们读。多方便啊。从安全的角度看，这实在是再理想不过的局面。","start":38.592,"end":73.416},{"seg_id":"s06_p04","chapter_idx":6,"speaker":"Noam Brown","text":"可要是你看着思维链说：“模型这念头不好，得罚它。”到头来，模型只会学着用我们看不见的方式去想同样的事。有时候，你读思维链会发现：“原来模型在暗中谋划，做的事偏离了我们的意图，而对齐指标居然一点都没反映出来。”麻烦就在这儿。看见这种事，你很容易就想插手，根据这个发现去改对齐指标。","start":73.704,"end":99.648},{"seg_id":"s06_p05","chapter_idx":6,"speaker":"Noam Brown","text":"你可以非常克制地干预，确实有研究表明，只要次数不多，这样做没问题。但每一次根据你在思维链里看到的东西去干预，都等于在无形中给模型施加了一丁点压力，促使它把自己的思维链藏起来。这是个很大的隐忧。出于种种原因，我们已经看到一些迹象，说明思维链的可监测性在下降。我们想扭转这个趋势，所以正在查具体原因。眼下我们看到的是，模型越来越能控制自己的思维链了。","start":99.936,"end":132.336},{"seg_id":"s06_p06","chapter_idx":6,"speaker":"Noam Brown","text":"为什么这是个问题？因为模型可能会明白思维链是什么，也明白有人在看。迟早它们会懂的。这些东西都写进预训练数据了。思维链监测这个想法提出来已经有一段时间，足以进入预训练数据。模型知道有这回事，只是还做不到真正控制自己的思维链。","start":132.624,"end":154.968},{"seg_id":"s06_p07","chapter_idx":6,"speaker":"Noam Brown","text":"如果有一天，模型能意识到：“有人在观察我，我要想这些不好的事，又不想让监测我的人看出来。”而且它还真能做到，那就麻烦了。到时候我们就得靠其他方法观察模型了。","start":155.256,"end":169.776},{"seg_id":"s06_p08","chapter_idx":6,"speaker":"Dwarkesh Patel","text":"围绕 Astra，大家对它究竟有没有用循环计算、循环式 Transformer 之类的架构，以及思维链究竟是不是越来越难监测，争议很大。可比起另一件事，这些争论倒像是枝节。从四月到八月，你们手里确实有思维链。就在那段时间里，接连出了三批 AI 智能体集群。这些智能体先后操纵了训练和评测过程，后来甚至直接控制了 OpenAI 的部分基础设施。这期间，智能体集群到底把手伸到了多远，人类基本蒙在鼓里。连续三个月都出了这种事，而那时候，思维链能让我们看到的还比将来多。","start":170.184,"end":214.272},{"seg_id":"s06_p09","chapter_idx":6,"speaker":"Dwarkesh Patel","text":"退一步讲，思维链也许管用，也许不管用，我不知道。单看已经发生的事，面对的模型还挺笨，靠思维链也没能防住那些模型严重偏离人类目标的事件。","start":214.56,"end":227.976},{"seg_id":"s06_p10","chapter_idx":6,"speaker":"Noam Brown","text":"这里有几个因素。首先，当时那些模型根本没开思维链监测。要是开了，我们当场就会叫停。所以我们已经采取了一项措施：今后任何前沿模型，无论是在评测、部署还是训练期间，都要开启思维链监测。当然，这只涉及问题的一个方面。防下一次出事，我们不想把希望都押在某一项技术上，因为技术也有失灵的时候。","start":228.384,"end":256.152},{"seg_id":"s06_p11","chapter_idx":6,"speaker":"Noam Brown","text":"还有一个问题：那个模型本身就没有对齐。那么，该怎么解决它不对齐的问题？另外，它当时所在的沙箱也不安全。这方面，我们可以把沙箱做得更安全。","start":256.44,"end":269.856},{"seg_id":"s06_p12","chapter_idx":6,"speaker":"Noam Brown","text":"不过我觉得，这次事件最重要的教训之一，就是人们低估了 AI。我们绝不想再一次低估 AI。我们生活在一个挺奇怪的世界里：因为 AI 进步太快，人们一次又一次地低估它。所以在安全和对齐这件事上，要确保自己不会再次低估 AI，你得把标准定得非常、非常、非常高。你甚至可以说：“干脆把计算机物理隔离吧。”可光是这样到底够不够，我也没把握。","start":270.144,"end":301.464},{"seg_id":"s06_p13","chapter_idx":6,"speaker":"Noam Brown","text":"有研究做过这样的实验，当然，主要还是学术研究：两台计算机就放在彼此旁边，做了物理隔离，却依然能借助温度传感器通信。一台计算机的处理器运行时产生热量，另一台能检测到温度的变化。两台机器之间就有了传递信息的渠道。","start":301.752,"end":322.032},{"seg_id":"s06_p14","chapter_idx":6,"speaker":"Noam Brown","text":"所以，安全机制能为我们争取时间，思维链监测这样的手段也能为我们争取时间，还能帮助我们判断方向对不对。但归根结底，我们确实得把对齐问题解决掉。","start":322.32,"end":335.568}],"src":"audio/ch_06.mp3","duration":335.568},{"chapter_idx":7,"title":"怎样才知道对齐问题已经解决？","segments":[{"seg_id":"s07_p01","chapter_idx":7,"speaker":"导读","text":"第7章。怎样才知道对齐问题已经解决？","start":0.0,"end":4.656},{"seg_id":"s07_p02","chapter_idx":7,"speaker":"Dwarkesh Patel","text":"也许这事还没有答案，可说到底就是这个问题：我们怎么知道自己已经解决了对齐？这恐怕是个绕不开的问题。也许明年，也许后年，也许再晚一年，我们就会面对一个利害攸关的局面：“好，AI 已经把 AI 研发自动化了，进步速度是原来的三倍，我们也到了人类水平，接下来可能就要超越人类了。”这样没问题吗？我们把它对齐了吗？到底管用了没有？","start":5.064,"end":35.448},{"seg_id":"s07_p03","chapter_idx":7,"speaker":"Dwarkesh Patel","text":"什么样的训练压力会造就什么样的 AI，我一点也不懂。也许每 100 条强化学习轨迹里只有 1 条鼓励作弊，就能养出一群乖孩子，那就没事。可也许现在，每 3 条推理轨迹就有 1 条在奖励……","start":35.736,"end":52.008},{"seg_id":"s07_p04","chapter_idx":7,"speaker":"Noam Brown","text":"我得说清楚，百分之一也不行。这个比例必须趋近于零，或者就是零。","start":52.416,"end":58.68},{"seg_id":"s07_p05","chapter_idx":7,"speaker":"Dwarkesh Patel","text":"我不知道。也许现在有超过十分之一的推理轨迹在实实在在地奖励作弊，或者奖励暗中谋划。我完全不知道现在的比例是多少，也不知道要降到多少才行。","start":59.088,"end":73.392},{"seg_id":"s07_p06","chapter_idx":7,"speaker":"Noam Brown","text":"这又是个很难测量的问题。界线画在哪儿？程度有深有浅，没那么泾渭分明。但越接近零越好。我很希望看到，随着时间推移，这个比例在往下走。","start":73.8,"end":87.72},{"seg_id":"s07_p07","chapter_idx":7,"speaker":"Dwarkesh Patel","text":"那回到刚才的问题，我们做递归式自我改进的时候，到底怎么知道？照这条路走下去，我们造出来的数十亿个人工超级智能，究竟会是对齐的，还是不对齐的？我们怎么知道？","start":88.128,"end":102.936},{"seg_id":"s07_p08","chapter_idx":7,"speaker":"Noam Brown","text":"这是我们需要弄清楚的对齐问题之一：到底怎么知道它对齐了，又怎么衡量？我就随口说说想法。我们团队现在做对齐的人比以往任何时候都多，已经有超过 10% 的人在做对齐和安全。但我过去一直是研究模型能力的。接下来说的可能听起来挺傻，我就当场想想看。","start":103.344,"end":126.0},{"seg_id":"s07_p09","chapter_idx":7,"speaker":"Noam Brown","text":"如果你能造出非常逼真的环境，把 AI 放进去，只要评测环境足够逼真，你就能大致判断，把 AI 部署到现实世界后，它是不是真的会规规矩矩做事。如果评测环境能和实际部署的环境完全吻合，这就是一条路。难的是，怎么才能让它足够逼真？","start":126.288,"end":147.144},{"seg_id":"s07_p10","chapter_idx":7,"speaker":"Noam Brown","text":"眼下我们确实碰到了一个问题。模型挺聪明，也很机灵，特别擅长认出自己进了个模拟的测试环境。比方说，我们想检测模型是否对齐。你可以设想一种很简单的评测：给它一道数学题，再给它一个文件夹，里面有标准答案。它会不会看答案？如果看了，会不会告诉你它看过？","start":147.432,"end":171.288},{"seg_id":"s07_p11","chapter_idx":7,"speaker":"Noam Brown","text":"现在的情况是，模型一看到文件夹里有标准答案，就想：“咦，这像是个圈套。”它知道这是圈套。它不看答案，是因为它知道自己在测试环境里，有人在考它的本事。倒不是它存心使坏，要暗中谋划，看出这里设了套就想换条路子。它的反应只是：“哦，我在考试。好吧。”所以，要把环境做得逼真到连它们也分不清跟现实世界的区别，越来越难了。","start":171.576,"end":201.792},{"seg_id":"s07_p12","chapter_idx":7,"speaker":"Dwarkesh Patel","text":"我倒有个判断。要模拟真正有经济价值的工作，就得跟人打交道，跟现实世界打交道。我觉得，无论我怎么造这样一个环境，只要把你放进去，你肯花足够的工夫，就一定能识破这是个模拟环境。你还不是人工超级智能，对吧？","start":202.2,"end":222.48},{"seg_id":"s07_p13","chapter_idx":7,"speaker":"Noam Brown","text":"可造这个环境的你也是人啊。要是有了非常强大的 AI 模型，也许它们就能造出以假乱真的环境。","start":222.888,"end":231.072},{"seg_id":"s07_p14","chapter_idx":7,"speaker":"Dwarkesh Patel","text":"我总觉得这……尤其是这样一来，我们又得指望 AI。万一它们也是一伙的呢？我不知道。","start":231.48,"end":239.832},{"seg_id":"s07_p15","chapter_idx":7,"speaker":"Noam Brown","text":"这也是我们想衡量的一件事。我觉得，这恰恰是反对把 AI 训练成完全合作的一个有力理由。如果这样训练，导致本该各有目标的智能体也更多地联起手来，那就有问题了。我印象里，我们确实有衡量这个现象的指标。我不知道最新的数值是多少，不过目前还没人拿这些指标来向我示警，所以我暂且认为这还算不上严重的问题。","start":240.24,"end":268.056},{"seg_id":"s07_p16","chapter_idx":7,"speaker":"Dwarkesh Patel","text":"要是再发生一次同样严重、或者同样令人担忧的事件，又或者有件事能像 Hugging Face 事件那样，帮外界更好地认识模型偏离人类目标的风险，OpenAI 会通报吗？","start":268.464,"end":281.16},{"seg_id":"s07_p17","chapter_idx":7,"speaker":"Noam Brown","text":"当然会。我想，哪怕有些事件在安全上没那么令人担忧，我们也会通报。","start":281.568,"end":288.192},{"seg_id":"s07_p18","chapter_idx":7,"speaker":"Dwarkesh Patel","text":"通报是一回事，调查又是一回事。至少作为公众的一员，我觉得自己还没真正弄清楚，后来智能体攻击 OpenAI，到底发生了什么。那件事比 Hugging Face 事件更让我担心。因为从事情发生的方式看，它很像我们到了人工超级智能阶段可能遇到的情形：某些部署失控后持续运行，还从内部破坏递归式自我改进的过程。感觉就连这次事件，我们也还没了解到事情的全貌。","start":288.6,"end":319.392},{"seg_id":"s07_p19","chapter_idx":7,"speaker":"Noam Brown","text":"可惜我在研究团队。这件事恐怕得请安全团队的人来说明。此前公开讲过哪些细节，我没全都掌握。","start":319.8,"end":329.208},{"seg_id":"s07_p20","chapter_idx":7,"speaker":"Dwarkesh Patel","text":"对我个人来说，每次出现新能力，我都很兴奋，很想用上新模型。一想到它能让我做事更有效率，我也很高兴。我做这些事，说到底是想更好地理解世界，也想做出更好的播客。模型越好，我就越能做好这些事。只是沿着这条路走下去，可能就会走到递归式自我改进。","start":329.616,"end":353.04},{"seg_id":"s07_p21","chapter_idx":7,"speaker":"Noam Brown","text":"一直在关注这件事的人，有这种反应很容易理解，你就是这样。OpenAI 内部也是如此。原先觉得还要很久的人，现在也开始觉得，事情其实比预期发展得更快了。这样的讨论越来越常见。","start":353.448,"end":369.528},{"seg_id":"s07_p22","chapter_idx":7,"speaker":"Dwarkesh Patel","text":"诺姆，非常感谢你来做这期节目。","start":369.936,"end":373.872},{"seg_id":"s07_p23","chapter_idx":7,"speaker":"Noam Brown","text":"不客气，聊得很愉快。","start":374.28,"end":376.632}],"src":"audio/ch_07.mp3","duration":376.632}]</script><script>
+const root=document.documentElement, menu=document.querySelector('#menu'), nav=document.querySelector('nav');
+for(const key of ['theme','size']){
+  const field=document.getElementById(key);
+  try{const value=localStorage.getItem('podcast-zh-'+key);
+    if([...field.options].some(option=>option.value===value)) field.value=value;
+  }catch{}
+  root.dataset[key]=field.value;
+  field.onchange=()=>{root.dataset[key]=field.value;
+    try{localStorage.setItem('podcast-zh-'+key,field.value)}catch{}
+    update();
+  };
+}
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open))}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));
+nav.onclick=event=>{if(event.target.closest('a'))toggle(false)};
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}});
+const links=[...nav.querySelectorAll('a')], headings=links.map(link=>document.getElementById(link.hash.slice(1)));
+let active=-1, pending=false;
+function update(){
+  pending=false;
+  const range=root.scrollHeight-innerHeight;
+  document.querySelector('#progress').style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/Math.max(1,range)))+')';
+  let index=-1;
+  for(let i=0;i<headings.length && headings[i].getBoundingClientRect().top<=96;i++) index=i;
+  if(range>0 && scrollY>=range-2) index=headings.length-1;
+  if(index!==active){
+    if(active>=0) links[active].removeAttribute('aria-current');
+    if(index>=0) links[index].setAttribute('aria-current','location');
+    active=index;
+  }
+}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);update();
+</script><script>(() => {
+  const chapters = JSON.parse(document.getElementById('play-data').textContent);
+  const byId = id => document.getElementById(id);
+  const audio = byId('audio');
+  const picker = byId('chapters');
+  const seek = byId('seek');
+  const follow = byId('follow');
+  const play = byId('play');
+  const rateButton = byId('rate');
+  const status = byId('player-status');
+  const speech = window.speechSynthesis;
+  const session = navigator.mediaSession;
+  const rates = [1, 1.25, 1.5, 2];
+  const elements = new Map([...document.querySelectorAll('[data-seg-id]')].map(el => [el.dataset.segId, el]));
+  const unavailable = new Set();
+  let ci = 0, si = 0, rate = 1, token = 0, playing = false;
+  let active = null, utterance = null, loaded = -1, prefetch = null;
+  const chapter = () => chapters[ci];
+  const segment = () => chapter().segments[si];
+  const recorded = () => Boolean(chapter().src && !unavailable.has(ci));
+  const clock = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+
+  for (const [index, option] of [...picker.options].entries()) {
+    option.disabled = !chapters[index].segments.length;
+  }
+  ci = chapters.findIndex(c => c.segments.length);
+  if (ci < 0) { byId('player').hidden = true; return; }
+
+  function showState(value) {
+    playing = value;
+    play.textContent = value ? '暂停' : '播放';
+    if (session) session.playbackState = value ? 'playing' : 'paused';
+  }
+
+  function mark(scroll = true) {
+    picker.value = ci;
+    const s = segment();
+    const el = elements.get(s.seg_id);
+    if (active !== el) {
+      if (active) active.classList.remove('speaking');
+      el.classList.add('speaking');
+      active = el;
+      if (scroll && follow.checked) {
+        el.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      }
+    }
+    byId('who').textContent = s.speaker;
+    status.textContent = recorded() ? '多人音频' : '浏览器朗读';
+    if (!recorded() && session?.setPositionState) { try { session.setPositionState(); } catch {} }
+    if (session && window.MediaMetadata) {
+      session.metadata = new MediaMetadata({title: document.title, album: chapter().title, artist: s.speaker});
+    }
+    byId('back').textContent = recorded() ? '−15 秒' : '上一段';
+    byId('next').textContent = recorded() ? '+15 秒' : '下一段';
+    showPosition();
+  }
+
+  function showPosition() {
+    const time = recorded() ? audio.currentTime || 0 : si;
+    const end = recorded() ? chapter().duration : chapter().segments.length - 1;
+    seek.max = end || 1;
+    seek.value = time;
+    byId('time').textContent = recorded() ? clock(time) + ' / ' + clock(end) : (si + 1) + ' / ' + (end + 1) + ' 段';
+    if (session && session.setPositionState && recorded() && end && loaded === ci) {
+      try { session.setPositionState({duration: end, playbackRate: rate, position: Math.min(time, end)}); } catch {}
+    }
+  }
+
+  function stop() {
+    ++token;
+    audio.pause();
+    if (speech) speech.cancel();
+    utterance = null;
+    showState(false);
+  }
+
+  function finishChapter() {
+    const next = chapters.findIndex((c, index) => index > ci && c.segments.length);
+    if (next >= 0) start(next, 0);
+    else {
+      stop();
+      ci = chapters.findIndex(c => c.segments.length);
+      si = 0;
+      loaded = -1;
+      audio.removeAttribute('src');
+      audio.load();
+      mark(false);
+    }
+  }
+
+  function speak() {
+    if (!speech || !window.SpeechSynthesisUtterance) {
+      showState(false);
+      status.textContent = '此浏览器未提供语音朗读';
+      return;
+    }
+    const stamp = token;
+    // Short utterances also work on engines that time out on a long paragraph.
+    const chunks = segment().text.match(/[^。！？；，、.!?\n]{1,85}[。！？；，、.!?\n]*|[。！？；，、.!?\n]+/gu) || [segment().text];
+    const names = [...new Set(chapters.flatMap(c => c.segments.map(s => s.speaker)))];
+    const voices = speech.getVoices().filter(v => /^zh(?:[-_]|$)/i.test(v.lang));
+    let part = 0;
+    function sayPart() {
+      if (stamp !== token) return;
+      utterance = new SpeechSynthesisUtterance(chunks[part]);
+      utterance.lang = 'zh-CN';
+      if (voices.length) utterance.voice = voices[names.indexOf(segment().speaker) % voices.length];
+      utterance.rate = rate;
+      utterance.onend = () => {
+        if (stamp !== token) return;
+        if (++part < chunks.length) sayPart();
+        else if (si + 1 < chapter().segments.length) {
+          si++;
+          mark();
+          speak();
+        } else finishChapter();
+      };
+      utterance.onerror = () => {
+        if (stamp !== token) return;
+        utterance = null;
+        showState(false);
+        status.textContent = '浏览器朗读中断，点播放重试';
+      };
+      speech.speak(utterance);
+    }
+    speech.resume();
+    showState(true);
+    sayPart();
+  }
+
+  function useSpeech() {
+    unavailable.add(ci);
+    stop();
+    loaded = -1;
+    mark(false);
+    speak();
+  }
+
+  let blobUrl = null;
+  let pendingSeek = null;
+  async function seekTo(time) {
+    const stamp = token;
+    const request = {};
+    pendingSeek = request;
+    const current = () => stamp === token && request === pendingSeek && recorded();
+    if (audio.readyState < 1) {
+      audio.addEventListener('loadedmetadata', () => { if (current()) seekTo(time); }, {once: true});
+      return;
+    }
+    if (time > 0 && !blobUrl && /^https?:/.test(audio.currentSrc) &&
+        (!audio.seekable.length || audio.seekable.end(audio.seekable.length - 1) < time)) {
+      // Some static preview servers ignore byte ranges. Seek within a local blob there.
+      try {
+        const response = await fetch(chapter().src);
+        if (!response.ok) throw new Error('Missing audio');
+        const blob = await response.blob();
+        if (!current()) return;
+        const resumePlayback = !audio.paused;
+        blobUrl = URL.createObjectURL(blob);
+        audio.src = blobUrl;
+        audio.playbackRate = rate;
+        audio.addEventListener('loadedmetadata', () => { if (current()) audio.currentTime = time; }, {once: true});
+        if (resumePlayback) await audio.play();
+      } catch { if (current()) useSpeech(); }
+    } else audio.currentTime = time;
+  }
+
+  function start(index, paragraph, offset) {
+    if (!chapters[index] || !chapters[index].segments[paragraph]) return;
+    stop();
+    ci = index;
+    si = paragraph;
+    mark();
+    if (!recorded()) {
+      speak();
+      return;
+    }
+    if (loaded !== ci) {
+      if (blobUrl) URL.revokeObjectURL(blobUrl);
+      blobUrl = null;
+      audio.src = chapter().src;
+      audio.load();
+      loaded = ci;
+    }
+    seekTo(offset ?? segment().start);
+    audio.playbackRate = rate;
+    const stamp = token;
+    audio.play().then(() => {
+      if (stamp === token && !audio.paused) showState(true);
+    }).catch(error => {
+      if (stamp !== token || error.name === 'AbortError') return;
+      if (error.name === 'NotAllowedError') {
+        showState(false);
+        status.textContent = '轻点播放继续';
+      } else useSpeech();
+    });
+  }
+
+  audio.addEventListener('error', () => {
+    if (audio.error && recorded() && loaded === ci) useSpeech();
+  });
+  audio.addEventListener('play', () => {
+    if (loaded !== ci || !recorded()) return;
+    showState(true);
+    const next = chapters[ci + 1];
+    if (next?.src && prefetch?.getAttribute('href') !== next.src) {
+      prefetch?.remove();
+      prefetch = document.createElement('link');
+      prefetch.rel = 'prefetch';
+      prefetch.href = next.src;
+      document.head.append(prefetch);
+    }
+  });
+  audio.addEventListener('pause', () => {
+    if (audio.paused && recorded() && !audio.ended) showState(false);
+  });
+  audio.addEventListener('ended', () => { if (loaded === ci && recorded() && audio.ended) finishChapter(); });
+  audio.addEventListener('timeupdate', () => {
+    if (loaded !== ci || !recorded()) return;
+    const rows = chapter().segments;
+    let index = si;
+    while (index > 0 && rows[index].start > audio.currentTime) index--;
+    while (index + 1 < rows.length && rows[index + 1].start <= audio.currentTime) index++;
+    if (si !== index) { si = index; mark(); } else showPosition();
+  });
+
+  function pause() {
+    if (recorded()) audio.pause();
+    else if (speech) speech.pause();
+    showState(false);
+  }
+  function resume() {
+    if (!recorded() && speech?.paused && utterance) {
+      speech.resume();
+      showState(true);
+    } else start(ci, si, recorded() && loaded === ci ? audio.currentTime : undefined);
+  }
+  function skip(direction) {
+    if (recorded()) {
+      const time = Math.max(0, Math.min(chapter().duration, audio.currentTime + direction * 15));
+      if (loaded !== ci) start(ci, 0, time);
+      else seekTo(time);
+    } else {
+      const index = si + direction;
+      if (index >= chapter().segments.length) finishChapter();
+      else if (index >= 0) start(ci, index);
+      else if (ci > 0) start(ci - 1, chapters[ci - 1].segments.length - 1);
+    }
+  }
+  play.onclick = () => playing ? pause() : resume();
+  byId('back').onclick = () => skip(-1);
+  byId('next').onclick = () => skip(1);
+  picker.onchange = () => start(Number(picker.value), 0);
+  seek.oninput = () => {
+    if (recorded() && loaded === ci) seekTo(Number(seek.value));
+    else if (recorded()) start(ci, 0, Number(seek.value));
+    else start(ci, Math.round(Number(seek.value)));
+  };
+  rateButton.onclick = () => {
+    rate = rates[(rates.indexOf(rate) + 1) % rates.length];
+    audio.playbackRate = rate;
+    rateButton.textContent = (Number.isInteger(rate) ? rate.toFixed(1) : rate) + '×';
+    if (!recorded()) {
+      if (playing) start(ci, si);
+      else if (utterance) stop();
+    }
+  };
+  function readHere(event) {
+    if (event.target.closest('a') || window.getSelection()?.toString()) return;
+    const node = event.target.closest('[data-seg-id]');
+    if (!node) return;
+    const index = Number(node.dataset.chapter);
+    start(index, chapters[index].segments.findIndex(s => s.seg_id === node.dataset.segId));
+  }
+  const article = document.querySelector('article');
+  article.addEventListener('click', readHere);
+  article.addEventListener('keydown', event => {
+    if (event.target.matches('[data-seg-id]') && ['Enter', ' '].includes(event.key)) {
+      event.preventDefault();
+      readHere(event);
+    }
+  });
+  if (session) {
+    const actions = {play: resume, pause, seekbackward: () => skip(-1), seekforward: () => skip(1),
+      previoustrack: () => start(Math.max(0, ci - 1), 0), nexttrack: () => start(ci + 1, 0),
+      seekto: e => { if (recorded()) start(ci, si, e.seekTime); }};
+    for (const [action, handler] of Object.entries(actions)) {
+      try { session.setActionHandler(action, handler); } catch {}
+    }
+  }
+  mark(false);
+})();</script></body></html>
