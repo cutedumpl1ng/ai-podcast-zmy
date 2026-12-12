@@ -22,14 +22,14 @@
     "date": "2026-11-16",
     "source": "Dwarkesh Podcast",
     "word_count": 28072,
-    "duration": 6669.264,
+    "duration": 6901.44,
     "chapter_count": 9,
     "audio_chapters": 10,
     "guests": [
       "Paul Christiano"
     ],
-    "summary": "如果对手随时能偷走最新模型，AI 公司即使发现自己已经控制不住模型，还敢停下来吗？",
-    "manuscript_sha256": "eaeaecc7ddab470db3fd9cffd48b457dbf3b1e497cab7243bb6c49bb2fcf47e8"
+    "summary": "如果对手随时能偷走最强的模型，实验室发现 AI 开始失控时，还敢停下来吗？",
+    "manuscript_sha256": "3be1f1142f7f1127c0b2b555db74d1b1686c2b24754abef1748cfa5ad151091b"
   },
   {
     "slug": "intel-tour",

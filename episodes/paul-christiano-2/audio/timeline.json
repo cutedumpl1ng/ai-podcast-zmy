@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "manuscript_sha256": "eaeaecc7ddab470db3fd9cffd48b457dbf3b1e497cab7243bb6c49bb2fcf47e8",
+  "manuscript_sha256": "3be1f1142f7f1127c0b2b555db74d1b1686c2b24754abef1748cfa5ad151091b",
   "title": "Paul Christiano：再过 12 个月，AI 或许就有能力推翻政府",
   "subtitle": "“人类恐怕很难再恢复过来。”——Paul Christiano",
   "date": "2026-11-16",
@@ -14,11 +14,11 @@
   "chapters": [
     {
       "chapter_idx": 0,
-      "title": "3 分钟核心导读",
+      "title": "核心导读",
       "file": "ch_00.mp3",
-      "duration": 261.096,
-      "size_bytes": 1566576,
-      "sha256": "b9754086a9f62a201c52d3587fc48cd3f69efc88dbc38a3b75e9806a2c687cd1",
+      "duration": 493.272,
+      "size_bytes": 2959632,
+      "sha256": "180918752f282db8d1d8178d92a5c2b194cc4f2778b6dd7a2c26c7d8781cbb33",
       "segments": [
         {
           "seg_id": "s00_p01",
@@ -42,74 +42,226 @@
           "speaker": "导读",
           "voice": "zh-CN-XiaoxiaoNeural",
           "start": 11.448,
-          "end": 13.776
+          "end": 13.32
         },
         {
           "seg_id": "s00_p04",
           "chapter_idx": 0,
           "speaker": "导读",
           "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 14.064,
-          "end": 33.552
+          "start": 13.608,
+          "end": 36.432
         },
         {
           "seg_id": "s00_p05",
           "chapter_idx": 0,
           "speaker": "导读",
           "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 33.84,
-          "end": 75.6
+          "start": 36.72,
+          "end": 58.944
         },
         {
           "seg_id": "s00_p06",
           "chapter_idx": 0,
           "speaker": "导读",
           "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 75.888,
-          "end": 119.4
+          "start": 59.232,
+          "end": 82.68
         },
         {
           "seg_id": "s00_p07",
           "chapter_idx": 0,
           "speaker": "导读",
           "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 119.688,
-          "end": 171.36
+          "start": 82.968,
+          "end": 85.296
         },
         {
           "seg_id": "s00_p08",
           "chapter_idx": 0,
           "speaker": "导读",
           "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 171.648,
-          "end": 173.52
+          "start": 85.584,
+          "end": 123.432
         },
         {
           "seg_id": "s00_p09",
           "chapter_idx": 0,
           "speaker": "导读",
           "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 173.808,
-          "end": 209.304
+          "start": 123.72,
+          "end": 127.752
         },
         {
           "seg_id": "s00_p10",
           "chapter_idx": 0,
           "speaker": "导读",
           "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 209.592,
-          "end": 211.464
+          "start": 128.04,
+          "end": 146.976
         },
         {
           "seg_id": "s00_p11",
           "chapter_idx": 0,
           "speaker": "导读",
           "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 211.752,
-          "end": 261.096
+          "start": 147.264,
+          "end": 163.8
+        },
+        {
+          "seg_id": "s00_p12",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 164.088,
+          "end": 198.12
+        },
+        {
+          "seg_id": "s00_p13",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 198.408,
+          "end": 200.856
+        },
+        {
+          "seg_id": "s00_p14",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 201.144,
+          "end": 232.248
+        },
+        {
+          "seg_id": "s00_p15",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 232.536,
+          "end": 249.168
+        },
+        {
+          "seg_id": "s00_p16",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 249.456,
+          "end": 279.0
+        },
+        {
+          "seg_id": "s00_p17",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 279.288,
+          "end": 284.088
+        },
+        {
+          "seg_id": "s00_p18",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 284.376,
+          "end": 302.16
+        },
+        {
+          "seg_id": "s00_p19",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 302.448,
+          "end": 317.712
+        },
+        {
+          "seg_id": "s00_p20",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 318.0,
+          "end": 331.224
+        },
+        {
+          "seg_id": "s00_p21",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 331.512,
+          "end": 358.752
+        },
+        {
+          "seg_id": "s00_p22",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 359.04,
+          "end": 360.912
+        },
+        {
+          "seg_id": "s00_p23",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 361.2,
+          "end": 390.84
+        },
+        {
+          "seg_id": "s00_p24",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 391.128,
+          "end": 411.192
+        },
+        {
+          "seg_id": "s00_p25",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 411.48,
+          "end": 413.352
+        },
+        {
+          "seg_id": "s00_p26",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 413.64,
+          "end": 433.392
+        },
+        {
+          "seg_id": "s00_p27",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 433.68,
+          "end": 451.848
+        },
+        {
+          "seg_id": "s00_p28",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 452.136,
+          "end": 454.224
+        },
+        {
+          "seg_id": "s00_p29",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 454.512,
+          "end": 481.488
+        },
+        {
+          "seg_id": "s00_p30",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 481.776,
+          "end": 493.272
         }
       ],
-      "plan_sha256": "7c7a7c69f7b440502056579eca481ab4f0d029636ec664e345cd4c41340d445c"
+      "plan_sha256": "101c171d58d58b2ff9d4a5cf41e93b24cfa4f215f1e5c7cf49d44535e6587bfe"
     },
     {
       "chapter_idx": 1,
