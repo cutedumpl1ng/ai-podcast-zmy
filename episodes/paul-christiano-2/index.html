@@ -1184,7 +1184,7 @@ html{container-type:inline-size;overflow-anchor:none;background:var(--paper);--l
         ci = Number(n.dataset.chapter);
         const title = n.textContent.trim();
         part = ci > 0 ? 'body' : ci === 0 ? 'guide' : /术语|关键人物|速查表/.test(title) ? 'glossary' :
-          /^(章节目录|目录)/.test(title) ? 'index' : /^(延伸阅读|参考资料|附录|链接索引)/.test(title) ? 'appendix' : 'other';
+          /^(?:章节)?目录/.test(title) ? 'index' : /^(延伸阅读|参考资料|附录|链接索引)/.test(title) ? 'appendix' : 'other';
         const first = n.firstChild,
           match = first?.nodeValue?.match(/^\d{1,2}:\d\d(?::\d\d)?\s*[-–—]?\s*/);
         if (match) {
