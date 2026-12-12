@@ -16,6 +16,22 @@
     "summary": "如果把 AI 的能力停在今天这个水平，让更多人用上它，我们能不能在下一次飞跃之前，想清楚自己要什么？"
   },
   {
+    "slug": "paul-christiano-2",
+    "title": "Paul Christiano：再过 12 个月，AI 或许就有能力推翻政府",
+    "subtitle": "“人类恐怕很难再恢复过来。”——Paul Christiano",
+    "date": "2026-11-16",
+    "source": "Dwarkesh Podcast",
+    "word_count": 28072,
+    "duration": 6669.264,
+    "chapter_count": 9,
+    "audio_chapters": 10,
+    "guests": [
+      "Paul Christiano"
+    ],
+    "summary": "如果对手随时能偷走最新模型，AI 公司即使发现自己已经控制不住模型，还敢停下来吗？",
+    "manuscript_sha256": "eaeaecc7ddab470db3fd9cffd48b457dbf3b1e497cab7243bb6c49bb2fcf47e8"
+  },
+  {
     "slug": "intel-tour",
     "title": "2045 年的计算机芯片会是什么样子？——探访英特尔晶圆厂",
     "subtitle": "我花了两天参观英特尔最先进的晶圆厂，和技术负责人交谈，想弄明白未来的芯片会是什么样。——Dwarkesh Patel，节目简介",

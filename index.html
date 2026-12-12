@@ -1,26 +1,644 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<!doctype html><html lang="zh-CN" data-theme="editorial"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<title>AI 前沿播客 · 中文精译馆</title><style>
-:root{color-scheme:light;--paper:#faf8f5;--ink:#282421;--muted:#6f635a;--accent:#934d36;--line:#d9cec3;--wash:#f0eae2;--card:#fffdfa}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#211f1d;--ink:#eee6dd;--muted:#c1b6aa;--accent:#e7a68a;--line:#504841;--wash:#38332f;--card:#292623}}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "PingFang SC",system-ui,sans-serif}
-main{max-width:66rem;margin:auto;padding:clamp(2rem,7vw,6rem) 5vw}header{border-top:4px solid var(--accent);border-bottom:1px solid var(--line);padding:1.8rem 0}
-h1,h2{font-family:"Songti SC",STSong,serif;line-height:1.3;text-wrap:balance}h1{font-size:clamp(2.2rem,6vw,4rem);margin:0 0 1.5rem}input{width:min(100%,28rem);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.7rem 1rem;font:inherit}
-#library{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem;margin-top:1.5rem}
-article{background:var(--card);border:1px solid var(--line);border-radius:8px}article a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none;padding:clamp(1.2rem,3vw,2rem)}article:hover,article:focus-within{border-color:var(--accent)}
-.meta,footer{font-size:.83rem;color:var(--muted)}h2{font-size:1.65rem;margin:.7rem 0}p{margin:.3rem 0 1.2rem}.tags{margin-top:auto;display:flex;gap:.4rem;flex-wrap:wrap}.tags span{background:var(--wash);border-radius:4px;color:var(--accent);padding:.1rem .5rem;font-size:.8rem}footer{border-top:1px solid var(--line);margin-top:1rem;padding-top:.75rem}
-</style></head><body><main><header><h1>AI 前沿播客 · 中文精译馆</h1><input type="search" id="search" aria-label="搜索节目" placeholder="搜索节目、嘉宾或关键词"></header>
-<section id="library" aria-label="节目列表"><article><a href="episodes/2026-11-27-daniel-kokotajlo-ege-erdil/index.html">
-<div class="meta"><time>2026-11-27</time>　Dwarkesh Podcast</div><h2>AI 下一步该怎么走？Daniel Kokotajlo 与 Ege Erdil 的辩论</h2>
-<p>如果把 AI 的能力停在今天这个水平，让更多人用上它，我们能不能在下一次飞跃之前，想清楚自己要什么？</p><div class="tags"><span>Ege Erdil</span><span>Daniel Kokotajlo</span></div>
-<footer>11 章　·　22,485 字　·　音频 93 分钟</footer></a></article><article><a href="episodes/intel-tour/index.html">
-<div class="meta"><time>2026-10-22</time>　Dwarkesh Podcast</div><h2>2045 年的计算机芯片会是什么样子？——探访英特尔晶圆厂</h2>
-<p>既然实验室里已经能把两个晶体管上下叠起来，让它们正常工作，为什么还可能要等十年才能用在手机里？</p><div class="tags"><span>Gary Dickerson</span><span>Peter Wennink</span><span>CNBC</span><span>Chris Auth</span><span>Vivek Arya</span><span>Yahoo Finance</span><span>Kevin Fischer</span><span>Jack Kavalieros</span><span>Video narrator</span><span>Tyler Osborn</span><span>Pushkar Ranade</span><span>Elon Musk</span></div>
-<footer>15 章　·　16,415 字　·　音频 72 分钟</footer></a></article><article><a href="episodes/noam-brown/index.html">
-<div class="meta"><time>2026-09-17</time>　Dwarkesh Podcast</div><h2>Noam Brown 谈智能体集群、对齐与递归式自我改进</h2>
-<p>一万个智能体用 88 小时合力解题，究竟是模型本身强，还是协作让它们变强？</p><div class="tags"><span>Noam Brown</span></div>
-<footer>7 章　·　19,780 字　·　音频 79 分钟</footer></a></article></section><p id="empty" hidden>没有找到匹配的节目。</p></main>
-<script>const search=document.querySelector('#search'),cards=[...document.querySelectorAll('article')];search.oninput=()=>{
-const words=search.value.trim().toLocaleLowerCase().split(/\s+/);
-for(const card of cards)card.hidden=!words.every(word=>card.textContent.toLocaleLowerCase().includes(word));
-document.querySelector('#empty').hidden=cards.some(card=>!card.hidden);};</script></body></html>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath stroke='%231445D8' stroke-width='4' d='M3 30V16M10 30V2M17 30V10'/%3E%3Ccircle fill='%23AE311D' cx='26' cy='27' r='3'/%3E%3C/svg%3E">
+<script>(() => {
+  const root = document.documentElement;
+  const key = 'podcast-zh-zoom', min = .65, max = 2;
+  const native = 'zoom' in root.style;
+  function read() {
+    try {
+      const s = localStorage.getItem(key);
+      if (/^(?:\d+\.?\d*|\.\d+)$/.test(s) && +s >= min && +s <= max) return +s;
+    } catch {}
+    return 1;
+  }
+  function apply(scale) {
+    root.style.setProperty('--page-zoom', scale);
+    if (native) root.style.zoom = scale;
+    else root.style.fontSize = 'calc(100% * var(--page-zoom))';
+  }
+  const theme = t => t === 'dark' || t === 'studio' ? 'studio' : 'editorial';
+  let size = 'standard', t;
+  try {
+    t = localStorage.getItem('podcast-zh-theme');
+    const s = localStorage.getItem('podcast-zh-size');
+    if (['small','standard','large','xlarge'].includes(s)) size = s;
+  } catch {}
+  root.dataset.theme = theme(t);
+  root.dataset.size = size;
+  const initial = read();
+  apply(initial);
+  window.PodcastDisplay = {theme, key, min, max, read, apply, initial};
+})();
+</script><style>:root,:root[data-theme="editorial"] {
+  color-scheme:light;
+  --paper:#F5F7FA;
+  --surface:#FFFFFF;
+  --wash:#E9EEF5;
+  --playing:#E3ECFF;
+  --ink:#101925;
+  --muted:#475568;
+  --accent:#1445D8;
+  --on-accent:#FFFFFF;
+  --signal:#AE311D;
+  --success:#09624E;
+  --control:#69798F;
+  --hit:#FFE587;
+  --hit-current:#FFB88A;
+  --rule:#CCD5E2;
+  --art-ground:#103DCC;
+  --art-ink:#F4F8FF;
+  --art-hot:#FF563B;
+  --shadow:rgba(9,27,57,.16);
+  --scrim:rgba(8,18,37,.42);
+  --sp-0:#1642B8; --sp-1:#006450; --sp-2:#9E321D; --sp-3:#6F379B;
+  --sp-4:#005E82; --sp-5:#92416E; --sp-6:#775000; --sp-7:#3F6023;
+  --sp-8:#43409D; --sp-9:#8B3D08; --sp-10:#17646B; --sp-11:#823344;
+  --sp-12:#444F60;
+}
+:root[data-theme="studio"] {
+  color-scheme:dark;
+  --paper:#0C1421;
+  --surface:#131F31;
+  --wash:#1B2B40;
+  --playing:#1F3451;
+  --ink:#F1F6FF;
+  --muted:#B2C3DB;
+  --accent:#96B9FF;
+  --on-accent:#091628;
+  --signal:#FF9079;
+  --success:#75DDBD;
+  --control:#8297B4;
+  --hit:#64500C;
+  --hit-current:#884124;
+  --rule:#334660;
+  --art-ground:#123373;
+  --art-ink:#C6DCFF;
+  --art-hot:#FF795F;
+  --shadow:rgba(0,0,0,.52);
+  --scrim:rgba(0,5,15,.68);
+  --sp-0:#92B8FF; --sp-1:#6BE0BB; --sp-2:#FF997E; --sp-3:#D2ACFF;
+  --sp-4:#7ED6FF; --sp-5:#FFA8D1; --sp-6:#F1CA75; --sp-7:#B3DC88;
+  --sp-8:#B4B4FF; --sp-9:#FFBA82; --sp-10:#75D9DA; --sp-11:#FFA1AC;
+  --sp-12:#B9C8DB;
+}
+:root {
+  --focus:var(--accent);
+  --font-ui:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-title:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+  --font-num:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px;
+  --s8:32px; --s10:40px; --s12:48px; --s16:64px; --s20:80px; --s24:96px;
+  --r-sm:4px; --r-md:8px; --r-dock:18px; --r-pill:999px;
+  --elevation:0 12px 36px var(--shadow);
+  --gutter:clamp(16px,4vw,64px); --max:1320px; --gap:24px;
+  --size:1.06875rem; --leading:1.88; --measure:38em;
+}
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+body{margin:0 auto 80px;width:min(calc(100% - 2 * var(--gutter)),var(--max));background:var(--paper);
+ color:var(--ink);font:1rem/1.65 var(--font-ui);overflow-wrap:anywhere;line-break:strict;word-break:normal}
+body *{min-width:0}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{text-wrap:balance}
+a,button,input,select,summary{color:inherit;min-height:44px;min-width:44px;max-width:100%;cursor:pointer}
+a,button,input,select{font:650 .9375rem/1.5 var(--font-ui)}
+a{display:inline-flex;align-items:center;text-underline-offset:.22em;gap:8px}
+button,input,select{border:1px solid var(--control);border-radius:var(--r-md);background:var(--surface);padding:8px 12px}
+input,select{font-size:1rem;font-weight:500}
+input{cursor:text;width:100%}
+input::placeholder{color:var(--muted);opacity:1}
+option{background:var(--surface);color:var(--ink)}
+button:hover,select:hover{border-color:var(--accent);color:var(--accent)}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+.bar,nav,.actions,.meta,footer,.chips,#resume{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.bar{justify-content:space-between;padding:24px 0}
+h1{display:flex;align-items:baseline;gap:12px;font:800 clamp(2rem,5.3vw,4.75rem)/1.06 var(--font-ui);letter-spacing:-.035em}
+h1 svg,footer svg{flex:none}
+small{font-size:.48em;letter-spacing:0;font-weight:500;color:var(--muted)}
+nav{margin-left:auto;gap:20px}
+nav a{font-size:.875rem;text-decoration:none}
+#stats,.meta,footer,#position{font:500 .8125rem/1.4 var(--font-num);font-variant-numeric:tabular-nums lining-nums;
+ letter-spacing:.02em;color:var(--muted)}
+#stats{border-top:1px solid var(--rule);display:grid;grid-template-columns:2fr 3fr 4fr 3fr;gap:var(--gap);padding:16px 0}
+#stats div{display:flex;flex-direction:column;justify-content:center;gap:4px}
+dd{color:var(--ink);font-size:1.5rem}
+#stats div:last-child dd{font:650 1rem/1.5 var(--font-ui)}
+#resume{padding:16px;background:var(--wash);gap:24px;margin-bottom:20px}
+#resume>div:first-child{flex:2 1 320px}
+#resume>div:nth-child(2){flex:1 1 240px}
+#last,.meta strong{color:var(--accent)}
+#last{display:block;font-size:.875rem}
+progress{display:block;width:100%;accent-color:var(--accent);height:6px;margin-top:8px;appearance:none;border:none;border-radius:6px;overflow:hidden;background:var(--rule)}
+progress::-webkit-progress-bar{background:var(--rule)}
+progress::-webkit-progress-value{background:var(--accent)}
+progress::-moz-progress-bar{background:var(--accent)}
+#feature,#archive{border-top:2px solid var(--ink)}
+#feature{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gap);padding:clamp(48px,4vw,80px) 0}
+#feature>div{grid-column:1/8;max-width:690px}
+.cover{display:block;width:100%;height:auto;aspect-ratio:4/3;overflow:hidden}
+#feature .cover{grid-column:8/-1;grid-row:1/3;align-self:end;justify-self:end;max-width:544px}
+#headline{font:700 clamp(2rem,4.3vw,4rem)/1.19 var(--font-title);letter-spacing:-.022em;margin:16px 0}
+.lead{align-self:end}
+.lead p{font:500 1.125rem/1.75 var(--font-ui);max-width:36em}
+.chips{margin:16px 0;gap:6px}
+.chips button{border-radius:var(--r-sm);padding:6px 10px;font-size:.875rem;
+ background:var(--wash);color:var(--accent);border-color:transparent;overflow-wrap:anywhere}
+.chips button:hover,.chips [aria-pressed=true]{border-color:currentColor}
+.chips [aria-pressed=true]::before{content:"✓ "}
+.more[aria-expanded=false]~button,body:not(.ready) .more{display:none}
+body:not(.ready) .chips button{pointer-events:none;background:none;color:inherit;padding:0;min-height:0}
+body:not(.ready) .chips .more~button{display:block}
+footer span{display:flex;align-items:center;gap:6px}
+.actions{gap:18px}
+.lead .actions{margin-top:24px}
+.primary{padding:12px 20px;background:var(--accent);color:var(--on-accent);text-decoration:none;border-radius:var(--r-md)}
+.primary:hover,.primary:focus-visible{color:var(--on-accent)}
+#filters{display:grid;grid-template-columns:minmax(160px,1fr) minmax(130px,190px) auto auto;gap:8px;flex:1 1 600px;max-width:800px}
+#filters>*{min-width:0}
+#library{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap)}
+.issue{display:grid;grid-template-columns:38% 1fr;gap:20px;border-top:1px solid var(--rule);padding-top:20px}
+.copy{display:flex;flex-direction:column}
+.meta{gap:6px 12px}
+h3{font:700 clamp(1.375rem,2.1vw,1.875rem)/1.35 var(--font-title);letter-spacing:-.01em;margin:12px 0}
+h3 a{font:inherit;text-decoration:none}
+.issue:hover a,.issue:focus-within a{text-decoration:underline}
+.copy p,#empty{color:var(--muted)}
+.copy footer{margin-top:auto;border-top:1px solid var(--rule);padding-top:16px}
+#empty{padding:32px 0;text-align:center;background:var(--wash)}
+@container (min-width:1200px){#feature>div:first-child{align-self:end}}
+@container (width < 1200px){
+ body{--gap:20px}
+ .issue{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+}
+@container (width < 960px){
+ body{--gap:16px}
+ #feature{grid-template-columns:repeat(8,1fr)}
+ #feature>div{grid-column:1/6}
+ #feature .cover{grid-column:6/-1;align-self:center}
+ #stats{grid-template-columns:repeat(2,1fr)}
+ #filters{grid-template-columns:1fr 1fr auto auto}
+}
+@container (width < 600px){
+ body{--gap:12px}
+ .bar{padding:16px 0}
+ h1{text-wrap:wrap}
+ h1 small:not(:empty){display:block;margin-top:6px}
+ #stats dd{font-size:clamp(1rem,4.7vw,1.25rem);letter-spacing:0}
+ #feature{display:block;padding:32px 0}
+ #feature .cover{margin:0 auto 20px;width:min(100%,20rem)}
+ #filters{grid-template-columns:repeat(2,1fr)}
+ #search,#reset{grid-column:1/-1}
+ #filters select{padding-inline:6px}
+ #library{grid-template-columns:1fr;gap:32px}
+ #resume{gap:12px}
+ .actions{gap:12px}
+}
+@container (width < 300px){
+ h1{font-size:min(12cqi,1.5rem);gap:6px}
+ h1 svg{width:1em;height:1em}
+ nav{gap:6px}
+ nav select,.primary{padding-inline:6px}
+ #filters{grid-template-columns:1fr}
+ #filters select{width:100%}
+}
+@media(max-width:599px) and (max-height:650px){#feature .cover{max-width:14rem}}
+@media(prefers-reduced-motion:no-preference){
+ a,button{transition:color 140ms cubic-bezier(.2,.7,.2,1),border-color 140ms cubic-bezier(.2,.7,.2,1)}
+}
+@media(forced-colors:active){
+ .primary,.chips button{border:1px solid CanvasText}
+ :focus-visible{outline-color:Highlight}
+}
+
+/* Container queries see the available layout width after zoom, unlike media queries. */
+html{container-type:inline-size;overflow-anchor:none;background:var(--paper);--layout-zoom:1}
+@container (width < 300px){body{--gutter:5cqi}}
+@supports (zoom:1){html{--layout-zoom:var(--page-zoom,1)}}
+/* Keep fixed controls in viewport pixels, even at 320px / 200%. */
+#reader-bar,#player,#return-current,#find-panel,dialog,#zoom-hud{zoom:calc(1 / var(--layout-zoom))}
+@supports not (zoom:1){
+ #reader-bar,#reader-bar :is(button,a),#find-panel :is(input,button),#player,#player button,#return-current{font-size:14px}
+ #player :is(#chapter-title,#who,#time,#player-status,#follow-label){font-size:12px}
+}
+.zoom-controls{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--ink);font:650 14px/1.4 var(--font-ui);font-variant-numeric:tabular-nums}
+.zoom-controls output{min-width:4.5ch;text-align:center}
+.zoom-controls button{border:0;min-width:40px;min-height:40px;padding:0 8px;border-radius:999px;font:inherit;background:var(--wash);color:var(--accent)}
+.zoom-controls button:not([data-zoom=reset]){font-size:20px}
+.zoom-controls button:hover:not(:disabled){background:var(--accent);color:var(--on-accent)}
+.zoom-controls button:disabled{cursor:default;opacity:1;color:var(--muted);background:transparent}
+#zoom-hud{position:fixed;bottom:calc(var(--dock-h,0px) + 24px + env(safe-area-inset-bottom));left:50%;z-index:60;
+ transform:translate(-50%,5px);visibility:hidden;opacity:0;pointer-events:none;white-space:nowrap;
+ padding:4px 5px 4px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--surface);box-shadow:var(--elevation)}
+#zoom-hud.visible{visibility:visible;opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+@media(max-width:640px){
+ body:has(#zoom-hud.visible) #return-current{bottom:calc(var(--dock-h) + 82px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:no-preference){
+ #zoom-hud{transition:opacity .16s,transform .16s,visibility .16s}
+}
+@media print{
+ html{zoom:1!important;font-size:100%!important;--page-zoom:1!important;container-type:normal}
+ #zoom-hud{display:none!important}
+}
+</style>
+<title>AI 前沿播客 · 中文精译馆</title></head><body>
+<header id="masthead"><div class="bar">
+<h1><svg aria-hidden="true" viewBox="0 0 28 28" width="28" height="28"><path stroke="currentColor"
+stroke-width="4" d="M2 28V14M9 28V0M16 28V8"/><circle fill="var(--signal)" cx="25" cy="25" r="3"/></svg><span>AI 前沿播客<small> · 中文精译馆</small></span></h1>
+<nav><a href="#archive">期数索引 ↓</a>
+<select aria-label="主题" id="theme" hidden><option value="editorial">社论</option>
+<option value="studio">演播室</option></select></nav></div>
+<dl id="stats">
+<div><dt>馆藏</dt><dd>4 期</dd></div>
+<div><dt>正文汉字</dt><dd>86,752</dd></div>
+<div><dt>收听时长</dt><dd>5 小时 54 分钟</dd></div>
+<div><dt>节目来源</dt><dd>Dwarkesh Podcast</dd></div></dl></header><main>
+<aside id="resume" hidden><div><b id="last"></b><strong id="episode"></strong></div>
+<div><span id="position"></span><progress max="1" aria-label="上次进度"></progress></div>
+<div class="actions"><a class="primary"></a><a></a><button id="clear">清除记录</button></div></aside>
+<section id="feature" aria-labelledby="headline">
+<div><div class="meta"><strong>最新一期　004</strong>
+<time datetime="2026-11-27">2026.11.27</time>
+<span>Dwarkesh Podcast</span></div><h2 id="headline">AI 下一步该怎么走？<wbr>Daniel Kokotajlo 与 Ege Erdil 的辩论</h2></div>
+<svg class="cover" viewBox="0 0 640 480" width="640" height="480" data-motif="2" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="480" fill="var(--art-ground)"/><path d="M32 32V448M52 32H608" fill="none" stroke="var(--art-ink)" stroke-width="2"/><rect x="52" y="32" width="3" height="9" fill="var(--art-ink)"/><rect x="76" y="32" width="3" height="19" fill="var(--art-ink)"/><rect x="100" y="32" width="3" height="8" fill="var(--art-ink)"/><rect x="124" y="32" width="3" height="18" fill="var(--art-ink)"/><rect x="148" y="32" width="3" height="9" fill="var(--art-ink)"/><rect x="172" y="32" width="3" height="20" fill="var(--art-ink)"/><rect x="196" y="32" width="3" height="6" fill="var(--art-ink)"/><rect x="220" y="32" width="3" height="17" fill="var(--art-ink)"/><rect x="244" y="32" width="3" height="6" fill="var(--art-ink)"/><rect x="268" y="32" width="3" height="6" fill="var(--art-ink)"/><rect x="292" y="32" width="3" height="19" fill="var(--art-ink)"/><rect x="316" y="32" width="3" height="20" fill="var(--art-ink)"/><rect x="340" y="32" width="3" height="17" fill="var(--art-ink)"/><rect x="364" y="32" width="3" height="13" fill="var(--art-ink)"/><rect x="388" y="32" width="3" height="8" fill="var(--art-ink)"/><rect x="412" y="32" width="3" height="20" fill="var(--art-ink)"/><rect x="436" y="32" width="3" height="8" fill="var(--art-ink)"/><rect x="460" y="32" width="3" height="9" fill="var(--art-ink)"/><rect x="484" y="32" width="3" height="13" fill="var(--art-ink)"/><rect x="508" y="32" width="3" height="9" fill="var(--art-ink)"/><rect x="532" y="32" width="3" height="12" fill="var(--art-ink)"/><rect x="556" y="32" width="3" height="17" fill="var(--art-ink)"/><rect x="580" y="32" width="3" height="15" fill="var(--art-ink)"/><rect x="604" y="32" width="3" height="17" fill="var(--art-ink)"/><path d="M148 205a32 32 0 0 1 0 64" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 205a32 32 0 0 0 0 64" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 194a43 43 0 0 1 0 86" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 194a43 43 0 0 0 0 86" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 183a54 54 0 0 1 0 108" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 183a54 54 0 0 0 0 108" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 172a65 65 0 0 1 0 130" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 172a65 65 0 0 0 0 130" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 161a76 76 0 0 1 0 152" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 161a76 76 0 0 0 0 152" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 150a87 87 0 0 1 0 174" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 150a87 87 0 0 0 0 174" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 139a98 98 0 0 1 0 196" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 139a98 98 0 0 0 0 196" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 128a109 109 0 0 1 0 218" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 128a109 109 0 0 0 0 218" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 117a120 120 0 0 1 0 240" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 117a120 120 0 0 0 0 240" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 106a131 131 0 0 1 0 262" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 106a131 131 0 0 0 0 262" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 95a142 142 0 0 1 0 284" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 95a142 142 0 0 0 0 284" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 84a153 153 0 0 1 0 306" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 84a153 153 0 0 0 0 306" fill="none" stroke="var(--art-ink)" stroke-width="6"/><circle cx="524" cy="424" r="2" fill="var(--art-ink)"/><circle cx="524" cy="436" r="2" fill="var(--art-ink)"/><circle cx="524" cy="448" r="2" fill="var(--art-ink)"/><circle cx="536" cy="424" r="2" fill="var(--art-ink)"/><circle cx="536" cy="436" r="2" fill="var(--art-ink)"/><circle cx="536" cy="448" r="2" fill="var(--art-ink)"/><circle cx="548" cy="424" r="3" fill="var(--art-ink)"/><circle cx="548" cy="436" r="3" fill="var(--art-ink)"/><circle cx="548" cy="448" r="3" fill="var(--art-ink)"/><circle cx="560" cy="424" r="4" fill="var(--art-ink)"/><circle cx="560" cy="436" r="4" fill="var(--art-ink)"/><circle cx="560" cy="448" r="4" fill="var(--art-ink)"/><circle cx="572" cy="424" r="4" fill="var(--art-ink)"/><circle cx="572" cy="436" r="4" fill="var(--art-ink)"/><circle cx="572" cy="448" r="4" fill="var(--art-ink)"/><circle cx="584" cy="424" r="3" fill="var(--art-ink)"/><circle cx="584" cy="436" r="3" fill="var(--art-ink)"/><circle cx="584" cy="448" r="3" fill="var(--art-ink)"/><circle cx="596" cy="424" r="4" fill="var(--art-ink)"/><circle cx="596" cy="436" r="4" fill="var(--art-ink)"/><circle cx="596" cy="448" r="4" fill="var(--art-ink)"/><circle cx="608" cy="424" r="4" fill="var(--art-ink)"/><circle cx="608" cy="436" r="4" fill="var(--art-ink)"/><circle cx="608" cy="448" r="4" fill="var(--art-ink)"/><circle cx="338" cy="237" r="31" fill="var(--art-hot)"/></svg>
+<div class="lead"><p>如果把 AI 的能力停在今天这个水平，让更多人用上它，我们能不能在下一次飞跃之前，想清楚自己要什么？</p>
+<div class="chips featured"><button disabled type="button" data-guest="Ege Erdil" aria-pressed="false">Ege Erdil</button><button disabled type="button" data-guest="Daniel Kokotajlo" aria-pressed="false">Daniel Kokotajlo</button></div><footer><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5H20M4 10H20M4 15H20M4 20H13"/></svg>22,485 字</span><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4H10L12 6L14 4H21V19H14L12 21L10 19H3ZM12 6V21"/></svg>11 章</span><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16V12a9 9 0 0 1 18 0V16M3 13H7V20H3ZM21 13H17V20H21Z"/></svg>1 小时 33 分钟</span></footer>
+<div class="actions"><a class="primary" href="episodes/2026-11-27-daniel-kokotajlo-ege-erdil/index.html#listen"><span aria-hidden="true">▶</span>
+立即收听</a>
+<a href="episodes/2026-11-27-daniel-kokotajlo-ege-erdil/index.html#read">全文精读 ↗</a></div></div></section>
+<section id="archive"><div class="bar">
+<h2 id="result-count" role="status">往期归档 · 03</h2>
+<div id="filters" hidden><input type="search" id="search" aria-label="搜索节目" placeholder="搜标题、摘要或嘉宾">
+<select id="guest-filter" aria-label="嘉宾"><option value="">全部嘉宾</option></select>
+<select id="sort" aria-label="排序"><option value="date-desc">日期 新→旧</option><option value="date-asc">日期 旧→新</option>
+<option value="duration-desc">时长 长→短</option><option value="duration-asc">时长 短→长</option>
+<option value="words-desc">字数 多→少</option><option value="words-asc">字数 少→多</option></select>
+<button id="reset">重置</button></div></div>
+<div id="library"><article class="issue" data-slug="2026-11-27-daniel-kokotajlo-ege-erdil" hidden>
+<svg class="cover" viewBox="0 0 640 480" width="640" height="480" data-motif="2" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="480" fill="var(--art-ground)"/><path d="M32 32V448M52 32H608" fill="none" stroke="var(--art-ink)" stroke-width="2"/><rect x="52" y="32" width="3" height="9" fill="var(--art-ink)"/><rect x="76" y="32" width="3" height="19" fill="var(--art-ink)"/><rect x="100" y="32" width="3" height="8" fill="var(--art-ink)"/><rect x="124" y="32" width="3" height="18" fill="var(--art-ink)"/><rect x="148" y="32" width="3" height="9" fill="var(--art-ink)"/><rect x="172" y="32" width="3" height="20" fill="var(--art-ink)"/><rect x="196" y="32" width="3" height="6" fill="var(--art-ink)"/><rect x="220" y="32" width="3" height="17" fill="var(--art-ink)"/><rect x="244" y="32" width="3" height="6" fill="var(--art-ink)"/><rect x="268" y="32" width="3" height="6" fill="var(--art-ink)"/><rect x="292" y="32" width="3" height="19" fill="var(--art-ink)"/><rect x="316" y="32" width="3" height="20" fill="var(--art-ink)"/><rect x="340" y="32" width="3" height="17" fill="var(--art-ink)"/><rect x="364" y="32" width="3" height="13" fill="var(--art-ink)"/><rect x="388" y="32" width="3" height="8" fill="var(--art-ink)"/><rect x="412" y="32" width="3" height="20" fill="var(--art-ink)"/><rect x="436" y="32" width="3" height="8" fill="var(--art-ink)"/><rect x="460" y="32" width="3" height="9" fill="var(--art-ink)"/><rect x="484" y="32" width="3" height="13" fill="var(--art-ink)"/><rect x="508" y="32" width="3" height="9" fill="var(--art-ink)"/><rect x="532" y="32" width="3" height="12" fill="var(--art-ink)"/><rect x="556" y="32" width="3" height="17" fill="var(--art-ink)"/><rect x="580" y="32" width="3" height="15" fill="var(--art-ink)"/><rect x="604" y="32" width="3" height="17" fill="var(--art-ink)"/><path d="M148 205a32 32 0 0 1 0 64" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 205a32 32 0 0 0 0 64" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 194a43 43 0 0 1 0 86" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 194a43 43 0 0 0 0 86" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 183a54 54 0 0 1 0 108" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 183a54 54 0 0 0 0 108" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 172a65 65 0 0 1 0 130" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 172a65 65 0 0 0 0 130" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 161a76 76 0 0 1 0 152" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 161a76 76 0 0 0 0 152" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 150a87 87 0 0 1 0 174" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 150a87 87 0 0 0 0 174" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 139a98 98 0 0 1 0 196" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 139a98 98 0 0 0 0 196" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 128a109 109 0 0 1 0 218" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 128a109 109 0 0 0 0 218" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 117a120 120 0 0 1 0 240" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 117a120 120 0 0 0 0 240" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 106a131 131 0 0 1 0 262" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 106a131 131 0 0 0 0 262" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 95a142 142 0 0 1 0 284" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 95a142 142 0 0 0 0 284" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M148 84a153 153 0 0 1 0 306" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M528 84a153 153 0 0 0 0 306" fill="none" stroke="var(--art-ink)" stroke-width="6"/><circle cx="524" cy="424" r="2" fill="var(--art-ink)"/><circle cx="524" cy="436" r="2" fill="var(--art-ink)"/><circle cx="524" cy="448" r="2" fill="var(--art-ink)"/><circle cx="536" cy="424" r="2" fill="var(--art-ink)"/><circle cx="536" cy="436" r="2" fill="var(--art-ink)"/><circle cx="536" cy="448" r="2" fill="var(--art-ink)"/><circle cx="548" cy="424" r="3" fill="var(--art-ink)"/><circle cx="548" cy="436" r="3" fill="var(--art-ink)"/><circle cx="548" cy="448" r="3" fill="var(--art-ink)"/><circle cx="560" cy="424" r="4" fill="var(--art-ink)"/><circle cx="560" cy="436" r="4" fill="var(--art-ink)"/><circle cx="560" cy="448" r="4" fill="var(--art-ink)"/><circle cx="572" cy="424" r="4" fill="var(--art-ink)"/><circle cx="572" cy="436" r="4" fill="var(--art-ink)"/><circle cx="572" cy="448" r="4" fill="var(--art-ink)"/><circle cx="584" cy="424" r="3" fill="var(--art-ink)"/><circle cx="584" cy="436" r="3" fill="var(--art-ink)"/><circle cx="584" cy="448" r="3" fill="var(--art-ink)"/><circle cx="596" cy="424" r="4" fill="var(--art-ink)"/><circle cx="596" cy="436" r="4" fill="var(--art-ink)"/><circle cx="596" cy="448" r="4" fill="var(--art-ink)"/><circle cx="608" cy="424" r="4" fill="var(--art-ink)"/><circle cx="608" cy="436" r="4" fill="var(--art-ink)"/><circle cx="608" cy="448" r="4" fill="var(--art-ink)"/><circle cx="338" cy="237" r="31" fill="var(--art-hot)"/></svg>
+<div class="copy"><div class="meta"><strong>004</strong>
+<time datetime="2026-11-27">2026.11.27</time>
+<span>Dwarkesh Podcast</span></div>
+<h3><a href="episodes/2026-11-27-daniel-kokotajlo-ege-erdil/index.html">AI 下一步该怎么走？Daniel Kokotajlo 与 Ege Erdil 的辩论</a></h3>
+<p>如果把 AI 的能力停在今天这个水平，让更多人用上它，我们能不能在下一次飞跃之前，想清楚自己要什么？</p>
+<div class="chips archive"><button disabled type="button" data-guest="Ege Erdil" aria-pressed="false">Ege Erdil</button><button disabled type="button" data-guest="Daniel Kokotajlo" aria-pressed="false">Daniel Kokotajlo</button></div><footer><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5H20M4 10H20M4 15H20M4 20H13"/></svg>22,485 字</span><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4H10L12 6L14 4H21V19H14L12 21L10 19H3ZM12 6V21"/></svg>11 章</span><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16V12a9 9 0 0 1 18 0V16M3 13H7V20H3ZM21 13H17V20H21Z"/></svg>1 小时 33 分钟</span></footer></div></article><article class="issue" data-slug="paul-christiano-2">
+<svg class="cover" viewBox="0 0 640 480" width="640" height="480" data-motif="2" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="480" fill="var(--art-ground)"/><path d="M32 32V448M52 32H608" fill="none" stroke="var(--art-ink)" stroke-width="2"/><rect x="52" y="32" width="3" height="7" fill="var(--art-ink)"/><rect x="76" y="32" width="3" height="17" fill="var(--art-ink)"/><rect x="100" y="32" width="3" height="19" fill="var(--art-ink)"/><rect x="124" y="32" width="3" height="10" fill="var(--art-ink)"/><rect x="148" y="32" width="3" height="19" fill="var(--art-ink)"/><rect x="172" y="32" width="3" height="6" fill="var(--art-ink)"/><rect x="196" y="32" width="3" height="18" fill="var(--art-ink)"/><rect x="220" y="32" width="3" height="20" fill="var(--art-ink)"/><rect x="244" y="32" width="3" height="17" fill="var(--art-ink)"/><rect x="268" y="32" width="3" height="10" fill="var(--art-ink)"/><rect x="292" y="32" width="3" height="17" fill="var(--art-ink)"/><rect x="316" y="32" width="3" height="18" fill="var(--art-ink)"/><rect x="340" y="32" width="3" height="19" fill="var(--art-ink)"/><rect x="364" y="32" width="3" height="13" fill="var(--art-ink)"/><rect x="388" y="32" width="3" height="14" fill="var(--art-ink)"/><rect x="412" y="32" width="3" height="17" fill="var(--art-ink)"/><rect x="436" y="32" width="3" height="7" fill="var(--art-ink)"/><rect x="460" y="32" width="3" height="7" fill="var(--art-ink)"/><rect x="484" y="32" width="3" height="6" fill="var(--art-ink)"/><rect x="508" y="32" width="3" height="17" fill="var(--art-ink)"/><rect x="532" y="32" width="3" height="10" fill="var(--art-ink)"/><rect x="556" y="32" width="3" height="11" fill="var(--art-ink)"/><rect x="580" y="32" width="3" height="14" fill="var(--art-ink)"/><rect x="604" y="32" width="3" height="15" fill="var(--art-ink)"/><path d="M142 213a32 32 0 0 1 0 64" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M536 213a32 32 0 0 0 0 64" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M142 201a44 44 0 0 1 0 88" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M536 201a44 44 0 0 0 0 88" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M142 189a56 56 0 0 1 0 112" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M536 189a56 56 0 0 0 0 112" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M142 177a68 68 0 0 1 0 136" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M536 177a68 68 0 0 0 0 136" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M142 165a80 80 0 0 1 0 160" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M536 165a80 80 0 0 0 0 160" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M142 153a92 92 0 0 1 0 184" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M536 153a92 92 0 0 0 0 184" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M142 141a104 104 0 0 1 0 208" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M536 141a104 104 0 0 0 0 208" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M142 129a116 116 0 0 1 0 232" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M536 129a116 116 0 0 0 0 232" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M142 117a128 128 0 0 1 0 256" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M536 117a128 128 0 0 0 0 256" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M142 105a140 140 0 0 1 0 280" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M536 105a140 140 0 0 0 0 280" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M142 93a152 152 0 0 1 0 304" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M536 93a152 152 0 0 0 0 304" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M142 81a164 164 0 0 1 0 328" fill="none" stroke="var(--art-ink)" stroke-width="6"/><path d="M536 81a164 164 0 0 0 0 328" fill="none" stroke="var(--art-ink)" stroke-width="6"/><circle cx="524" cy="424" r="4" fill="var(--art-ink)"/><circle cx="524" cy="436" r="4" fill="var(--art-ink)"/><circle cx="524" cy="448" r="4" fill="var(--art-ink)"/><circle cx="536" cy="424" r="3" fill="var(--art-ink)"/><circle cx="536" cy="436" r="3" fill="var(--art-ink)"/><circle cx="536" cy="448" r="3" fill="var(--art-ink)"/><circle cx="548" cy="424" r="4" fill="var(--art-ink)"/><circle cx="548" cy="436" r="4" fill="var(--art-ink)"/><circle cx="548" cy="448" r="4" fill="var(--art-ink)"/><circle cx="560" cy="424" r="2" fill="var(--art-ink)"/><circle cx="560" cy="436" r="2" fill="var(--art-ink)"/><circle cx="560" cy="448" r="2" fill="var(--art-ink)"/><circle cx="572" cy="424" r="3" fill="var(--art-ink)"/><circle cx="572" cy="436" r="3" fill="var(--art-ink)"/><circle cx="572" cy="448" r="3" fill="var(--art-ink)"/><circle cx="584" cy="424" r="3" fill="var(--art-ink)"/><circle cx="584" cy="436" r="3" fill="var(--art-ink)"/><circle cx="584" cy="448" r="3" fill="var(--art-ink)"/><circle cx="596" cy="424" r="4" fill="var(--art-ink)"/><circle cx="596" cy="436" r="4" fill="var(--art-ink)"/><circle cx="596" cy="448" r="4" fill="var(--art-ink)"/><circle cx="608" cy="424" r="4" fill="var(--art-ink)"/><circle cx="608" cy="436" r="4" fill="var(--art-ink)"/><circle cx="608" cy="448" r="4" fill="var(--art-ink)"/><circle cx="339" cy="245" r="31" fill="var(--art-hot)"/></svg>
+<div class="copy"><div class="meta"><strong>003</strong>
+<time datetime="2026-11-16">2026.11.16</time>
+<span>Dwarkesh Podcast</span></div>
+<h3><a href="episodes/paul-christiano-2/index.html">Paul Christiano：再过 12 个月，AI 或许就有能力推翻政府</a></h3>
+<p>如果对手随时能偷走最新模型，AI 公司即使发现自己已经控制不住模型，还敢停下来吗？</p>
+<div class="chips archive"><button disabled type="button" data-guest="Paul Christiano" aria-pressed="false">Paul Christiano</button></div><footer><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5H20M4 10H20M4 15H20M4 20H13"/></svg>28,072 字</span><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4H10L12 6L14 4H21V19H14L12 21L10 19H3ZM12 6V21"/></svg>9 章</span><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16V12a9 9 0 0 1 18 0V16M3 13H7V20H3ZM21 13H17V20H21Z"/></svg>1 小时 51 分钟</span></footer></div></article><article class="issue" data-slug="intel-tour">
+<svg class="cover" viewBox="0 0 640 480" width="640" height="480" data-motif="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="480" fill="var(--art-ground)"/><path d="M32 32V448M52 32H608" fill="none" stroke="var(--art-ink)" stroke-width="2"/><rect x="52" y="32" width="3" height="18" fill="var(--art-ink)"/><rect x="76" y="32" width="3" height="14" fill="var(--art-ink)"/><rect x="100" y="32" width="3" height="11" fill="var(--art-ink)"/><rect x="124" y="32" width="3" height="15" fill="var(--art-ink)"/><rect x="148" y="32" width="3" height="19" fill="var(--art-ink)"/><rect x="172" y="32" width="3" height="12" fill="var(--art-ink)"/><rect x="196" y="32" width="3" height="15" fill="var(--art-ink)"/><rect x="220" y="32" width="3" height="6" fill="var(--art-ink)"/><rect x="244" y="32" width="3" height="7" fill="var(--art-ink)"/><rect x="268" y="32" width="3" height="19" fill="var(--art-ink)"/><rect x="292" y="32" width="3" height="14" fill="var(--art-ink)"/><rect x="316" y="32" width="3" height="7" fill="var(--art-ink)"/><rect x="340" y="32" width="3" height="9" fill="var(--art-ink)"/><rect x="364" y="32" width="3" height="14" fill="var(--art-ink)"/><rect x="388" y="32" width="3" height="12" fill="var(--art-ink)"/><rect x="412" y="32" width="3" height="17" fill="var(--art-ink)"/><rect x="436" y="32" width="3" height="14" fill="var(--art-ink)"/><rect x="460" y="32" width="3" height="14" fill="var(--art-ink)"/><rect x="484" y="32" width="3" height="14" fill="var(--art-ink)"/><rect x="508" y="32" width="3" height="17" fill="var(--art-ink)"/><rect x="532" y="32" width="3" height="13" fill="var(--art-ink)"/><rect x="556" y="32" width="3" height="14" fill="var(--art-ink)"/><rect x="580" y="32" width="3" height="8" fill="var(--art-ink)"/><rect x="604" y="32" width="3" height="8" fill="var(--art-ink)"/><ellipse cx="328" cy="142" rx="226" ry="64" fill="none" stroke="var(--art-ink)" stroke-width="4"/><ellipse cx="328" cy="164" rx="226" ry="64" fill="none" stroke="var(--art-ink)" stroke-width="4"/><ellipse cx="328" cy="186" rx="226" ry="64" fill="none" stroke="var(--art-ink)" stroke-width="4"/><ellipse cx="328" cy="208" rx="226" ry="64" fill="none" stroke="var(--art-ink)" stroke-width="4"/><ellipse cx="328" cy="230" rx="226" ry="64" fill="none" stroke="var(--art-ink)" stroke-width="4"/><ellipse cx="328" cy="252" rx="226" ry="64" fill="none" stroke="var(--art-ink)" stroke-width="4"/><ellipse cx="328" cy="274" rx="226" ry="64" fill="none" stroke="var(--art-ink)" stroke-width="4"/><ellipse cx="328" cy="296" rx="226" ry="64" fill="none" stroke="var(--art-ink)" stroke-width="4"/><ellipse cx="328" cy="318" rx="226" ry="64" fill="none" stroke="var(--art-ink)" stroke-width="4"/><ellipse cx="328" cy="340" rx="226" ry="64" fill="none" stroke="var(--art-ink)" stroke-width="4"/><ellipse cx="328" cy="362" rx="226" ry="64" fill="none" stroke="var(--art-ink)" stroke-width="4"/><circle cx="524" cy="424" r="3" fill="var(--art-ink)"/><circle cx="524" cy="436" r="3" fill="var(--art-ink)"/><circle cx="524" cy="448" r="3" fill="var(--art-ink)"/><circle cx="536" cy="424" r="3" fill="var(--art-ink)"/><circle cx="536" cy="436" r="3" fill="var(--art-ink)"/><circle cx="536" cy="448" r="3" fill="var(--art-ink)"/><circle cx="548" cy="424" r="4" fill="var(--art-ink)"/><circle cx="548" cy="436" r="4" fill="var(--art-ink)"/><circle cx="548" cy="448" r="4" fill="var(--art-ink)"/><circle cx="560" cy="424" r="3" fill="var(--art-ink)"/><circle cx="560" cy="436" r="3" fill="var(--art-ink)"/><circle cx="560" cy="448" r="3" fill="var(--art-ink)"/><circle cx="572" cy="424" r="2" fill="var(--art-ink)"/><circle cx="572" cy="436" r="2" fill="var(--art-ink)"/><circle cx="572" cy="448" r="2" fill="var(--art-ink)"/><circle cx="584" cy="424" r="4" fill="var(--art-ink)"/><circle cx="584" cy="436" r="4" fill="var(--art-ink)"/><circle cx="584" cy="448" r="4" fill="var(--art-ink)"/><circle cx="596" cy="424" r="2" fill="var(--art-ink)"/><circle cx="596" cy="436" r="2" fill="var(--art-ink)"/><circle cx="596" cy="448" r="2" fill="var(--art-ink)"/><circle cx="608" cy="424" r="4" fill="var(--art-ink)"/><circle cx="608" cy="436" r="4" fill="var(--art-ink)"/><circle cx="608" cy="448" r="4" fill="var(--art-ink)"/><circle cx="410" cy="142" r="28" fill="var(--art-hot)"/></svg>
+<div class="copy"><div class="meta"><strong>002</strong>
+<time datetime="2026-10-22">2026.10.22</time>
+<span>Dwarkesh Podcast</span></div>
+<h3><a href="episodes/intel-tour/index.html">2045 年的计算机芯片会是什么样子？——探访英特尔晶圆厂</a></h3>
+<p>既然实验室里已经能把两个晶体管上下叠起来，让它们正常工作，为什么还可能要等十年才能用在手机里？</p>
+<div class="chips archive"><button disabled type="button" data-guest="Gary Dickerson" aria-pressed="false">Gary Dickerson</button><button disabled type="button" data-guest="Peter Wennink" aria-pressed="false">Peter Wennink</button><button disabled type="button" data-guest="CNBC" aria-pressed="false">CNBC</button><button disabled class="more" aria-expanded="false" data-more="9" aria-label="更多嘉宾，另有 9 位">+9</button><button disabled type="button" data-guest="Chris Auth" aria-pressed="false">Chris Auth</button><button disabled type="button" data-guest="Vivek Arya" aria-pressed="false">Vivek Arya</button><button disabled type="button" data-guest="Yahoo Finance" aria-pressed="false">Yahoo Finance</button><button disabled type="button" data-guest="Kevin Fischer" aria-pressed="false">Kevin Fischer</button><button disabled type="button" data-guest="Jack Kavalieros" aria-pressed="false">Jack Kavalieros</button><button disabled type="button" data-guest="Video narrator" aria-pressed="false">Video narrator</button><button disabled type="button" data-guest="Tyler Osborn" aria-pressed="false">Tyler Osborn</button><button disabled type="button" data-guest="Pushkar Ranade" aria-pressed="false">Pushkar Ranade</button><button disabled type="button" data-guest="Elon Musk" aria-pressed="false">Elon Musk</button></div><footer><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5H20M4 10H20M4 15H20M4 20H13"/></svg>16,415 字</span><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4H10L12 6L14 4H21V19H14L12 21L10 19H3ZM12 6V21"/></svg>15 章</span><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16V12a9 9 0 0 1 18 0V16M3 13H7V20H3ZM21 13H17V20H21Z"/></svg>1 小时 12 分钟</span></footer></div></article><article class="issue" data-slug="noam-brown">
+<svg class="cover" viewBox="0 0 640 480" width="640" height="480" data-motif="1" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="480" fill="var(--art-ground)"/><path d="M32 32V448M52 32H608" fill="none" stroke="var(--art-ink)" stroke-width="2"/><rect x="52" y="32" width="3" height="12" fill="var(--art-ink)"/><rect x="76" y="32" width="3" height="16" fill="var(--art-ink)"/><rect x="100" y="32" width="3" height="19" fill="var(--art-ink)"/><rect x="124" y="32" width="3" height="20" fill="var(--art-ink)"/><rect x="148" y="32" width="3" height="6" fill="var(--art-ink)"/><rect x="172" y="32" width="3" height="11" fill="var(--art-ink)"/><rect x="196" y="32" width="3" height="8" fill="var(--art-ink)"/><rect x="220" y="32" width="3" height="10" fill="var(--art-ink)"/><rect x="244" y="32" width="3" height="11" fill="var(--art-ink)"/><rect x="268" y="32" width="3" height="13" fill="var(--art-ink)"/><rect x="292" y="32" width="3" height="9" fill="var(--art-ink)"/><rect x="316" y="32" width="3" height="18" fill="var(--art-ink)"/><rect x="340" y="32" width="3" height="16" fill="var(--art-ink)"/><rect x="364" y="32" width="3" height="6" fill="var(--art-ink)"/><rect x="388" y="32" width="3" height="17" fill="var(--art-ink)"/><rect x="412" y="32" width="3" height="10" fill="var(--art-ink)"/><rect x="436" y="32" width="3" height="10" fill="var(--art-ink)"/><rect x="460" y="32" width="3" height="19" fill="var(--art-ink)"/><rect x="484" y="32" width="3" height="18" fill="var(--art-ink)"/><rect x="508" y="32" width="3" height="12" fill="var(--art-ink)"/><rect x="532" y="32" width="3" height="11" fill="var(--art-ink)"/><rect x="556" y="32" width="3" height="16" fill="var(--art-ink)"/><rect x="580" y="32" width="3" height="6" fill="var(--art-ink)"/><rect x="604" y="32" width="3" height="17" fill="var(--art-ink)"/><rect x="83" y="192" width="12" height="84" fill="var(--art-ink)"/><rect x="104" y="180" width="12" height="108" fill="var(--art-ink)"/><rect x="125" y="156" width="12" height="156" fill="var(--art-ink)"/><rect x="146" y="176" width="12" height="116" fill="var(--art-ink)"/><rect x="167" y="170" width="12" height="128" fill="var(--art-ink)"/><rect x="188" y="156" width="12" height="156" fill="var(--art-ink)"/><rect x="209" y="137" width="12" height="194" fill="var(--art-ink)"/><rect x="230" y="113" width="12" height="242" fill="var(--art-ink)"/><rect x="251" y="122" width="12" height="224" fill="var(--art-ink)"/><rect x="272" y="96" width="12" height="276" fill="var(--art-ink)"/><rect x="293" y="110" width="12" height="248" fill="var(--art-ink)"/><rect x="314" y="92" width="12" height="284" fill="var(--art-ink)"/><rect x="335" y="81" width="12" height="306" fill="var(--art-ink)"/><rect x="356" y="112" width="12" height="244" fill="var(--art-ink)"/><rect x="377" y="124" width="12" height="220" fill="var(--art-ink)"/><rect x="398" y="99" width="12" height="270" fill="var(--art-ink)"/><rect x="419" y="138" width="12" height="192" fill="var(--art-ink)"/><rect x="440" y="151" width="12" height="166" fill="var(--art-ink)"/><rect x="461" y="120" width="12" height="228" fill="var(--art-ink)"/><rect x="482" y="157" width="12" height="154" fill="var(--art-ink)"/><rect x="503" y="141" width="12" height="186" fill="var(--art-ink)"/><rect x="524" y="150" width="12" height="168" fill="var(--art-ink)"/><rect x="545" y="167" width="12" height="134" fill="var(--art-ink)"/><rect x="566" y="180" width="12" height="108" fill="var(--art-ink)"/><rect x="587" y="186" width="12" height="96" fill="var(--art-ink)"/><circle cx="524" cy="424" r="4" fill="var(--art-ink)"/><circle cx="524" cy="436" r="4" fill="var(--art-ink)"/><circle cx="524" cy="448" r="4" fill="var(--art-ink)"/><circle cx="536" cy="424" r="3" fill="var(--art-ink)"/><circle cx="536" cy="436" r="3" fill="var(--art-ink)"/><circle cx="536" cy="448" r="3" fill="var(--art-ink)"/><circle cx="548" cy="424" r="2" fill="var(--art-ink)"/><circle cx="548" cy="436" r="2" fill="var(--art-ink)"/><circle cx="548" cy="448" r="2" fill="var(--art-ink)"/><circle cx="560" cy="424" r="2" fill="var(--art-ink)"/><circle cx="560" cy="436" r="2" fill="var(--art-ink)"/><circle cx="560" cy="448" r="2" fill="var(--art-ink)"/><circle cx="572" cy="424" r="3" fill="var(--art-ink)"/><circle cx="572" cy="436" r="3" fill="var(--art-ink)"/><circle cx="572" cy="448" r="3" fill="var(--art-ink)"/><circle cx="584" cy="424" r="2" fill="var(--art-ink)"/><circle cx="584" cy="436" r="2" fill="var(--art-ink)"/><circle cx="584" cy="448" r="2" fill="var(--art-ink)"/><circle cx="596" cy="424" r="4" fill="var(--art-ink)"/><circle cx="596" cy="436" r="4" fill="var(--art-ink)"/><circle cx="596" cy="448" r="4" fill="var(--art-ink)"/><circle cx="608" cy="424" r="3" fill="var(--art-ink)"/><circle cx="608" cy="436" r="3" fill="var(--art-ink)"/><circle cx="608" cy="448" r="3" fill="var(--art-ink)"/><circle cx="435" cy="108" r="30" fill="var(--art-hot)"/></svg>
+<div class="copy"><div class="meta"><strong>001</strong>
+<time datetime="2026-09-17">2026.09.17</time>
+<span>Dwarkesh Podcast</span></div>
+<h3><a href="episodes/noam-brown/index.html">Noam Brown 谈智能体集群、对齐与递归式自我改进</a></h3>
+<p>一万个智能体用 88 小时合力解题，究竟是模型本身强，还是协作让它们变强？</p>
+<div class="chips archive"><button disabled type="button" data-guest="Noam Brown" aria-pressed="false">Noam Brown</button></div><footer><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5H20M4 10H20M4 15H20M4 20H13"/></svg>19,780 字</span><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4H10L12 6L14 4H21V19H14L12 21L10 19H3ZM12 6V21"/></svg>7 章</span><span><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16V12a9 9 0 0 1 18 0V16M3 13H7V20H3ZM21 13H17V20H21Z"/></svg>1 小时 19 分钟</span></footer></div></article></div>
+<p id="empty" hidden><span>首期已收录</span>
+<button hidden>清空筛选</button></p></section></main>
+<script id="library-data" type="application/json">[{"slug":"2026-11-27-daniel-kokotajlo-ege-erdil","title":"AI 下一步该怎么走？Daniel Kokotajlo 与 Ege Erdil 的辩论","subtitle":"“如果现在就停下来，大家还是弄不清这件事究竟意味着什么。”——Ege Erdil","date":"2026-11-27","source":"Dwarkesh Podcast","word_count":22485,"duration":5550.84,"chapter_count":11,"audio_chapters":12,"guests":["Ege Erdil","Daniel Kokotajlo"],"summary":"如果把 AI 的能力停在今天这个水平，让更多人用上它，我们能不能在下一次飞跃之前，想清楚自己要什么？"},{"slug":"paul-christiano-2","title":"Paul Christiano：再过 12 个月，AI 或许就有能力推翻政府","subtitle":"“人类恐怕很难再恢复过来。”——Paul Christiano","date":"2026-11-16","source":"Dwarkesh Podcast","word_count":28072,"duration":6669.264,"chapter_count":9,"audio_chapters":10,"guests":["Paul Christiano"],"summary":"如果对手随时能偷走最新模型，AI 公司即使发现自己已经控制不住模型，还敢停下来吗？","manuscript_sha256":"eaeaecc7ddab470db3fd9cffd48b457dbf3b1e497cab7243bb6c49bb2fcf47e8"},{"slug":"intel-tour","title":"2045 年的计算机芯片会是什么样子？——探访英特尔晶圆厂","subtitle":"我花了两天参观英特尔最先进的晶圆厂，和技术负责人交谈，想弄明白未来的芯片会是什么样。——Dwarkesh Patel，节目简介","date":"2026-10-22","source":"Dwarkesh Podcast","word_count":16415,"duration":4301.664,"chapter_count":15,"audio_chapters":16,"guests":["Gary Dickerson","Peter Wennink","CNBC","Chris Auth","Vivek Arya","Yahoo Finance","Kevin Fischer","Jack Kavalieros","Video narrator","Tyler Osborn","Pushkar Ranade","Elon Musk"],"summary":"既然实验室里已经能把两个晶体管上下叠起来，让它们正常工作，为什么还可能要等十年才能用在手机里？"},{"slug":"noam-brown","title":"Noam Brown 谈智能体集群、对齐与递归式自我改进","subtitle":"“我们绝不想再一次低估 AI。”——Noam Brown","date":"2026-09-17","source":"Dwarkesh Podcast","word_count":19780,"duration":4737.216,"chapter_count":7,"audio_chapters":8,"guests":["Noam Brown"],"summary":"一万个智能体用 88 小时合力解题，究竟是模型本身强，还是协作让它们变强？"}]</script><script>
+(() => {
+  'use strict';
+  const {key, min, max, read, apply, initial} = window.PodcastDisplay;
+  const article = document.getElementById('manuscript');
+  const hud = document.createElement('div');
+  hud.id = 'zoom-hud';
+  document.body.append(hud);
+  const controls = [hud, document.getElementById('zoom-prefs')].filter(Boolean);
+  let scale = initial, target = initial, frame = 0, hideTimer, hovering = false;
+  const active = new Set();
+  let anchor, anchoredY, lastChange = 0, source = '', startScale, startDist;
+  for (const group of controls) {
+    group.className = 'zoom-controls';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', '网页缩放');
+    group.innerHTML = '<output></output><button data-zoom="out" aria-label="缩小网页">−</button>' +
+      '<button data-zoom="reset" aria-label="复位到 100%">100%' + (group === hud ? '' : ' 复位') +
+      '</button><button data-zoom="in" aria-label="放大网页">+</button>';
+    group.onclick = e => {
+      const op = e.target.dataset.zoom;
+      if (op === 'reset') change(1);
+      else if (op) change(Number((target + (op === 'in' ? .1 : -.1)).toFixed(12)));
+    };
+  }
+  function display() {
+    for (const group of controls) {
+      group.querySelector('output').value = Math.round(scale * 100) + '%';
+      group.querySelector('[data-zoom=reset]').disabled = scale === 1;
+      group.querySelector('[data-zoom=in]').disabled = scale === max;
+      group.querySelector('[data-zoom=out]').disabled = scale === min;
+    }
+  }
+  function dismiss() {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      if (!hovering && !source && !hud.matches(':focus-within')) hud.classList.remove('visible');
+    }, 1800);
+  }
+  hud.onpointerenter = e => { hovering = e.pointerType !== 'touch'; };
+  hud.onpointerleave = () => { hovering = false; dismiss(); };
+  hud.addEventListener('focusout', dismiss);
+
+  // Keep the same glyph at the same screen height across a burst of reflows.
+  // Fall back to the fractional position in a block for gaps, artwork and dialogs.
+  function capture() {
+    if (scrollY <= 0) return null;
+    const y = innerHeight / 3;
+    const box = article?.getBoundingClientRect();
+    const x = box ? box.left + box.width / 2 : innerWidth / 2;
+    const hit = document.elementFromPoint(x, y);
+    const node = hit?.closest('#manuscript > *, #issue-head, .issue, #feature > *, #masthead, #resume, #archive .bar');
+    if (node && !node.matches('.table-scroll')) {
+      const caret = document.caretPositionFromPoint?.(x, y);
+      const range = caret ? document.createRange() : document.caretRangeFromPoint?.(x, y);
+      if (caret) range.setStart(caret.offsetNode, caret.offset);
+      if (range && range.startContainer.nodeType === 3 && node.contains(range.startContainer)) {
+        range.collapse(true);
+        const r = range.getBoundingClientRect();
+        if (r.height && Math.abs(r.top - y) < r.height * 1.5) return {node:range, y:r.top, fraction:0};
+      }
+    }
+    const block = node || (article ? [...article.children].findLast(n =>
+      n.getBoundingClientRect().top <= y) || document.getElementById('issue-head') : hit?.closest('main,header'));
+    if (!block) return null;
+    const rect = block.getBoundingClientRect();
+    const fraction = Math.min(1, Math.max(0, (y - rect.top) / Math.max(1, rect.height)));
+    return {node:block, y:rect.top + fraction * rect.height, fraction};
+  }
+  function render(save) {
+    frame = 0;
+    if (target !== scale) {
+      const reader = window.PodcastReader;
+      reader?.beforeZoom();
+      apply(scale = target);
+      reader?.reflow();
+      if (anchor) {
+        const {node, y, fraction} = anchor;
+        const rect = node.getBoundingClientRect();
+        scrollBy(0, rect.top + rect.height * fraction - y);
+      }
+      anchoredY = scrollY;
+      reader?.afterZoom();
+      display();
+      if (save) {
+        try { localStorage.setItem(key, String(scale)); } catch {}
+      }
+    }
+    if (save) {
+      hud.classList.add('visible');
+      dismiss();
+    }
+  }
+  function change(value) {
+    if (!Number.isFinite(value)) return;
+    const now = performance.now();
+    if (!frame && (!anchor || scrollY !== anchoredY || (!source && now - lastChange > 300))) {
+      anchor = capture();
+      anchoredY = scrollY;
+    }
+    lastChange = now;
+    target = Math.max(min, Math.min(max, value));
+    if (Math.abs(target - 1) < 1e-10) target = 1;
+    if (!frame) frame = requestAnimationFrame(() => render(true));
+  }
+  function sync() {
+    if (frame || source) return;
+    target = read();
+    if (target !== scale) {
+      anchor = capture();
+      render(false);
+      anchor = null;
+    }
+  }
+  addEventListener('resize', () => { anchor = null; });
+  addEventListener('storage', e => { if (!e.key || e.key === key) sync(); });
+  addEventListener('pageshow', sync);
+  addEventListener('pagehide', () => {
+    if (frame) { cancelAnimationFrame(frame); render(true); }
+    source = '';
+    active.clear();
+    anchor = null;
+  });
+  display();
+
+  // First active recognizer owns the pinch until both touch and Safari channels end.
+  const options = {passive:false, capture:true};
+  const prevent = e => { if (e.cancelable) e.preventDefault(); };
+  function begin(kind) {
+    active.add(kind);
+    if (!source) {
+      source = kind;
+      startScale = target;
+      anchor = null;
+    }
+  }
+  function end(kind) {
+    active.delete(kind);
+    if (!active.size) {
+      source = '';
+      dismiss();
+    }
+  }
+  function touch(e) {
+    if (e.touches.length !== 2) {
+      if (active.has('touch')) end('touch');
+      return;
+    }
+    prevent(e);
+    const a = e.touches[0], b = e.touches[1];
+    const dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    if (!active.has('touch')) {
+      begin('touch');
+      startDist = dist;
+    }
+    if (source === 'touch' && startDist > 0) change(startScale * (dist / startDist));
+  }
+  for (const type of ['touchstart','touchmove']) addEventListener(type, touch, options);
+  for (const type of ['touchend','touchcancel']) addEventListener(type, e => {
+    if (e.touches.length < 2 && active.has('touch')) end('touch');
+  }, {passive:true, capture:true});
+  addEventListener('gesturestart', e => { prevent(e); begin('gesture'); }, options);
+  addEventListener('gesturechange', e => {
+    prevent(e);
+    if (source === 'gesture') change(startScale * e.scale);
+  }, options);
+  addEventListener('gestureend', e => { prevent(e); end('gesture'); }, options);
+  addEventListener('wheel', e => {
+    if (!e.ctrlKey || e.altKey || e.metaKey) return;
+    prevent(e);
+    if (source) return;
+    const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+    change(target * Math.exp(-Math.max(-.18, Math.min(.18, delta * .008))));
+  }, options);
+})();
+</script><script>
+(() => {
+  const $ = selector => document.querySelector(selector);
+  const entries = JSON.parse($('#library-data').textContent);
+  const entriesBySlug = new Map(entries.map(e => [e.slug,e]));
+  const theme = $('#theme'), root = document.documentElement;
+  const themeKey = 'podcast-zh-theme', resumeKey = 'podcast-zh:v1:resume';
+  theme.hidden = false;
+  theme.value = root.dataset.theme;
+  function syncTheme() {
+    let t;
+    try { t = localStorage.getItem(themeKey); } catch { return; }
+    theme.value = root.dataset.theme = window.PodcastDisplay.theme(t);
+  }
+  theme.onchange = () => {
+    root.dataset.theme = theme.value;
+    try { localStorage.setItem(themeKey,theme.value); } catch {}
+  };
+
+  const resume = $('#resume'), [primary,secondary] = resume.querySelectorAll('a');
+  const validTime = t => Number.isSafeInteger(t) && t > 0 && t <= Date.now();
+  const fraction = n => Number.isFinite(n) && n >= 0 && n <= 1;
+  function validAudio(a,e) {
+    return a && a.completed === false && validTime(a.at) &&
+      Number.isSafeInteger(a.ci) && a.ci >= 0 && a.ci <= e.chapter_count &&
+      Number.isSafeInteger(a.si) && a.si >= 0 && Number.isSafeInteger(a.segments) && a.si < a.segments &&
+      typeof a.chapter === 'string' && a.segId === 's'+pad(a.ci)+'_p'+pad(a.si+1) &&
+      ((a.mode === 'tts' && a.sec === null && a.duration === null) ||
+       (a.mode === 'mp3' && Number.isFinite(a.duration) && a.duration > 0 &&
+        Number.isFinite(a.sec) && a.sec >= 0 && a.sec <= a.duration));
+  }
+  function validRead(r) {
+    return r && r.completed === false && validTime(r.at) && fraction(r.ratio) && fraction(r.offset) &&
+      Number.isFinite(r.y) && r.y >= 0 && Number.isSafeInteger(r.block) && r.block >= -1 &&
+      (r.section === null || typeof r.section === 'string') && (r.segId === null || typeof r.segId === 'string');
+  }
+  const pad = n => String(n).padStart(2,'0');
+  const clock = s => pad(Math.floor(s/60))+':'+pad(Math.floor(s%60));
+  function renderResume() {
+    let s;
+    try { s = JSON.parse(localStorage.getItem(resumeKey)); } catch {}
+    const e = entriesBySlug.get(s?.slug);
+    if (!e || s.v !== 1 || !validTime(s.updatedAt) || !['audio','read'].includes(s.kind) ||
+        !/^[0-9a-f]{64}$/.test(s.digest) ||
+        ('manuscript_sha256' in e && e.manuscript_sha256 !== s.digest)) {
+      resume.hidden = true;
+      return;
+    }
+    const a = validAudio(s.audio,e) ? s.audio : null, r = validRead(s.read) ? s.read : null;
+    const audioFirst = (a?.at || 0) >= (r?.at || 0);
+    if (s.updatedAt !== (audioFirst ? a : r)?.at || s.kind !== (audioFirst ? 'audio' : 'read')) {
+      resume.hidden = true;
+      return;
+    }
+    const url = 'episodes/'+e.slug+'/index.html#resume-';
+    $('#episode').textContent = e.title;
+    $('#last').textContent = audioFirst ? '上次听到' : '上次读到';
+    const mp3 = a?.mode === 'mp3';
+    $('#position').textContent = !audioFirst ? '已读 '+Math.round(r.ratio*100)+'%' :
+      (a.ci ? '第 '+a.ci+' 章' : '导读')+' · '+(mp3 ? clock(a.sec)+' / '+clock(a.duration) :
+        '第 '+(a.si+1)+' / '+a.segments+' 段')+'（本章）';
+    $('progress').value = !audioFirst ? r.ratio : mp3 ? a.sec/a.duration : a.si/a.segments;
+    primary.href = url+s.kind;
+    primary.textContent = audioFirst ? '继续收听' : '继续阅读';
+    secondary.hidden = !(a && r);
+    secondary.href = url+(audioFirst ? 'read' : 'audio');
+    secondary.textContent = audioFirst ? '继续阅读' : '继续收听';
+    resume.hidden = false;
+  }
+  $('#clear').onclick = () => {
+    try { localStorage.removeItem(resumeKey); } catch {}
+    resume.hidden = true;
+  };
+  addEventListener('pageshow', () => { syncTheme(); renderResume(); });
+  addEventListener('storage', event => {
+    if (!event.key || event.key === themeKey) syncTheme();
+    if (!event.key || event.key === resumeKey) renderResume();
+  });
+  renderResume();
+
+  const filters = $('#filters'), search = $('#search'), guest = $('#guest-filter'), sort = $('#sort');
+  const library = $('#library'), hero = $('#feature'), empty = $('#empty'), count = $('#result-count');
+  const normalize = text => text.normalize('NFKC').toLocaleLowerCase('zh-CN').trim();
+  function indexText(e) {
+    return normalize([e.title,e.subtitle,e.summary,e.source,e.date,...e.guests].join(' '));
+  }
+  const rows = [...library.children].map(node => {
+    const e = entriesBySlug.get(node.dataset.slug);
+    return {node,e,text:indexText(e)};
+  });
+  if (!rows.length) return;
+  const names = [...new Set(entries.flatMap(e => e.guests))];
+  for (const name of names.sort((a,b) => a.localeCompare(b,'zh-CN'))) guest.add(new Option(name,name));
+  filters.hidden = false;
+  let previousSort = sort.value;
+  function applyFilters() {
+    const y = filters.getBoundingClientRect().top;
+    const terms = normalize(search.value).split(/\s+/).filter(Boolean);
+    const full = !!(terms.length || guest.value || sort.value !== 'date-desc');
+    const switching = hero.hidden !== full;
+    hero.hidden = full;
+    let found = 0;
+    for (const {node,e,text} of rows) {
+      node.hidden = (!full && e === entries[0]) || (guest.value && !e.guests.includes(guest.value)) ||
+        !terms.every(term => text.includes(term));
+      if (!node.hidden) found++;
+    }
+    if (previousSort !== sort.value) {
+      previousSort = sort.value;
+      const [field,order] = sort.value.split('-');
+      const key = field === 'words' ? 'word_count' : field;
+      const ordered = rows.slice().sort(({e:a},{e:b}) => {
+        if (key === 'duration' && (!a.audio_chapters || !b.audio_chapters))
+          return Number(!!b.audio_chapters) - Number(!!a.audio_chapters);
+        return (order === 'asc' ? 1 : -1) * (a[key] > b[key] ? 1 : a[key] < b[key] ? -1 : 0);
+      });
+      library.append(...ordered.map(row => row.node));
+    }
+    for (const chip of document.querySelectorAll('[data-guest]'))
+      chip.setAttribute('aria-pressed',String(chip.dataset.guest === guest.value));
+    count.textContent = full ? '全部节目 · '+found+' / '+rows.length : '往期归档 · '+pad(found);
+    empty.hidden = found !== 0;
+    $('#empty span').textContent = full ? '没有找到匹配的节目。' : '首期已收录';
+    $('#empty button').hidden = !full;
+    if (switching) {
+      const top = filters.getBoundingClientRect().top;
+      scrollBy(0,top - Math.min(y,innerHeight - 60));
+    }
+  }
+  let composing = false;
+  search.addEventListener('compositionstart', () => { composing = true; });
+  search.addEventListener('compositionend', () => { composing = false; applyFilters(); });
+  search.oninput = event => { if (!composing && !event.isComposing) applyFilters(); };
+  guest.onchange = sort.onchange = applyFilters;
+  $('#reset').onclick = $('#empty button').onclick = () => {
+    search.value = guest.value = '';
+    sort.value = 'date-desc';
+    search.focus({preventScroll:true});
+    applyFilters();
+  };
+  document.body.classList.add('ready');
+  for (const button of document.querySelectorAll('.chips button')) {
+    button.disabled = false;
+    button.onclick = () => {
+      if (button.classList.contains('more')) {
+        const open = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded',String(open));
+        button.textContent = open ? '收起' : '+'+button.dataset.more;
+        button.setAttribute('aria-label',open ? '收起嘉宾' : '更多嘉宾，另有 '+button.dataset.more+' 位');
+        return;
+      }
+      guest.value = guest.value === button.dataset.guest ? '' : button.dataset.guest;
+      if (hero.contains(button) || (button.closest('article') === rows[0].node && !guest.value)) guest.focus();
+      applyFilters();
+    };
+  }
+  applyFilters();
+})();
+</script></body></html>

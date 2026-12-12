@@ -1,0 +1,2798 @@
+{
+  "version": 1,
+  "manuscript_sha256": "eaeaecc7ddab470db3fd9cffd48b457dbf3b1e497cab7243bb6c49bb2fcf47e8",
+  "title": "Paul Christiano：再过 12 个月，AI 或许就有能力推翻政府",
+  "subtitle": "“人类恐怕很难再恢复过来。”——Paul Christiano",
+  "date": "2026-11-16",
+  "source": "Dwarkesh Podcast",
+  "chapter_count": 10,
+  "voices": {
+    "导读": "zh-CN-XiaoxiaoNeural",
+    "Dwarkesh Patel": "zh-CN-YunxiNeural",
+    "Paul Christiano": "zh-CN-YunyangNeural"
+  },
+  "chapters": [
+    {
+      "chapter_idx": 0,
+      "title": "3 分钟核心导读",
+      "file": "ch_00.mp3",
+      "duration": 261.096,
+      "size_bytes": 1566576,
+      "sha256": "b9754086a9f62a201c52d3587fc48cd3f69efc88dbc38a3b75e9806a2c687cd1",
+      "segments": [
+        {
+          "seg_id": "s00_p01",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 6.024
+        },
+        {
+          "seg_id": "s00_p02",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 6.312,
+          "end": 11.16
+        },
+        {
+          "seg_id": "s00_p03",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 11.448,
+          "end": 13.776
+        },
+        {
+          "seg_id": "s00_p04",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 14.064,
+          "end": 33.552
+        },
+        {
+          "seg_id": "s00_p05",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 33.84,
+          "end": 75.6
+        },
+        {
+          "seg_id": "s00_p06",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 75.888,
+          "end": 119.4
+        },
+        {
+          "seg_id": "s00_p07",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 119.688,
+          "end": 171.36
+        },
+        {
+          "seg_id": "s00_p08",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 171.648,
+          "end": 173.52
+        },
+        {
+          "seg_id": "s00_p09",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 173.808,
+          "end": 209.304
+        },
+        {
+          "seg_id": "s00_p10",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 209.592,
+          "end": 211.464
+        },
+        {
+          "seg_id": "s00_p11",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 211.752,
+          "end": 261.096
+        }
+      ],
+      "plan_sha256": "7c7a7c69f7b440502056579eca481ab4f0d029636ec664e345cd4c41340d445c"
+    },
+    {
+      "chapter_idx": 1,
+      "title": "或许用不了 12 个月，AI 就有能力推翻政府",
+      "file": "ch_01.mp3",
+      "duration": 754.584,
+      "size_bytes": 4527504,
+      "sha256": "4770e7e3b8873f0ec8d2a5f61ae868075aac17fa9b234bc82ec4b14f841520c2",
+      "segments": [
+        {
+          "seg_id": "s01_p01",
+          "chapter_idx": 1,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 5.952
+        },
+        {
+          "seg_id": "s01_p02",
+          "chapter_idx": 1,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 6.36,
+          "end": 27.984
+        },
+        {
+          "seg_id": "s01_p03",
+          "chapter_idx": 1,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 28.272,
+          "end": 32.4
+        },
+        {
+          "seg_id": "s01_p04",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 32.808,
+          "end": 58.8
+        },
+        {
+          "seg_id": "s01_p05",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 59.088,
+          "end": 73.944
+        },
+        {
+          "seg_id": "s01_p06",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 74.232,
+          "end": 105.36
+        },
+        {
+          "seg_id": "s01_p07",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 105.648,
+          "end": 119.04
+        },
+        {
+          "seg_id": "s01_p08",
+          "chapter_idx": 1,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 119.448,
+          "end": 127.584
+        },
+        {
+          "seg_id": "s01_p09",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 127.992,
+          "end": 129.864
+        },
+        {
+          "seg_id": "s01_p10",
+          "chapter_idx": 1,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 130.272,
+          "end": 133.32
+        },
+        {
+          "seg_id": "s01_p11",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 133.728,
+          "end": 149.472
+        },
+        {
+          "seg_id": "s01_p12",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 149.76,
+          "end": 169.272
+        },
+        {
+          "seg_id": "s01_p13",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 169.56,
+          "end": 176.904
+        },
+        {
+          "seg_id": "s01_p14",
+          "chapter_idx": 1,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 177.312,
+          "end": 190.68
+        },
+        {
+          "seg_id": "s01_p15",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 191.088,
+          "end": 210.12
+        },
+        {
+          "seg_id": "s01_p16",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 210.408,
+          "end": 235.992
+        },
+        {
+          "seg_id": "s01_p17",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 236.28,
+          "end": 262.8
+        },
+        {
+          "seg_id": "s01_p18",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 263.088,
+          "end": 297.72
+        },
+        {
+          "seg_id": "s01_p19",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 298.008,
+          "end": 318.744
+        },
+        {
+          "seg_id": "s01_p20",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 319.032,
+          "end": 349.776
+        },
+        {
+          "seg_id": "s01_p21",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 350.064,
+          "end": 369.672
+        },
+        {
+          "seg_id": "s01_p22",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 369.96,
+          "end": 392.856
+        },
+        {
+          "seg_id": "s01_p23",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 393.144,
+          "end": 411.12
+        },
+        {
+          "seg_id": "s01_p24",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 411.408,
+          "end": 450.912
+        },
+        {
+          "seg_id": "s01_p25",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 451.2,
+          "end": 484.296
+        },
+        {
+          "seg_id": "s01_p26",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 484.584,
+          "end": 512.568
+        },
+        {
+          "seg_id": "s01_p27",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 512.856,
+          "end": 538.272
+        },
+        {
+          "seg_id": "s01_p28",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 538.56,
+          "end": 571.632
+        },
+        {
+          "seg_id": "s01_p29",
+          "chapter_idx": 1,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 572.04,
+          "end": 577.224
+        },
+        {
+          "seg_id": "s01_p30",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 577.632,
+          "end": 611.04
+        },
+        {
+          "seg_id": "s01_p31",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 611.328,
+          "end": 639.672
+        },
+        {
+          "seg_id": "s01_p32",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 639.96,
+          "end": 680.28
+        },
+        {
+          "seg_id": "s01_p33",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 680.568,
+          "end": 694.44
+        },
+        {
+          "seg_id": "s01_p34",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 694.728,
+          "end": 718.44
+        },
+        {
+          "seg_id": "s01_p35",
+          "chapter_idx": 1,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 718.728,
+          "end": 754.584
+        }
+      ],
+      "plan_sha256": "00a5af96719d6c01b89e6f2458cb9cf22f9b947ba361a7825ea3af7bc38daddd"
+    },
+    {
+      "chapter_idx": 2,
+      "title": "AI 为什么可能想夺权？",
+      "file": "ch_02.mp3",
+      "duration": 616.752,
+      "size_bytes": 3700512,
+      "sha256": "7117039eb5e86b84ed42fcd1c694ed7861b1c15c59a81f88b5eba311046859dd",
+      "segments": [
+        {
+          "seg_id": "s02_p01",
+          "chapter_idx": 2,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 4.056
+        },
+        {
+          "seg_id": "s02_p02",
+          "chapter_idx": 2,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 4.464,
+          "end": 12.984
+        },
+        {
+          "seg_id": "s02_p03",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 13.392,
+          "end": 17.376
+        },
+        {
+          "seg_id": "s02_p04",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 17.664,
+          "end": 41.52
+        },
+        {
+          "seg_id": "s02_p05",
+          "chapter_idx": 2,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 41.928,
+          "end": 64.8
+        },
+        {
+          "seg_id": "s02_p06",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 65.208,
+          "end": 79.896
+        },
+        {
+          "seg_id": "s02_p07",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 80.184,
+          "end": 98.592
+        },
+        {
+          "seg_id": "s02_p08",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 98.88,
+          "end": 126.288
+        },
+        {
+          "seg_id": "s02_p09",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 126.576,
+          "end": 142.008
+        },
+        {
+          "seg_id": "s02_p10",
+          "chapter_idx": 2,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 142.416,
+          "end": 144.288
+        },
+        {
+          "seg_id": "s02_p11",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 144.696,
+          "end": 154.32
+        },
+        {
+          "seg_id": "s02_p12",
+          "chapter_idx": 2,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 154.728,
+          "end": 162.24
+        },
+        {
+          "seg_id": "s02_p13",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 162.648,
+          "end": 185.472
+        },
+        {
+          "seg_id": "s02_p14",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 185.76,
+          "end": 209.928
+        },
+        {
+          "seg_id": "s02_p15",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 210.216,
+          "end": 230.304
+        },
+        {
+          "seg_id": "s02_p16",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 230.592,
+          "end": 257.88
+        },
+        {
+          "seg_id": "s02_p17",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 258.168,
+          "end": 283.608
+        },
+        {
+          "seg_id": "s02_p18",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 283.896,
+          "end": 301.824
+        },
+        {
+          "seg_id": "s02_p19",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 302.112,
+          "end": 316.008
+        },
+        {
+          "seg_id": "s02_p20",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 316.296,
+          "end": 342.864
+        },
+        {
+          "seg_id": "s02_p21",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 343.152,
+          "end": 354.744
+        },
+        {
+          "seg_id": "s02_p22",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 355.032,
+          "end": 383.424
+        },
+        {
+          "seg_id": "s02_p23",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 383.712,
+          "end": 400.608
+        },
+        {
+          "seg_id": "s02_p24",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 400.896,
+          "end": 415.824
+        },
+        {
+          "seg_id": "s02_p25",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 416.112,
+          "end": 436.032
+        },
+        {
+          "seg_id": "s02_p26",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 436.32,
+          "end": 466.584
+        },
+        {
+          "seg_id": "s02_p27",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 466.872,
+          "end": 480.12
+        },
+        {
+          "seg_id": "s02_p28",
+          "chapter_idx": 2,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 480.528,
+          "end": 482.496
+        },
+        {
+          "seg_id": "s02_p29",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 482.904,
+          "end": 501.672
+        },
+        {
+          "seg_id": "s02_p30",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 501.96,
+          "end": 532.32
+        },
+        {
+          "seg_id": "s02_p31",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 532.608,
+          "end": 550.368
+        },
+        {
+          "seg_id": "s02_p32",
+          "chapter_idx": 2,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 550.656,
+          "end": 579.192
+        },
+        {
+          "seg_id": "s02_p33",
+          "chapter_idx": 2,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 579.6,
+          "end": 605.304
+        },
+        {
+          "seg_id": "s02_p34",
+          "chapter_idx": 2,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 605.592,
+          "end": 616.752
+        }
+      ],
+      "plan_sha256": "9a962d11f1ab8e1a9d25add0fe13d1b6187b89707b2b7f0ef2862700bf117262"
+    },
+    {
+      "chapter_idx": 3,
+      "title": "AI 可能怎样夺权？",
+      "file": "ch_03.mp3",
+      "duration": 936.192,
+      "size_bytes": 5617152,
+      "sha256": "eb1523cabb69875d4b63b631f37e96132cd05ba72f11e95d396105d5ecbecde9",
+      "segments": [
+        {
+          "seg_id": "s03_p01",
+          "chapter_idx": 3,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 3.816
+        },
+        {
+          "seg_id": "s03_p02",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 4.224,
+          "end": 17.04
+        },
+        {
+          "seg_id": "s03_p03",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 17.448,
+          "end": 19.32
+        },
+        {
+          "seg_id": "s03_p04",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 19.728,
+          "end": 34.416
+        },
+        {
+          "seg_id": "s03_p05",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 34.704,
+          "end": 62.256
+        },
+        {
+          "seg_id": "s03_p06",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 62.544,
+          "end": 88.224
+        },
+        {
+          "seg_id": "s03_p07",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 88.632,
+          "end": 107.832
+        },
+        {
+          "seg_id": "s03_p08",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 108.12,
+          "end": 125.952
+        },
+        {
+          "seg_id": "s03_p09",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 126.36,
+          "end": 130.632
+        },
+        {
+          "seg_id": "s03_p10",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 131.04,
+          "end": 133.704
+        },
+        {
+          "seg_id": "s03_p11",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 134.112,
+          "end": 143.424
+        },
+        {
+          "seg_id": "s03_p12",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 143.832,
+          "end": 161.568
+        },
+        {
+          "seg_id": "s03_p13",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 161.856,
+          "end": 173.856
+        },
+        {
+          "seg_id": "s03_p14",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 174.144,
+          "end": 213.144
+        },
+        {
+          "seg_id": "s03_p15",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 213.432,
+          "end": 229.824
+        },
+        {
+          "seg_id": "s03_p16",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 230.112,
+          "end": 261.84
+        },
+        {
+          "seg_id": "s03_p17",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 262.128,
+          "end": 292.776
+        },
+        {
+          "seg_id": "s03_p18",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 293.184,
+          "end": 301.104
+        },
+        {
+          "seg_id": "s03_p19",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 301.512,
+          "end": 317.4
+        },
+        {
+          "seg_id": "s03_p20",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 317.688,
+          "end": 342.192
+        },
+        {
+          "seg_id": "s03_p21",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 342.6,
+          "end": 345.456
+        },
+        {
+          "seg_id": "s03_p22",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 345.864,
+          "end": 352.752
+        },
+        {
+          "seg_id": "s03_p23",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 353.16,
+          "end": 356.064
+        },
+        {
+          "seg_id": "s03_p24",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 356.472,
+          "end": 391.512
+        },
+        {
+          "seg_id": "s03_p25",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 391.92,
+          "end": 405.096
+        },
+        {
+          "seg_id": "s03_p26",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 405.504,
+          "end": 423.072
+        },
+        {
+          "seg_id": "s03_p27",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 423.36,
+          "end": 452.736
+        },
+        {
+          "seg_id": "s03_p28",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 453.144,
+          "end": 457.752
+        },
+        {
+          "seg_id": "s03_p29",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 458.16,
+          "end": 464.088
+        },
+        {
+          "seg_id": "s03_p30",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 464.496,
+          "end": 468.84
+        },
+        {
+          "seg_id": "s03_p31",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 469.248,
+          "end": 497.208
+        },
+        {
+          "seg_id": "s03_p32",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 497.496,
+          "end": 509.472
+        },
+        {
+          "seg_id": "s03_p33",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 509.88,
+          "end": 518.256
+        },
+        {
+          "seg_id": "s03_p34",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 518.664,
+          "end": 546.216
+        },
+        {
+          "seg_id": "s03_p35",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 546.504,
+          "end": 572.64
+        },
+        {
+          "seg_id": "s03_p36",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 572.928,
+          "end": 587.976
+        },
+        {
+          "seg_id": "s03_p37",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 588.384,
+          "end": 602.832
+        },
+        {
+          "seg_id": "s03_p38",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 603.24,
+          "end": 623.256
+        },
+        {
+          "seg_id": "s03_p39",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 623.544,
+          "end": 629.064
+        },
+        {
+          "seg_id": "s03_p40",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 629.472,
+          "end": 631.416
+        },
+        {
+          "seg_id": "s03_p41",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 631.824,
+          "end": 646.656
+        },
+        {
+          "seg_id": "s03_p42",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 646.944,
+          "end": 679.2
+        },
+        {
+          "seg_id": "s03_p43",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 679.488,
+          "end": 708.192
+        },
+        {
+          "seg_id": "s03_p44",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 708.6,
+          "end": 730.656
+        },
+        {
+          "seg_id": "s03_p45",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 731.064,
+          "end": 734.064
+        },
+        {
+          "seg_id": "s03_p46",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 734.472,
+          "end": 752.664
+        },
+        {
+          "seg_id": "s03_p47",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 753.072,
+          "end": 759.384
+        },
+        {
+          "seg_id": "s03_p48",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 759.792,
+          "end": 779.376
+        },
+        {
+          "seg_id": "s03_p49",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 779.664,
+          "end": 799.2
+        },
+        {
+          "seg_id": "s03_p50",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 799.488,
+          "end": 815.568
+        },
+        {
+          "seg_id": "s03_p51",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 815.976,
+          "end": 841.392
+        },
+        {
+          "seg_id": "s03_p52",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 841.68,
+          "end": 855.36
+        },
+        {
+          "seg_id": "s03_p53",
+          "chapter_idx": 3,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 855.768,
+          "end": 863.232
+        },
+        {
+          "seg_id": "s03_p54",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 863.64,
+          "end": 884.592
+        },
+        {
+          "seg_id": "s03_p55",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 884.88,
+          "end": 897.84
+        },
+        {
+          "seg_id": "s03_p56",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 898.128,
+          "end": 917.256
+        },
+        {
+          "seg_id": "s03_p57",
+          "chapter_idx": 3,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 917.544,
+          "end": 936.192
+        }
+      ],
+      "plan_sha256": "0aaa18dd1c33d34547147413ba78116315f241114a189a27b36bc1337b319f35"
+    },
+    {
+      "chapter_idx": 4,
+      "title": "如果实验室只顾竞赛、疏于防护，中国就会直接窃取超级智能的模型权重",
+      "file": "ch_04.mp3",
+      "duration": 1038.576,
+      "size_bytes": 6231456,
+      "sha256": "7b74560f262b009ff17eba79f56d024d9f128a1bf019916eaed16a2e5d52690a",
+      "segments": [
+        {
+          "seg_id": "s04_p01",
+          "chapter_idx": 4,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 8.784
+        },
+        {
+          "seg_id": "s04_p02",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 9.192,
+          "end": 39.816
+        },
+        {
+          "seg_id": "s04_p03",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 40.104,
+          "end": 66.648
+        },
+        {
+          "seg_id": "s04_p04",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 66.936,
+          "end": 81.72
+        },
+        {
+          "seg_id": "s04_p05",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 82.128,
+          "end": 92.784
+        },
+        {
+          "seg_id": "s04_p06",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 93.072,
+          "end": 125.52
+        },
+        {
+          "seg_id": "s04_p07",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 125.808,
+          "end": 139.032
+        },
+        {
+          "seg_id": "s04_p08",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 139.32,
+          "end": 156.12
+        },
+        {
+          "seg_id": "s04_p09",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 156.408,
+          "end": 179.16
+        },
+        {
+          "seg_id": "s04_p10",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 179.568,
+          "end": 206.4
+        },
+        {
+          "seg_id": "s04_p11",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 206.688,
+          "end": 226.416
+        },
+        {
+          "seg_id": "s04_p12",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 226.824,
+          "end": 248.4
+        },
+        {
+          "seg_id": "s04_p13",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 248.688,
+          "end": 258.552
+        },
+        {
+          "seg_id": "s04_p14",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 258.96,
+          "end": 262.344
+        },
+        {
+          "seg_id": "s04_p15",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 262.752,
+          "end": 284.448
+        },
+        {
+          "seg_id": "s04_p16",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 284.736,
+          "end": 297.936
+        },
+        {
+          "seg_id": "s04_p17",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 298.344,
+          "end": 302.424
+        },
+        {
+          "seg_id": "s04_p18",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 302.832,
+          "end": 321.552
+        },
+        {
+          "seg_id": "s04_p19",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 321.96,
+          "end": 326.088
+        },
+        {
+          "seg_id": "s04_p20",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 326.496,
+          "end": 333.552
+        },
+        {
+          "seg_id": "s04_p21",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 333.96,
+          "end": 336.96
+        },
+        {
+          "seg_id": "s04_p22",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 337.368,
+          "end": 339.24
+        },
+        {
+          "seg_id": "s04_p23",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 339.648,
+          "end": 352.08
+        },
+        {
+          "seg_id": "s04_p24",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 352.488,
+          "end": 373.704
+        },
+        {
+          "seg_id": "s04_p25",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 373.992,
+          "end": 393.072
+        },
+        {
+          "seg_id": "s04_p26",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 393.48,
+          "end": 401.808
+        },
+        {
+          "seg_id": "s04_p27",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 402.216,
+          "end": 432.672
+        },
+        {
+          "seg_id": "s04_p28",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 432.96,
+          "end": 452.856
+        },
+        {
+          "seg_id": "s04_p29",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 453.264,
+          "end": 479.064
+        },
+        {
+          "seg_id": "s04_p30",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 479.472,
+          "end": 505.056
+        },
+        {
+          "seg_id": "s04_p31",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 505.344,
+          "end": 514.536
+        },
+        {
+          "seg_id": "s04_p32",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 514.824,
+          "end": 539.976
+        },
+        {
+          "seg_id": "s04_p33",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 540.384,
+          "end": 562.176
+        },
+        {
+          "seg_id": "s04_p34",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 562.464,
+          "end": 594.792
+        },
+        {
+          "seg_id": "s04_p35",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 595.08,
+          "end": 630.12
+        },
+        {
+          "seg_id": "s04_p36",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 630.528,
+          "end": 653.688
+        },
+        {
+          "seg_id": "s04_p37",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 654.096,
+          "end": 675.24
+        },
+        {
+          "seg_id": "s04_p38",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 675.528,
+          "end": 690.912
+        },
+        {
+          "seg_id": "s04_p39",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 691.32,
+          "end": 721.416
+        },
+        {
+          "seg_id": "s04_p40",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 721.704,
+          "end": 750.48
+        },
+        {
+          "seg_id": "s04_p41",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 750.768,
+          "end": 774.384
+        },
+        {
+          "seg_id": "s04_p42",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 774.792,
+          "end": 776.688
+        },
+        {
+          "seg_id": "s04_p43",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 777.096,
+          "end": 806.736
+        },
+        {
+          "seg_id": "s04_p44",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 807.144,
+          "end": 810.936
+        },
+        {
+          "seg_id": "s04_p45",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 811.344,
+          "end": 831.672
+        },
+        {
+          "seg_id": "s04_p46",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 832.08,
+          "end": 851.712
+        },
+        {
+          "seg_id": "s04_p47",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 852.0,
+          "end": 880.296
+        },
+        {
+          "seg_id": "s04_p48",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 880.704,
+          "end": 895.272
+        },
+        {
+          "seg_id": "s04_p49",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 895.56,
+          "end": 928.44
+        },
+        {
+          "seg_id": "s04_p50",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 928.728,
+          "end": 947.616
+        },
+        {
+          "seg_id": "s04_p51",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 947.904,
+          "end": 970.008
+        },
+        {
+          "seg_id": "s04_p52",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 970.296,
+          "end": 1001.328
+        },
+        {
+          "seg_id": "s04_p53",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 1001.736,
+          "end": 1004.496
+        },
+        {
+          "seg_id": "s04_p54",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 1004.904,
+          "end": 1006.776
+        },
+        {
+          "seg_id": "s04_p55",
+          "chapter_idx": 4,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 1007.184,
+          "end": 1013.112
+        },
+        {
+          "seg_id": "s04_p56",
+          "chapter_idx": 4,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 1013.52,
+          "end": 1038.576
+        }
+      ],
+      "plan_sha256": "667e987f4f171fa2dbd8b4411773c34ea44cec7c6eea0b693a8a0d0aa0c824da"
+    },
+    {
+      "chapter_idx": 5,
+      "title": "为什么现在就该暂停，不能再等等？",
+      "file": "ch_05.mp3",
+      "duration": 429.192,
+      "size_bytes": 2575152,
+      "sha256": "85b1d4fb936ebf3ec02f073f8371c4732f7b9ee9e822bf8da8e518c831694904",
+      "segments": [
+        {
+          "seg_id": "s05_p01",
+          "chapter_idx": 5,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 4.728
+        },
+        {
+          "seg_id": "s05_p02",
+          "chapter_idx": 5,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 5.136,
+          "end": 27.984
+        },
+        {
+          "seg_id": "s05_p03",
+          "chapter_idx": 5,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 28.392,
+          "end": 56.376
+        },
+        {
+          "seg_id": "s05_p04",
+          "chapter_idx": 5,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 56.664,
+          "end": 84.168
+        },
+        {
+          "seg_id": "s05_p05",
+          "chapter_idx": 5,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 84.576,
+          "end": 91.368
+        },
+        {
+          "seg_id": "s05_p06",
+          "chapter_idx": 5,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 91.776,
+          "end": 119.352
+        },
+        {
+          "seg_id": "s05_p07",
+          "chapter_idx": 5,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 119.76,
+          "end": 139.296
+        },
+        {
+          "seg_id": "s05_p08",
+          "chapter_idx": 5,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 139.584,
+          "end": 156.984
+        },
+        {
+          "seg_id": "s05_p09",
+          "chapter_idx": 5,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 157.272,
+          "end": 173.16
+        },
+        {
+          "seg_id": "s05_p10",
+          "chapter_idx": 5,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 173.568,
+          "end": 212.16
+        },
+        {
+          "seg_id": "s05_p11",
+          "chapter_idx": 5,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 212.568,
+          "end": 214.92
+        },
+        {
+          "seg_id": "s05_p12",
+          "chapter_idx": 5,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 215.328,
+          "end": 251.16
+        },
+        {
+          "seg_id": "s05_p13",
+          "chapter_idx": 5,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 251.448,
+          "end": 280.2
+        },
+        {
+          "seg_id": "s05_p14",
+          "chapter_idx": 5,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 280.488,
+          "end": 308.784
+        },
+        {
+          "seg_id": "s05_p15",
+          "chapter_idx": 5,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 309.072,
+          "end": 322.344
+        },
+        {
+          "seg_id": "s05_p16",
+          "chapter_idx": 5,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 322.752,
+          "end": 340.8
+        },
+        {
+          "seg_id": "s05_p17",
+          "chapter_idx": 5,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 341.208,
+          "end": 377.952
+        },
+        {
+          "seg_id": "s05_p18",
+          "chapter_idx": 5,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 378.24,
+          "end": 405.456
+        },
+        {
+          "seg_id": "s05_p19",
+          "chapter_idx": 5,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 405.744,
+          "end": 429.192
+        }
+      ],
+      "plan_sha256": "16cfd5895a5af4ce4b680b0582f0e5496dc867f90e918c7b8207e904db610d8a"
+    },
+    {
+      "chapter_idx": 6,
+      "title": "超级智能将擅长从现实经验中学习",
+      "file": "ch_06.mp3",
+      "duration": 719.184,
+      "size_bytes": 4315104,
+      "sha256": "5babc983b4b25fcfeaf67dd2a1189b10484aa03d18959325e1d80afac9d9af96",
+      "segments": [
+        {
+          "seg_id": "s06_p01",
+          "chapter_idx": 6,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 5.448
+        },
+        {
+          "seg_id": "s06_p02",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 5.856,
+          "end": 19.608
+        },
+        {
+          "seg_id": "s06_p03",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 20.016,
+          "end": 37.344
+        },
+        {
+          "seg_id": "s06_p04",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 37.632,
+          "end": 73.344
+        },
+        {
+          "seg_id": "s06_p05",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 73.632,
+          "end": 103.896
+        },
+        {
+          "seg_id": "s06_p06",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 104.184,
+          "end": 145.296
+        },
+        {
+          "seg_id": "s06_p07",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 145.584,
+          "end": 176.352
+        },
+        {
+          "seg_id": "s06_p08",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 176.64,
+          "end": 205.056
+        },
+        {
+          "seg_id": "s06_p09",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 205.344,
+          "end": 231.36
+        },
+        {
+          "seg_id": "s06_p10",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 231.768,
+          "end": 253.032
+        },
+        {
+          "seg_id": "s06_p11",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 253.32,
+          "end": 270.792
+        },
+        {
+          "seg_id": "s06_p12",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 271.08,
+          "end": 297.672
+        },
+        {
+          "seg_id": "s06_p13",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 297.96,
+          "end": 340.224
+        },
+        {
+          "seg_id": "s06_p14",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 340.512,
+          "end": 349.152
+        },
+        {
+          "seg_id": "s06_p15",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 349.56,
+          "end": 381.864
+        },
+        {
+          "seg_id": "s06_p16",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 382.152,
+          "end": 399.024
+        },
+        {
+          "seg_id": "s06_p17",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 399.432,
+          "end": 402.072
+        },
+        {
+          "seg_id": "s06_p18",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 402.48,
+          "end": 423.6
+        },
+        {
+          "seg_id": "s06_p19",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 423.888,
+          "end": 443.616
+        },
+        {
+          "seg_id": "s06_p20",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 443.904,
+          "end": 470.592
+        },
+        {
+          "seg_id": "s06_p21",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 471.0,
+          "end": 497.52
+        },
+        {
+          "seg_id": "s06_p22",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 497.928,
+          "end": 522.576
+        },
+        {
+          "seg_id": "s06_p23",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 522.864,
+          "end": 555.408
+        },
+        {
+          "seg_id": "s06_p24",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 555.696,
+          "end": 573.216
+        },
+        {
+          "seg_id": "s06_p25",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 573.504,
+          "end": 595.872
+        },
+        {
+          "seg_id": "s06_p26",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 596.16,
+          "end": 621.456
+        },
+        {
+          "seg_id": "s06_p27",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 621.864,
+          "end": 654.432
+        },
+        {
+          "seg_id": "s06_p28",
+          "chapter_idx": 6,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 654.72,
+          "end": 685.848
+        },
+        {
+          "seg_id": "s06_p29",
+          "chapter_idx": 6,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 686.256,
+          "end": 719.184
+        }
+      ],
+      "plan_sha256": "172f9ebb9ea43b65a98006db8d258c2718ec02f29eae2600387685701ab24485"
+    },
+    {
+      "chapter_idx": 7,
+      "title": "跨越从仿真到现实的鸿沟",
+      "file": "ch_07.mp3",
+      "duration": 764.664,
+      "size_bytes": 4587984,
+      "sha256": "666dcb1ea2f63789753207225ecadc40defc2c5e4d8eb01e4c01f4143957eb99",
+      "segments": [
+        {
+          "seg_id": "s07_p01",
+          "chapter_idx": 7,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 4.152
+        },
+        {
+          "seg_id": "s07_p02",
+          "chapter_idx": 7,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 4.56,
+          "end": 25.224
+        },
+        {
+          "seg_id": "s07_p03",
+          "chapter_idx": 7,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 25.512,
+          "end": 49.776
+        },
+        {
+          "seg_id": "s07_p04",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 50.184,
+          "end": 75.288
+        },
+        {
+          "seg_id": "s07_p05",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 75.576,
+          "end": 115.872
+        },
+        {
+          "seg_id": "s07_p06",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 116.16,
+          "end": 153.864
+        },
+        {
+          "seg_id": "s07_p07",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 154.152,
+          "end": 187.08
+        },
+        {
+          "seg_id": "s07_p08",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 187.368,
+          "end": 213.6
+        },
+        {
+          "seg_id": "s07_p09",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 213.888,
+          "end": 241.176
+        },
+        {
+          "seg_id": "s07_p10",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 241.464,
+          "end": 265.608
+        },
+        {
+          "seg_id": "s07_p11",
+          "chapter_idx": 7,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 266.016,
+          "end": 273.504
+        },
+        {
+          "seg_id": "s07_p12",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 273.912,
+          "end": 295.08
+        },
+        {
+          "seg_id": "s07_p13",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 295.368,
+          "end": 319.416
+        },
+        {
+          "seg_id": "s07_p14",
+          "chapter_idx": 7,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 319.824,
+          "end": 348.816
+        },
+        {
+          "seg_id": "s07_p15",
+          "chapter_idx": 7,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 349.104,
+          "end": 373.92
+        },
+        {
+          "seg_id": "s07_p16",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 374.328,
+          "end": 398.304
+        },
+        {
+          "seg_id": "s07_p17",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 398.592,
+          "end": 411.12
+        },
+        {
+          "seg_id": "s07_p18",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 411.408,
+          "end": 444.768
+        },
+        {
+          "seg_id": "s07_p19",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 445.056,
+          "end": 471.768
+        },
+        {
+          "seg_id": "s07_p20",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 472.056,
+          "end": 499.92
+        },
+        {
+          "seg_id": "s07_p21",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 500.208,
+          "end": 536.808
+        },
+        {
+          "seg_id": "s07_p22",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 537.096,
+          "end": 569.088
+        },
+        {
+          "seg_id": "s07_p23",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 569.376,
+          "end": 592.104
+        },
+        {
+          "seg_id": "s07_p24",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 592.392,
+          "end": 631.752
+        },
+        {
+          "seg_id": "s07_p25",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 632.04,
+          "end": 660.552
+        },
+        {
+          "seg_id": "s07_p26",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 660.84,
+          "end": 697.656
+        },
+        {
+          "seg_id": "s07_p27",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 697.944,
+          "end": 714.888
+        },
+        {
+          "seg_id": "s07_p28",
+          "chapter_idx": 7,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 715.296,
+          "end": 729.48
+        },
+        {
+          "seg_id": "s07_p29",
+          "chapter_idx": 7,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 729.888,
+          "end": 764.664
+        }
+      ],
+      "plan_sha256": "f306174aee15331e36fa16c31410f81ed78b8065ed78fc6f34427ebfb7bb4a89"
+    },
+    {
+      "chapter_idx": 8,
+      "title": "METR 说 AI 进步速度翻了倍，为什么营收增长却在放缓？",
+      "file": "ch_08.mp3",
+      "duration": 346.632,
+      "size_bytes": 2079792,
+      "sha256": "b06e688f49e65fd34cdf7d6bd3815b94164fa5329e6b6b35590ee2e31dfdc184",
+      "segments": [
+        {
+          "seg_id": "s08_p01",
+          "chapter_idx": 8,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 7.416
+        },
+        {
+          "seg_id": "s08_p02",
+          "chapter_idx": 8,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 7.824,
+          "end": 31.632
+        },
+        {
+          "seg_id": "s08_p03",
+          "chapter_idx": 8,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 31.92,
+          "end": 62.016
+        },
+        {
+          "seg_id": "s08_p04",
+          "chapter_idx": 8,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 62.304,
+          "end": 93.336
+        },
+        {
+          "seg_id": "s08_p05",
+          "chapter_idx": 8,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 93.624,
+          "end": 109.848
+        },
+        {
+          "seg_id": "s08_p06",
+          "chapter_idx": 8,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 110.136,
+          "end": 150.984
+        },
+        {
+          "seg_id": "s08_p07",
+          "chapter_idx": 8,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 151.392,
+          "end": 179.184
+        },
+        {
+          "seg_id": "s08_p08",
+          "chapter_idx": 8,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 179.472,
+          "end": 197.712
+        },
+        {
+          "seg_id": "s08_p09",
+          "chapter_idx": 8,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 198.0,
+          "end": 210.0
+        },
+        {
+          "seg_id": "s08_p10",
+          "chapter_idx": 8,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 210.288,
+          "end": 232.032
+        },
+        {
+          "seg_id": "s08_p11",
+          "chapter_idx": 8,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 232.44,
+          "end": 261.384
+        },
+        {
+          "seg_id": "s08_p12",
+          "chapter_idx": 8,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 261.792,
+          "end": 277.272
+        },
+        {
+          "seg_id": "s08_p13",
+          "chapter_idx": 8,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 277.56,
+          "end": 292.296
+        },
+        {
+          "seg_id": "s08_p14",
+          "chapter_idx": 8,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 292.584,
+          "end": 321.312
+        },
+        {
+          "seg_id": "s08_p15",
+          "chapter_idx": 8,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 321.6,
+          "end": 346.632
+        }
+      ],
+      "plan_sha256": "7d578942d4f6f29181a75ccb5356007085ea3da87926ede65350c2d05381f7e9"
+    },
+    {
+      "chapter_idx": 9,
+      "title": "我们最好的办法，就是一边飞一边造飞机",
+      "file": "ch_09.mp3",
+      "duration": 802.392,
+      "size_bytes": 4814352,
+      "sha256": "83a8d6d75ffcfde330c88e41b0c3f24f5e12eb3750d726e1c0adb1471e73b1ce",
+      "segments": [
+        {
+          "seg_id": "s09_p01",
+          "chapter_idx": 9,
+          "speaker": "导读",
+          "voice": "zh-CN-XiaoxiaoNeural",
+          "start": 0.0,
+          "end": 5.856
+        },
+        {
+          "seg_id": "s09_p02",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 6.264,
+          "end": 22.44
+        },
+        {
+          "seg_id": "s09_p03",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 22.728,
+          "end": 44.592
+        },
+        {
+          "seg_id": "s09_p04",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 44.88,
+          "end": 64.176
+        },
+        {
+          "seg_id": "s09_p05",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 64.464,
+          "end": 83.904
+        },
+        {
+          "seg_id": "s09_p06",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 84.192,
+          "end": 92.784
+        },
+        {
+          "seg_id": "s09_p07",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 93.192,
+          "end": 117.768
+        },
+        {
+          "seg_id": "s09_p08",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 118.056,
+          "end": 137.184
+        },
+        {
+          "seg_id": "s09_p09",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 137.472,
+          "end": 162.36
+        },
+        {
+          "seg_id": "s09_p10",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 162.648,
+          "end": 202.704
+        },
+        {
+          "seg_id": "s09_p11",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 202.992,
+          "end": 238.896
+        },
+        {
+          "seg_id": "s09_p12",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 239.184,
+          "end": 270.144
+        },
+        {
+          "seg_id": "s09_p13",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 270.432,
+          "end": 290.952
+        },
+        {
+          "seg_id": "s09_p14",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 291.36,
+          "end": 295.8
+        },
+        {
+          "seg_id": "s09_p15",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 296.208,
+          "end": 307.176
+        },
+        {
+          "seg_id": "s09_p16",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 307.464,
+          "end": 330.48
+        },
+        {
+          "seg_id": "s09_p17",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 330.888,
+          "end": 339.648
+        },
+        {
+          "seg_id": "s09_p18",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 340.056,
+          "end": 366.48
+        },
+        {
+          "seg_id": "s09_p19",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 366.888,
+          "end": 369.768
+        },
+        {
+          "seg_id": "s09_p20",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 370.176,
+          "end": 384.12
+        },
+        {
+          "seg_id": "s09_p21",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 384.528,
+          "end": 390.864
+        },
+        {
+          "seg_id": "s09_p22",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 391.272,
+          "end": 399.696
+        },
+        {
+          "seg_id": "s09_p23",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 400.104,
+          "end": 416.088
+        },
+        {
+          "seg_id": "s09_p24",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 416.496,
+          "end": 418.608
+        },
+        {
+          "seg_id": "s09_p25",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 419.016,
+          "end": 421.128
+        },
+        {
+          "seg_id": "s09_p26",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 421.536,
+          "end": 423.816
+        },
+        {
+          "seg_id": "s09_p27",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 424.224,
+          "end": 426.192
+        },
+        {
+          "seg_id": "s09_p28",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 426.6,
+          "end": 430.032
+        },
+        {
+          "seg_id": "s09_p29",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 430.44,
+          "end": 453.552
+        },
+        {
+          "seg_id": "s09_p30",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 453.84,
+          "end": 463.728
+        },
+        {
+          "seg_id": "s09_p31",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 464.136,
+          "end": 468.384
+        },
+        {
+          "seg_id": "s09_p32",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 468.792,
+          "end": 495.888
+        },
+        {
+          "seg_id": "s09_p33",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 496.176,
+          "end": 517.68
+        },
+        {
+          "seg_id": "s09_p34",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 518.088,
+          "end": 527.544
+        },
+        {
+          "seg_id": "s09_p35",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 527.952,
+          "end": 540.504
+        },
+        {
+          "seg_id": "s09_p36",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 540.912,
+          "end": 564.144
+        },
+        {
+          "seg_id": "s09_p37",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 564.432,
+          "end": 585.96
+        },
+        {
+          "seg_id": "s09_p38",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 586.368,
+          "end": 611.592
+        },
+        {
+          "seg_id": "s09_p39",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 611.88,
+          "end": 636.216
+        },
+        {
+          "seg_id": "s09_p40",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 636.624,
+          "end": 639.912
+        },
+        {
+          "seg_id": "s09_p41",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 640.32,
+          "end": 661.728
+        },
+        {
+          "seg_id": "s09_p42",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 662.016,
+          "end": 673.704
+        },
+        {
+          "seg_id": "s09_p43",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 674.112,
+          "end": 696.936
+        },
+        {
+          "seg_id": "s09_p44",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 697.344,
+          "end": 710.328
+        },
+        {
+          "seg_id": "s09_p45",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 710.736,
+          "end": 740.496
+        },
+        {
+          "seg_id": "s09_p46",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 740.784,
+          "end": 771.216
+        },
+        {
+          "seg_id": "s09_p47",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 771.504,
+          "end": 793.464
+        },
+        {
+          "seg_id": "s09_p48",
+          "chapter_idx": 9,
+          "speaker": "Dwarkesh Patel",
+          "voice": "zh-CN-YunxiNeural",
+          "start": 793.872,
+          "end": 798.768
+        },
+        {
+          "seg_id": "s09_p49",
+          "chapter_idx": 9,
+          "speaker": "Paul Christiano",
+          "voice": "zh-CN-YunyangNeural",
+          "start": 799.176,
+          "end": 802.392
+        }
+      ],
+      "plan_sha256": "50bb9aa4ae5ea51e3f143fb7024681d4e0430491b4ee33b99416914734e96b71"
+    }
+  ]
+}
