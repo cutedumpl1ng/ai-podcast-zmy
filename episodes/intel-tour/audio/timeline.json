@@ -1,2171 +1,2243 @@
 {
   "version": 1,
-  "manuscript_sha256": "dfa6ac067704021167b99c6e4b065499fc68482b4e66e915f45ccad7fb5ec419",
+  "manuscript_sha256": "c5c82a7883d40dd8fb6a6c64a763116861d999ffea68e19c13eb82e90ffdb64c",
   "title": "2045 年的计算机芯片会是什么样子？——探访英特尔晶圆厂",
   "subtitle": "我花了两天参观英特尔最先进的晶圆厂，和技术负责人交谈，想弄明白未来的芯片会是什么样。——Dwarkesh Patel，节目简介",
   "date": "2026-10-22",
   "source": "Dwarkesh Podcast",
   "chapter_count": 16,
   "voices": {
-    "导读": "zh-CN-XiaoxiaoNeural",
-    "Dwarkesh Patel": "zh-CN-YunxiNeural",
-    "Gary Dickerson": "zh-CN-YunyangNeural",
-    "Peter Wennink": "zh-CN-YunjianNeural",
-    "CNBC": "zh-CN-XiaoyiNeural",
-    "Chris Auth": "zh-CN-YunxiaNeural",
-    "Vivek Arya": "zh-CN-YunxiNeural",
-    "Yahoo Finance": "zh-CN-YunyangNeural",
-    "Kevin Fischer": "zh-CN-YunjianNeural",
-    "Jack Kavalieros": "zh-CN-XiaoyiNeural",
-    "Video narrator": "zh-CN-YunxiaNeural",
-    "Tyler Osborn": "zh-CN-YunxiNeural",
-    "Pushkar Ranade": "zh-CN-YunyangNeural",
-    "Elon Musk": "zh-CN-YunjianNeural"
+    "导读": "host_zh_3",
+    "Dwarkesh Patel": "host_zh_3",
+    "Gary Dickerson": "guest_zh_1",
+    "Peter Wennink": "host_zh_1",
+    "CNBC": "guest_zh_2",
+    "Chris Auth": "host_zh_2",
+    "Vivek Arya": "guest_zh_3",
+    "Yahoo Finance": "guest_zh_1",
+    "Kevin Fischer": "host_zh_1",
+    "Jack Kavalieros": "guest_zh_2",
+    "Video narrator": "host_zh_2",
+    "Tyler Osborn": "guest_zh_3",
+    "Pushkar Ranade": "guest_zh_1",
+    "Elon Musk": "host_zh_1"
   },
   "chapters": [
     {
       "chapter_idx": 0,
-      "title": "3 分钟核心导读",
+      "title": "核心导读",
       "file": "ch_00.mp3",
-      "duration": 281.784,
-      "size_bytes": 1690704,
-      "sha256": "e5b1337fc2a367390f1f52e7e1732a371c5daf8d812174fee0236ef8aa549892",
+      "duration": 423.024,
+      "size_bytes": 3384192,
+      "sha256": "207ce22694eb917ae13218b0f2548fa27b16b841ad4bd44821c642dd98213b06",
       "segments": [
         {
           "seg_id": "s00_p01",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 6.144
+          "end": 4.880166666666667
         },
         {
           "seg_id": "s00_p02",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 6.432,
-          "end": 18.0
+          "voice": "host_zh_3",
+          "start": 5.330166666666667,
+          "end": 15.110333333333333
         },
         {
           "seg_id": "s00_p03",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 18.288,
-          "end": 20.616
+          "voice": "host_zh_3",
+          "start": 15.360333333333333,
+          "end": 16.1805
         },
         {
           "seg_id": "s00_p04",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 20.904,
-          "end": 44.592
+          "voice": "host_zh_3",
+          "start": 16.6305,
+          "end": 43.685833333333335
         },
         {
           "seg_id": "s00_p05",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 44.88,
-          "end": 91.296
+          "voice": "host_zh_3",
+          "start": 43.935833333333335,
+          "end": 63.771166666666666
         },
         {
           "seg_id": "s00_p06",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 91.584,
-          "end": 132.552
+          "voice": "host_zh_3",
+          "start": 64.02116666666667,
+          "end": 77.81133333333334
         },
         {
           "seg_id": "s00_p07",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 132.84,
-          "end": 134.712
+          "voice": "host_zh_3",
+          "start": 78.06133333333334,
+          "end": 81.9315
         },
         {
           "seg_id": "s00_p08",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 135.0,
-          "end": 171.504
+          "voice": "host_zh_3",
+          "start": 82.3815,
+          "end": 113.29683333333334
         },
         {
           "seg_id": "s00_p09",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 171.792,
-          "end": 174.648
+          "voice": "host_zh_3",
+          "start": 113.54683333333334,
+          "end": 145.45733333333334
         },
         {
           "seg_id": "s00_p10",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 174.936,
-          "end": 200.352
+          "voice": "host_zh_3",
+          "start": 145.70733333333334,
+          "end": 180.75783333333334
         },
         {
           "seg_id": "s00_p11",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 200.64,
-          "end": 231.144
+          "voice": "host_zh_3",
+          "start": 181.00783333333334,
+          "end": 204.62833333333333
         },
         {
           "seg_id": "s00_p12",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 231.432,
-          "end": 281.784
+          "voice": "host_zh_3",
+          "start": 204.87833333333333,
+          "end": 237.95366666666666
+        },
+        {
+          "seg_id": "s00_p13",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 238.20366666666666,
+          "end": 278.6741666666667
+        },
+        {
+          "seg_id": "s00_p14",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 278.9241666666667,
+          "end": 279.97433333333333
+        },
+        {
+          "seg_id": "s00_p15",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 280.4243333333333,
+          "end": 303.37483333333336
+        },
+        {
+          "seg_id": "s00_p16",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 303.62483333333336,
+          "end": 327.06016666666665
+        },
+        {
+          "seg_id": "s00_p17",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 327.31016666666665,
+          "end": 329.32033333333334
+        },
+        {
+          "seg_id": "s00_p18",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 329.7703333333333,
+          "end": 359.0156666666667
+        },
+        {
+          "seg_id": "s00_p19",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 359.2656666666667,
+          "end": 372.56583333333333
+        },
+        {
+          "seg_id": "s00_p20",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 372.81583333333333,
+          "end": 394.4311666666667
+        },
+        {
+          "seg_id": "s00_p21",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 394.6811666666667,
+          "end": 423.024
         }
       ],
-      "plan_sha256": "23fa9f2ac51dc8203171c6ba772ddd937f4ed1acaf619285840feec69c6aef00"
+      "plan_sha256": "71dd77e53ba42a7b47e89b14ec306376a5836ab069ff15f127fc7413dc43be74"
     },
     {
       "chapter_idx": 1,
       "title": "AI 带来的需求冲击",
       "file": "ch_01.mp3",
-      "duration": 69.288,
-      "size_bytes": 415728,
-      "sha256": "bd12aa6f36168d8d0a5f56837f275ac34f887cf5cc0dd7d9d8b77114d4ee686c",
+      "duration": 56.592,
+      "size_bytes": 452736,
+      "sha256": "405ce0457b94bdb4c914dcb8381d2f11a0de5757c7b087409f733482e431c720",
       "segments": [
         {
           "seg_id": "s01_p01",
           "chapter_idx": 1,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 3.792
+          "end": 2.7601666666666667
         },
         {
           "seg_id": "s01_p02",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 4.2,
-          "end": 11.496
+          "voice": "host_zh_3",
+          "start": 3.210166666666667,
+          "end": 8.560333333333332
         },
         {
           "seg_id": "s01_p03",
           "chapter_idx": 1,
           "speaker": "Gary Dickerson",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 11.904,
-          "end": 15.048
+          "voice": "guest_zh_1",
+          "start": 8.760333333333334,
+          "end": 10.9105
         },
         {
           "seg_id": "s01_p04",
           "chapter_idx": 1,
           "speaker": "Peter Wennink",
-          "voice": "zh-CN-YunjianNeural",
-          "start": 15.456,
-          "end": 22.512
+          "voice": "host_zh_1",
+          "start": 11.1105,
+          "end": 16.650666666666666
         },
         {
           "seg_id": "s01_p05",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 22.92,
-          "end": 40.968
+          "voice": "host_zh_3",
+          "start": 17.010666666666665,
+          "end": 31.950833333333332
         },
         {
           "seg_id": "s01_p06",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 41.256,
-          "end": 50.88
+          "voice": "host_zh_3",
+          "start": 32.200833333333335,
+          "end": 39.881
         },
         {
           "seg_id": "s01_p07",
           "chapter_idx": 1,
           "speaker": "CNBC",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 51.288,
-          "end": 54.936
+          "voice": "guest_zh_2",
+          "start": 40.081,
+          "end": 43.19116666666667
         },
         {
           "seg_id": "s01_p08",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 55.344,
-          "end": 69.288
+          "voice": "host_zh_3",
+          "start": 43.55116666666667,
+          "end": 56.592
         }
       ],
-      "plan_sha256": "facc3b005ceb27a498897f450288f07b51c89ee5f321a0276eca54ba60ff4ad9"
+      "plan_sha256": "d3e9fa70109115085df55ab71681306d5d0ac8656375a3818b4e11a9c255b2bb"
     },
     {
       "chapter_idx": 2,
       "title": "新制程节点如何投入生产",
       "file": "ch_02.mp3",
-      "duration": 169.176,
-      "size_bytes": 1015056,
-      "sha256": "a28f7d050837ff508714bfb264b93835155bd9a051003497961155246268e4e5",
+      "duration": 134.688,
+      "size_bytes": 1077504,
+      "sha256": "503f099ef46efd22d6f02dab889108289bb60bf5460ee0745feab12c3211b2ca",
       "segments": [
         {
           "seg_id": "s02_p01",
           "chapter_idx": 2,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 4.368
+          "end": 3.5701666666666667
         },
         {
           "seg_id": "s02_p02",
           "chapter_idx": 2,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 4.776,
-          "end": 24.6
+          "voice": "host_zh_3",
+          "start": 4.020166666666666,
+          "end": 22.1155
         },
         {
           "seg_id": "s02_p03",
           "chapter_idx": 2,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 24.888,
-          "end": 38.808
+          "voice": "host_zh_3",
+          "start": 22.3655,
+          "end": 33.80566666666667
         },
         {
           "seg_id": "s02_p04",
           "chapter_idx": 2,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 39.216,
-          "end": 56.928
+          "voice": "host_zh_2",
+          "start": 34.16566666666667,
+          "end": 47.505833333333335
         },
         {
           "seg_id": "s02_p05",
           "chapter_idx": 2,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 57.216,
-          "end": 73.416
+          "voice": "host_zh_2",
+          "start": 47.755833333333335,
+          "end": 60.086
         },
         {
           "seg_id": "s02_p06",
           "chapter_idx": 2,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 73.824,
-          "end": 89.04
+          "voice": "host_zh_3",
+          "start": 60.446,
+          "end": 73.45616666666666
         },
         {
           "seg_id": "s02_p07",
           "chapter_idx": 2,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 89.448,
-          "end": 116.424
+          "voice": "host_zh_2",
+          "start": 73.81616666666666,
+          "end": 95.2215
         },
         {
           "seg_id": "s02_p08",
           "chapter_idx": 2,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 116.712,
-          "end": 138.96
+          "voice": "host_zh_2",
+          "start": 95.4715,
+          "end": 112.43683333333334
         },
         {
           "seg_id": "s02_p09",
           "chapter_idx": 2,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 139.248,
-          "end": 148.344
+          "voice": "host_zh_2",
+          "start": 112.68683333333334,
+          "end": 119.257
         },
         {
           "seg_id": "s02_p10",
           "chapter_idx": 2,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 148.632,
-          "end": 169.176
+          "voice": "host_zh_2",
+          "start": 119.507,
+          "end": 134.688
         }
       ],
-      "plan_sha256": "afe892bf258b2c0ec994db3b96fe9a12b87e9ed1344668f6e30ff0b91dec8d40"
+      "plan_sha256": "3b1faa10ed5e89119c34cab2e70d4fafc53a606e942414ad9e68abeba0f468ed"
     },
     {
       "chapter_idx": 3,
       "title": "10 纳米制程的教训",
       "file": "ch_03.mp3",
-      "duration": 206.088,
-      "size_bytes": 1236528,
-      "sha256": "5324848ccac48da0665829cff7ea92e605a1545ceb60f795768cbee0000b7157",
+      "duration": 168.168,
+      "size_bytes": 1345344,
+      "sha256": "c7e36ebec543d7973c378fef0cc32af335e2a413d77d348f1fce379feb64e4f6",
       "segments": [
         {
           "seg_id": "s03_p01",
           "chapter_idx": 3,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 3.72
+          "end": 2.8401666666666667
         },
         {
           "seg_id": "s03_p02",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 4.128,
-          "end": 14.136
+          "voice": "host_zh_3",
+          "start": 3.2901666666666665,
+          "end": 11.970333333333333
         },
         {
           "seg_id": "s03_p03",
           "chapter_idx": 3,
           "speaker": "Vivek Arya",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 14.544,
-          "end": 24.792
+          "voice": "guest_zh_3",
+          "start": 12.330333333333334,
+          "end": 20.9105
         },
         {
           "seg_id": "s03_p04",
           "chapter_idx": 3,
           "speaker": "Yahoo Finance",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 25.2,
-          "end": 38.256
+          "voice": "guest_zh_1",
+          "start": 21.2705,
+          "end": 32.150666666666666
         },
         {
           "seg_id": "s03_p05",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 38.664,
-          "end": 44.496
+          "voice": "host_zh_3",
+          "start": 32.35066666666667,
+          "end": 36.560833333333335
         },
         {
           "seg_id": "s03_p06",
           "chapter_idx": 3,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 44.904,
-          "end": 69.432
+          "voice": "host_zh_2",
+          "start": 36.920833333333334,
+          "end": 57.09616666666667
         },
         {
           "seg_id": "s03_p07",
           "chapter_idx": 3,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 69.72,
-          "end": 92.424
+          "voice": "host_zh_2",
+          "start": 57.34616666666667,
+          "end": 74.2415
         },
         {
           "seg_id": "s03_p08",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 92.832,
-          "end": 98.448
+          "voice": "host_zh_3",
+          "start": 74.4415,
+          "end": 78.70166666666667
         },
         {
           "seg_id": "s03_p09",
           "chapter_idx": 3,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 98.856,
-          "end": 108.264
+          "voice": "host_zh_2",
+          "start": 78.90166666666667,
+          "end": 85.36183333333334
         },
         {
           "seg_id": "s03_p10",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 108.672,
-          "end": 127.152
+          "voice": "host_zh_3",
+          "start": 85.72183333333334,
+          "end": 102.322
         },
         {
           "seg_id": "s03_p11",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 127.44,
-          "end": 132.48
+          "voice": "host_zh_3",
+          "start": 102.572,
+          "end": 106.14216666666667
         },
         {
           "seg_id": "s03_p12",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 132.768,
-          "end": 153.072
+          "voice": "host_zh_3",
+          "start": 106.39216666666667,
+          "end": 125.4375
         },
         {
           "seg_id": "s03_p13",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 153.36,
-          "end": 166.68
+          "voice": "host_zh_3",
+          "start": 125.6875,
+          "end": 137.36766666666668
         },
         {
           "seg_id": "s03_p14",
           "chapter_idx": 3,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 167.088,
-          "end": 190.176
+          "voice": "host_zh_2",
+          "start": 137.72766666666666,
+          "end": 155.863
         },
         {
           "seg_id": "s03_p15",
           "chapter_idx": 3,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 190.464,
-          "end": 206.088
+          "voice": "host_zh_2",
+          "start": 156.113,
+          "end": 168.168
         }
       ],
-      "plan_sha256": "7170d47dd87addf5dbe6e0ff4eedf00089e43fa8bb234546d9e9dab25f0f8a76"
+      "plan_sha256": "3d013b53d92aa7a52e858a6e6cd744042b478704f85cf2e83da6d1ef778375ef"
     },
     {
       "chapter_idx": 4,
       "title": "从平面晶体管到全环绕栅晶体管",
       "file": "ch_04.mp3",
-      "duration": 464.928,
-      "size_bytes": 2789568,
-      "sha256": "7618b8875621df70f4d4deb43aa4f5c9685442a885a36fed5af58512e9c1621a",
+      "duration": 400.848,
+      "size_bytes": 3206784,
+      "sha256": "497a52ce8d4d3ba5c801fbca2aeda3fbbec463bed2f0deaecebdc739e6d986d4",
       "segments": [
         {
           "seg_id": "s04_p01",
           "chapter_idx": 4,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 5.16
+          "end": 4.000166666666667
         },
         {
           "seg_id": "s04_p02",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 5.568,
-          "end": 42.192
+          "voice": "host_zh_3",
+          "start": 4.450166666666667,
+          "end": 41.24066666666667
         },
         {
           "seg_id": "s04_p03",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 42.48,
-          "end": 82.584
+          "voice": "host_zh_3",
+          "start": 41.49066666666667,
+          "end": 78.43116666666667
         },
         {
           "seg_id": "s04_p04",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 82.872,
-          "end": 95.28
+          "voice": "host_zh_3",
+          "start": 78.68116666666667,
+          "end": 89.74133333333333
         },
         {
           "seg_id": "s04_p05",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 95.568,
-          "end": 115.176
+          "voice": "host_zh_3",
+          "start": 89.99133333333333,
+          "end": 106.5215
         },
         {
           "seg_id": "s04_p06",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 115.464,
-          "end": 129.36
+          "voice": "host_zh_3",
+          "start": 106.7715,
+          "end": 119.58166666666666
         },
         {
           "seg_id": "s04_p07",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 129.648,
-          "end": 178.296
+          "voice": "host_zh_3",
+          "start": 119.83166666666666,
+          "end": 166.66216666666668
         },
         {
           "seg_id": "s04_p08",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 178.584,
-          "end": 207.96
+          "voice": "host_zh_3",
+          "start": 166.91216666666668,
+          "end": 194.6975
         },
         {
           "seg_id": "s04_p09",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 208.248,
-          "end": 229.368
+          "voice": "host_zh_3",
+          "start": 194.9475,
+          "end": 213.70283333333333
         },
         {
           "seg_id": "s04_p10",
           "chapter_idx": 4,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 229.776,
-          "end": 254.832
+          "voice": "host_zh_2",
+          "start": 214.06283333333334,
+          "end": 233.40816666666666
         },
         {
           "seg_id": "s04_p11",
           "chapter_idx": 4,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 255.12,
-          "end": 296.184
+          "voice": "host_zh_2",
+          "start": 233.65816666666666,
+          "end": 267.83866666666665
         },
         {
           "seg_id": "s04_p12",
           "chapter_idx": 4,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 296.472,
-          "end": 322.128
+          "voice": "host_zh_2",
+          "start": 268.08866666666665,
+          "end": 288.114
         },
         {
           "seg_id": "s04_p13",
           "chapter_idx": 4,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 322.416,
-          "end": 338.856
+          "voice": "host_zh_2",
+          "start": 288.364,
+          "end": 300.46416666666664
         },
         {
           "seg_id": "s04_p14",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 339.264,
-          "end": 373.08
+          "voice": "host_zh_3",
+          "start": 300.82416666666666,
+          "end": 329.7895
         },
         {
           "seg_id": "s04_p15",
           "chapter_idx": 4,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 373.488,
-          "end": 394.224
+          "voice": "host_zh_2",
+          "start": 330.1495,
+          "end": 345.36966666666666
         },
         {
           "seg_id": "s04_p16",
           "chapter_idx": 4,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 394.512,
-          "end": 429.672
+          "voice": "host_zh_2",
+          "start": 345.61966666666666,
+          "end": 372.5901666666667
         },
         {
           "seg_id": "s04_p17",
           "chapter_idx": 4,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 429.96,
-          "end": 464.928
+          "voice": "host_zh_2",
+          "start": 372.8401666666667,
+          "end": 400.848
         }
       ],
-      "plan_sha256": "f630c0058dc0cd3556cb015026391a866c12eeb00af16e79959ff2f3c176f62a"
+      "plan_sha256": "76c3807349a44e0e2578126ded5afa7c4439c3aca71aea995a569f3759e03d90"
     },
     {
       "chapter_idx": 5,
       "title": "High-NA EUV 与工艺设计套件",
       "file": "ch_05.mp3",
-      "duration": 323.976,
-      "size_bytes": 1943856,
-      "sha256": "cb66c13fd673b3c4e70980d819eeceddde40d1b8e63da463a118eaab21f585fd",
+      "duration": 276.576,
+      "size_bytes": 2212608,
+      "sha256": "82595870b8fdaf0c4815c555985a61d622f922dd2a405718dc6db5326d755f99",
       "segments": [
         {
           "seg_id": "s05_p01",
           "chapter_idx": 5,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 4.584
+          "end": 3.900166666666667
         },
         {
           "seg_id": "s05_p02",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 4.992,
-          "end": 41.904
+          "voice": "host_zh_3",
+          "start": 4.3501666666666665,
+          "end": 38.61066666666667
         },
         {
           "seg_id": "s05_p03",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 42.192,
-          "end": 57.432
+          "voice": "host_zh_3",
+          "start": 38.86066666666667,
+          "end": 51.590833333333336
         },
         {
           "seg_id": "s05_p04",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 57.72,
-          "end": 79.512
+          "voice": "host_zh_3",
+          "start": 51.840833333333336,
+          "end": 71.73616666666666
         },
         {
           "seg_id": "s05_p05",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 79.8,
-          "end": 92.352
+          "voice": "host_zh_3",
+          "start": 71.98616666666666,
+          "end": 82.62633333333333
         },
         {
           "seg_id": "s05_p06",
           "chapter_idx": 5,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 92.76,
-          "end": 121.104
+          "voice": "host_zh_2",
+          "start": 82.98633333333333,
+          "end": 106.60683333333333
         },
         {
           "seg_id": "s05_p07",
           "chapter_idx": 5,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 121.392,
-          "end": 134.568
+          "voice": "host_zh_2",
+          "start": 106.85683333333333,
+          "end": 116.717
         },
         {
           "seg_id": "s05_p08",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 134.976,
-          "end": 157.296
+          "voice": "host_zh_3",
+          "start": 117.077,
+          "end": 136.95233333333334
         },
         {
           "seg_id": "s05_p09",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 157.584,
-          "end": 167.664
+          "voice": "host_zh_3",
+          "start": 137.20233333333334,
+          "end": 145.3925
         },
         {
           "seg_id": "s05_p10",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 167.952,
-          "end": 181.872
+          "voice": "host_zh_3",
+          "start": 145.6425,
+          "end": 157.04266666666666
         },
         {
           "seg_id": "s05_p11",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 182.16,
-          "end": 194.592
+          "voice": "host_zh_3",
+          "start": 157.29266666666666,
+          "end": 168.42283333333333
         },
         {
           "seg_id": "s05_p12",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 194.88,
-          "end": 201.408
+          "voice": "host_zh_3",
+          "start": 168.67283333333333,
+          "end": 174.113
         },
         {
           "seg_id": "s05_p13",
           "chapter_idx": 5,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 201.816,
-          "end": 209.544
+          "voice": "host_zh_2",
+          "start": 174.313,
+          "end": 179.51316666666668
         },
         {
           "seg_id": "s05_p14",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 209.952,
-          "end": 229.152
+          "voice": "host_zh_3",
+          "start": 179.87316666666666,
+          "end": 198.8585
         },
         {
           "seg_id": "s05_p15",
           "chapter_idx": 5,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 229.56,
-          "end": 259.224
+          "voice": "host_zh_2",
+          "start": 199.2185,
+          "end": 222.94383333333334
         },
         {
           "seg_id": "s05_p16",
           "chapter_idx": 5,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 259.512,
-          "end": 287.472
+          "voice": "host_zh_2",
+          "start": 223.19383333333334,
+          "end": 244.74916666666667
         },
         {
           "seg_id": "s05_p17",
           "chapter_idx": 5,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 287.76,
-          "end": 303.888
+          "voice": "host_zh_2",
+          "start": 244.99916666666667,
+          "end": 258.02933333333334
         },
         {
           "seg_id": "s05_p18",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 304.296,
-          "end": 323.976
+          "voice": "host_zh_3",
+          "start": 258.38933333333335,
+          "end": 276.576
         }
       ],
-      "plan_sha256": "b294ab6111af10078c1ace6c42ac52e4ceb110571641ccd3b426e5d605461308"
+      "plan_sha256": "13c5db40d2cc5a794959a3e3cbf0361f6171973a3286f87265efde4eff082f1d"
     },
     {
       "chapter_idx": 6,
       "title": "芯片会走上另一条技术路线吗？",
       "file": "ch_06.mp3",
-      "duration": 294.768,
-      "size_bytes": 1768608,
-      "sha256": "52dab68200349e2fdd93b18c38b96291d27eb63a63b1c9be579610971ab8f735",
+      "duration": 239.784,
+      "size_bytes": 1918272,
+      "sha256": "58aaf5f6cd137bbad039a69e6bba2e4a3a1cdcea551d78c76fa3400d04a378eb",
       "segments": [
         {
           "seg_id": "s06_p01",
           "chapter_idx": 6,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 4.44
+          "end": 3.420166666666667
         },
         {
           "seg_id": "s06_p02",
           "chapter_idx": 6,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 4.848,
-          "end": 29.328
+          "voice": "host_zh_3",
+          "start": 3.8701666666666665,
+          "end": 24.8155
         },
         {
           "seg_id": "s06_p03",
           "chapter_idx": 6,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 29.736,
-          "end": 46.224
+          "voice": "host_zh_2",
+          "start": 25.1755,
+          "end": 37.995666666666665
         },
         {
           "seg_id": "s06_p04",
           "chapter_idx": 6,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 46.512,
-          "end": 64.968
+          "voice": "host_zh_2",
+          "start": 38.245666666666665,
+          "end": 52.24583333333333
         },
         {
           "seg_id": "s06_p05",
           "chapter_idx": 6,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 65.376,
-          "end": 67.824
+          "voice": "host_zh_3",
+          "start": 52.44583333333333,
+          "end": 53.986
         },
         {
           "seg_id": "s06_p06",
           "chapter_idx": 6,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 68.232,
-          "end": 82.152
+          "voice": "host_zh_2",
+          "start": 54.346,
+          "end": 64.60616666666667
         },
         {
           "seg_id": "s06_p07",
           "chapter_idx": 6,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 82.44,
-          "end": 104.952
+          "voice": "host_zh_2",
+          "start": 64.85616666666667,
+          "end": 82.9615
         },
         {
           "seg_id": "s06_p08",
           "chapter_idx": 6,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 105.24,
-          "end": 131.808
+          "voice": "host_zh_2",
+          "start": 83.2115,
+          "end": 106.37683333333334
         },
         {
           "seg_id": "s06_p09",
           "chapter_idx": 6,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 132.096,
-          "end": 154.68
+          "voice": "host_zh_2",
+          "start": 106.62683333333334,
+          "end": 124.69216666666667
         },
         {
           "seg_id": "s06_p10",
           "chapter_idx": 6,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 154.968,
-          "end": 182.88
+          "voice": "host_zh_2",
+          "start": 124.94216666666667,
+          "end": 147.1575
         },
         {
           "seg_id": "s06_p11",
           "chapter_idx": 6,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 183.288,
-          "end": 224.856
+          "voice": "host_zh_3",
+          "start": 147.5175,
+          "end": 185.468
         },
         {
           "seg_id": "s06_p12",
           "chapter_idx": 6,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 225.144,
-          "end": 242.016
+          "voice": "host_zh_3",
+          "start": 185.718,
+          "end": 200.13816666666668
         },
         {
           "seg_id": "s06_p13",
           "chapter_idx": 6,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 242.424,
-          "end": 264.288
+          "voice": "host_zh_2",
+          "start": 200.49816666666666,
+          "end": 217.18833333333333
         },
         {
           "seg_id": "s06_p14",
           "chapter_idx": 6,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 264.576,
-          "end": 278.352
+          "voice": "host_zh_2",
+          "start": 217.43833333333333,
+          "end": 228.1985
         },
         {
           "seg_id": "s06_p15",
           "chapter_idx": 6,
           "speaker": "Chris Auth",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 278.64,
-          "end": 294.768
+          "voice": "host_zh_2",
+          "start": 228.4485,
+          "end": 239.784
         }
       ],
-      "plan_sha256": "ae24a41f81302b38c015c1b80f4ad9597ff874882ab0cf3af8c955bad1f8974f"
+      "plan_sha256": "9b7b30aedd83528f6059dd5b7460ff713961c10b7d96d83560a8a2f9a18cdb36"
     },
     {
       "chapter_idx": 7,
       "title": "英特尔的“重点问题”例会",
       "file": "ch_07.mp3",
-      "duration": 193.464,
-      "size_bytes": 1160784,
-      "sha256": "d16595bcbfa1dd6cca3fd2655ed2869c87b659c3435694a7ea2ddfc25fbd0ac1",
+      "duration": 164.856,
+      "size_bytes": 1318848,
+      "sha256": "d3cc17380e314be6789f43ef711f6d37404abddb9563f464e27f45057e35a300",
       "segments": [
         {
           "seg_id": "s07_p01",
           "chapter_idx": 7,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 3.84
+          "end": 2.750166666666667
         },
         {
           "seg_id": "s07_p02",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 4.248,
-          "end": 23.448
+          "voice": "host_zh_3",
+          "start": 3.2001666666666666,
+          "end": 20.5655
         },
         {
           "seg_id": "s07_p03",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 23.736,
-          "end": 48.96
+          "voice": "host_zh_3",
+          "start": 20.8155,
+          "end": 42.600833333333334
         },
         {
           "seg_id": "s07_p04",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 49.248,
-          "end": 61.8
+          "voice": "host_zh_3",
+          "start": 42.850833333333334,
+          "end": 53.351
         },
         {
           "seg_id": "s07_p05",
           "chapter_idx": 7,
           "speaker": "Kevin Fischer",
-          "voice": "zh-CN-YunjianNeural",
-          "start": 62.208,
-          "end": 87.672
+          "voice": "host_zh_1",
+          "start": 53.711,
+          "end": 76.60633333333334
         },
         {
           "seg_id": "s07_p06",
           "chapter_idx": 7,
           "speaker": "Kevin Fischer",
-          "voice": "zh-CN-YunjianNeural",
-          "start": 87.96,
-          "end": 115.896
+          "voice": "host_zh_1",
+          "start": 76.85633333333334,
+          "end": 100.41166666666666
         },
         {
           "seg_id": "s07_p07",
           "chapter_idx": 7,
           "speaker": "Kevin Fischer",
-          "voice": "zh-CN-YunjianNeural",
-          "start": 116.184,
-          "end": 120.768
+          "voice": "host_zh_1",
+          "start": 100.66166666666666,
+          "end": 104.17183333333334
         },
         {
           "seg_id": "s07_p08",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 121.176,
-          "end": 123.912
+          "voice": "host_zh_3",
+          "start": 104.37183333333333,
+          "end": 106.032
         },
         {
           "seg_id": "s07_p09",
           "chapter_idx": 7,
           "speaker": "Kevin Fischer",
-          "voice": "zh-CN-YunjianNeural",
-          "start": 124.32,
-          "end": 129.624
+          "voice": "host_zh_1",
+          "start": 106.232,
+          "end": 110.42216666666667
         },
         {
           "seg_id": "s07_p10",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 130.032,
-          "end": 135.264
+          "voice": "host_zh_3",
+          "start": 110.62216666666667,
+          "end": 114.34233333333333
         },
         {
           "seg_id": "s07_p11",
           "chapter_idx": 7,
           "speaker": "Kevin Fischer",
-          "voice": "zh-CN-YunjianNeural",
-          "start": 135.672,
-          "end": 139.8
+          "voice": "host_zh_1",
+          "start": 114.54233333333333,
+          "end": 117.4825
         },
         {
           "seg_id": "s07_p12",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 140.208,
-          "end": 173.784
+          "voice": "host_zh_3",
+          "start": 117.8425,
+          "end": 149.063
         },
         {
           "seg_id": "s07_p13",
           "chapter_idx": 7,
           "speaker": "Kevin Fischer",
-          "voice": "zh-CN-YunjianNeural",
-          "start": 174.192,
-          "end": 188.856
+          "voice": "host_zh_1",
+          "start": 149.423,
+          "end": 161.14316666666667
         },
         {
           "seg_id": "s07_p14",
           "chapter_idx": 7,
           "speaker": "Kevin Fischer",
-          "voice": "zh-CN-YunjianNeural",
-          "start": 189.144,
-          "end": 193.464
+          "voice": "host_zh_1",
+          "start": 161.39316666666667,
+          "end": 164.856
         }
       ],
-      "plan_sha256": "0fa7e682b9057bcaff5d207183ad33e15f409ce584ca0df2d6aad2e16ce20eed"
+      "plan_sha256": "2a537ca13c20a5c181f5f05d081e281a9d3788f40d59160787af62910ac79e7a"
     },
     {
       "chapter_idx": 8,
       "title": "英特尔的“重点问题”例会（续）",
       "file": "ch_08.mp3",
-      "duration": 115.104,
-      "size_bytes": 690624,
-      "sha256": "462762a5ff7d3044df4ada2e6e1845d878d8695e4ca0ea13eb067362f09182ca",
+      "duration": 97.512,
+      "size_bytes": 780096,
+      "sha256": "d8eec06ed0c543ae4aa720ea9269bb9f83fb37e4684c0d45dac2fb0f21b21e91",
       "segments": [
         {
           "seg_id": "s08_p01",
           "chapter_idx": 8,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 4.152
+          "end": 4.150166666666666
         },
         {
           "seg_id": "s08_p02",
           "chapter_idx": 8,
           "speaker": "Kevin Fischer",
-          "voice": "zh-CN-YunjianNeural",
-          "start": 4.56,
-          "end": 19.632
+          "voice": "host_zh_1",
+          "start": 4.6001666666666665,
+          "end": 16.590333333333334
         },
         {
           "seg_id": "s08_p03",
           "chapter_idx": 8,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 20.04,
-          "end": 24.336
+          "voice": "host_zh_3",
+          "start": 16.790333333333333,
+          "end": 19.5005
         },
         {
           "seg_id": "s08_p04",
           "chapter_idx": 8,
           "speaker": "Kevin Fischer",
-          "voice": "zh-CN-YunjianNeural",
-          "start": 24.744,
-          "end": 42.648
+          "voice": "host_zh_1",
+          "start": 19.8605,
+          "end": 34.080666666666666
         },
         {
           "seg_id": "s08_p05",
           "chapter_idx": 8,
           "speaker": "Kevin Fischer",
-          "voice": "zh-CN-YunjianNeural",
-          "start": 42.936,
-          "end": 55.008
+          "voice": "host_zh_1",
+          "start": 34.330666666666666,
+          "end": 44.530833333333334
         },
         {
           "seg_id": "s08_p06",
           "chapter_idx": 8,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 55.416,
-          "end": 64.128
+          "voice": "host_zh_3",
+          "start": 44.89083333333333,
+          "end": 52.341
         },
         {
           "seg_id": "s08_p07",
           "chapter_idx": 8,
           "speaker": "Kevin Fischer",
-          "voice": "zh-CN-YunjianNeural",
-          "start": 64.536,
-          "end": 96.072
+          "voice": "host_zh_1",
+          "start": 52.701,
+          "end": 81.1815
         },
         {
           "seg_id": "s08_p08",
           "chapter_idx": 8,
           "speaker": "Kevin Fischer",
-          "voice": "zh-CN-YunjianNeural",
-          "start": 96.36,
-          "end": 115.104
+          "voice": "host_zh_1",
+          "start": 81.4315,
+          "end": 97.512
         }
       ],
-      "plan_sha256": "1bc7a00a199bc91c1af72d6218e3df77b6d20e7d9fd6005a7bdc2540f37736a3"
+      "plan_sha256": "8ba5a5054356f1f7dc10f4fb6e21567cd8215efbe9d181ec568f19476f314948"
     },
     {
       "chapter_idx": 9,
       "title": "钌互连",
       "file": "ch_09.mp3",
-      "duration": 190.8,
-      "size_bytes": 1144800,
-      "sha256": "6370449a3c023658e11a5db0093c5663f79df12513bb80d41bb92cdd9155f563",
+      "duration": 173.688,
+      "size_bytes": 1389504,
+      "sha256": "3449c91d16705652d1c8a224dafc9b76473138725c3861343c6855f1ce25fc9a",
       "segments": [
         {
           "seg_id": "s09_p01",
           "chapter_idx": 9,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 2.784
+          "end": 1.9101666666666666
         },
         {
           "seg_id": "s09_p02",
           "chapter_idx": 9,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 3.192,
-          "end": 37.32
+          "voice": "host_zh_3",
+          "start": 2.3601666666666667,
+          "end": 35.74066666666667
         },
         {
           "seg_id": "s09_p03",
           "chapter_idx": 9,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 37.608,
-          "end": 42.696
+          "voice": "host_zh_3",
+          "start": 35.99066666666667,
+          "end": 40.01083333333333
         },
         {
           "seg_id": "s09_p04",
           "chapter_idx": 9,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 43.104,
-          "end": 61.248
+          "voice": "guest_zh_2",
+          "start": 40.37083333333333,
+          "end": 56.871
         },
         {
           "seg_id": "s09_p05",
           "chapter_idx": 9,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 61.536,
-          "end": 90.744
+          "voice": "guest_zh_2",
+          "start": 57.121,
+          "end": 85.44633333333333
         },
         {
           "seg_id": "s09_p06",
           "chapter_idx": 9,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 91.152,
-          "end": 93.288
+          "voice": "host_zh_3",
+          "start": 85.64633333333333,
+          "end": 87.0065
         },
         {
           "seg_id": "s09_p07",
           "chapter_idx": 9,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 93.696,
-          "end": 107.736
+          "voice": "guest_zh_2",
+          "start": 87.3665,
+          "end": 99.99666666666667
         },
         {
           "seg_id": "s09_p08",
           "chapter_idx": 9,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 108.024,
-          "end": 124.416
+          "voice": "guest_zh_2",
+          "start": 100.24666666666667,
+          "end": 114.20683333333334
         },
         {
           "seg_id": "s09_p09",
           "chapter_idx": 9,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 124.824,
-          "end": 142.056
+          "voice": "host_zh_3",
+          "start": 114.56683333333334,
+          "end": 128.357
         },
         {
           "seg_id": "s09_p10",
           "chapter_idx": 9,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 142.464,
-          "end": 155.64
+          "voice": "guest_zh_2",
+          "start": 128.717,
+          "end": 140.44716666666667
         },
         {
           "seg_id": "s09_p11",
           "chapter_idx": 9,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 155.928,
-          "end": 176.904
+          "voice": "guest_zh_2",
+          "start": 140.69716666666667,
+          "end": 160.8525
         },
         {
           "seg_id": "s09_p12",
           "chapter_idx": 9,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 177.192,
-          "end": 190.8
+          "voice": "guest_zh_2",
+          "start": 161.1025,
+          "end": 173.688
         }
       ],
-      "plan_sha256": "360a11b35bce0190780342c800d766017bfad8223a4b4ec94dd0f8064b4b4871"
+      "plan_sha256": "c358459b5af5744695ead60ef56574bcd41ea4dbcd1e4b8c04c1a48300cb0961"
     },
     {
       "chapter_idx": 10,
       "title": "把晶体管叠起来",
       "file": "ch_10.mp3",
-      "duration": 424.032,
-      "size_bytes": 2544192,
-      "sha256": "f6dfea42973d10e4be5004e4d522047bc55aad33665fe0b28d6e1188365bdadc",
+      "duration": 370.92,
+      "size_bytes": 2967360,
+      "sha256": "24d05e136c71e486faea2c8cb17f3cc8a64a9e656197395a519c2782b71e08ef",
       "segments": [
         {
           "seg_id": "s10_p01",
           "chapter_idx": 10,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 3.408
+          "end": 2.4501666666666666
         },
         {
           "seg_id": "s10_p02",
           "chapter_idx": 10,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 3.816,
-          "end": 18.816
+          "voice": "host_zh_3",
+          "start": 2.900166666666667,
+          "end": 14.660333333333334
         },
         {
           "seg_id": "s10_p03",
           "chapter_idx": 10,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 19.224,
-          "end": 38.28
+          "voice": "guest_zh_2",
+          "start": 15.020333333333333,
+          "end": 32.2005
         },
         {
           "seg_id": "s10_p04",
           "chapter_idx": 10,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 38.568,
-          "end": 66.648
+          "voice": "guest_zh_2",
+          "start": 32.4505,
+          "end": 57.20583333333333
         },
         {
           "seg_id": "s10_p05",
           "chapter_idx": 10,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 67.056,
-          "end": 70.152
+          "voice": "host_zh_3",
+          "start": 57.405833333333334,
+          "end": 59.556
         },
         {
           "seg_id": "s10_p06",
           "chapter_idx": 10,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 70.56,
-          "end": 88.896
+          "voice": "guest_zh_2",
+          "start": 59.916,
+          "end": 75.67616666666666
         },
         {
           "seg_id": "s10_p07",
           "chapter_idx": 10,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 89.304,
-          "end": 107.256
+          "voice": "host_zh_3",
+          "start": 76.03616666666667,
+          "end": 90.82633333333334
         },
         {
           "seg_id": "s10_p08",
           "chapter_idx": 10,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 107.664,
-          "end": 136.728
+          "voice": "guest_zh_2",
+          "start": 91.18633333333334,
+          "end": 116.86166666666666
         },
         {
           "seg_id": "s10_p09",
           "chapter_idx": 10,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 137.016,
-          "end": 172.032
+          "voice": "guest_zh_2",
+          "start": 117.11166666666666,
+          "end": 149.477
         },
         {
           "seg_id": "s10_p10",
           "chapter_idx": 10,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 172.32,
-          "end": 200.568
+          "voice": "guest_zh_2",
+          "start": 149.727,
+          "end": 175.34233333333333
         },
         {
           "seg_id": "s10_p11",
           "chapter_idx": 10,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 200.976,
-          "end": 209.424
+          "voice": "host_zh_3",
+          "start": 175.70233333333334,
+          "end": 182.4025
         },
         {
           "seg_id": "s10_p12",
           "chapter_idx": 10,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 209.832,
-          "end": 225.456
+          "voice": "guest_zh_2",
+          "start": 182.7625,
+          "end": 196.13266666666667
         },
         {
           "seg_id": "s10_p13",
           "chapter_idx": 10,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 225.744,
-          "end": 252.36
+          "voice": "guest_zh_2",
+          "start": 196.38266666666667,
+          "end": 221.548
         },
         {
           "seg_id": "s10_p14",
           "chapter_idx": 10,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 252.768,
-          "end": 270.936
+          "voice": "host_zh_3",
+          "start": 221.908,
+          "end": 237.38816666666668
         },
         {
           "seg_id": "s10_p15",
           "chapter_idx": 10,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 271.344,
-          "end": 291.48
+          "voice": "guest_zh_2",
+          "start": 237.74816666666666,
+          "end": 255.9335
         },
         {
           "seg_id": "s10_p16",
           "chapter_idx": 10,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 291.768,
-          "end": 310.992
+          "voice": "guest_zh_2",
+          "start": 256.1835,
+          "end": 273.65366666666665
         },
         {
           "seg_id": "s10_p17",
           "chapter_idx": 10,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 311.4,
-          "end": 317.448
+          "voice": "host_zh_3",
+          "start": 273.85366666666664,
+          "end": 278.65383333333335
         },
         {
           "seg_id": "s10_p18",
           "chapter_idx": 10,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 317.856,
-          "end": 335.472
+          "voice": "guest_zh_2",
+          "start": 279.0138333333333,
+          "end": 295.334
         },
         {
           "seg_id": "s10_p19",
           "chapter_idx": 10,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 335.88,
-          "end": 340.368
+          "voice": "host_zh_3",
+          "start": 295.534,
+          "end": 298.25416666666666
         },
         {
           "seg_id": "s10_p20",
           "chapter_idx": 10,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 340.776,
-          "end": 349.44
+          "voice": "guest_zh_2",
+          "start": 298.6141666666667,
+          "end": 306.85433333333333
         },
         {
           "seg_id": "s10_p21",
           "chapter_idx": 10,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 349.848,
-          "end": 360.72
+          "voice": "host_zh_3",
+          "start": 307.21433333333334,
+          "end": 315.8245
         },
         {
           "seg_id": "s10_p22",
           "chapter_idx": 10,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 361.128,
-          "end": 392.928
+          "voice": "guest_zh_2",
+          "start": 316.1845,
+          "end": 343.94983333333334
         },
         {
           "seg_id": "s10_p23",
           "chapter_idx": 10,
           "speaker": "Jack Kavalieros",
-          "voice": "zh-CN-XiaoyiNeural",
-          "start": 393.216,
-          "end": 424.032
+          "voice": "guest_zh_2",
+          "start": 344.19983333333334,
+          "end": 370.92
         }
       ],
-      "plan_sha256": "97b8bcc0ca3b0d132a6d3c732188ceea3c2e690cadae799167df38c99980a301"
+      "plan_sha256": "0f7784269f8b7a08239fce064db9892c34a22aeed707360ef786e367a26c1f07"
     },
     {
       "chapter_idx": 11,
       "title": "混合键合",
       "file": "ch_11.mp3",
-      "duration": 184.776,
-      "size_bytes": 1108656,
-      "sha256": "7d93c7da52113f3b530a142ac4b06bac6718d6026b475d977d8535f7d48fa3ea",
+      "duration": 163.992,
+      "size_bytes": 1311936,
+      "sha256": "b8a30fd6179598f41254a75086b8c368fe66987bc7d193584c6c7df6b617ecb3",
       "segments": [
         {
           "seg_id": "s11_p01",
           "chapter_idx": 11,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 3.168
+          "end": 2.6301666666666668
         },
         {
           "seg_id": "s11_p02",
           "chapter_idx": 11,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 3.576,
-          "end": 15.768
+          "voice": "host_zh_3",
+          "start": 3.0801666666666665,
+          "end": 12.910333333333334
         },
         {
           "seg_id": "s11_p03",
           "chapter_idx": 11,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 16.056,
-          "end": 45.504
+          "voice": "host_zh_3",
+          "start": 13.160333333333334,
+          "end": 40.37566666666667
         },
         {
           "seg_id": "s11_p04",
           "chapter_idx": 11,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 45.792,
-          "end": 75.96
+          "voice": "host_zh_3",
+          "start": 40.62566666666667,
+          "end": 66.891
         },
         {
           "seg_id": "s11_p05",
           "chapter_idx": 11,
           "speaker": "Video narrator",
-          "voice": "zh-CN-YunxiaNeural",
-          "start": 76.368,
-          "end": 81.864
+          "voice": "host_zh_2",
+          "start": 67.091,
+          "end": 71.00116666666666
         },
         {
           "seg_id": "s11_p06",
           "chapter_idx": 11,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 82.272,
-          "end": 100.776
+          "voice": "host_zh_3",
+          "start": 71.36116666666666,
+          "end": 89.22133333333333
         },
         {
           "seg_id": "s11_p07",
           "chapter_idx": 11,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 101.064,
-          "end": 120.072
+          "voice": "host_zh_3",
+          "start": 89.47133333333333,
+          "end": 106.2415
         },
         {
           "seg_id": "s11_p08",
           "chapter_idx": 11,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 120.36,
-          "end": 139.368
+          "voice": "host_zh_3",
+          "start": 106.4915,
+          "end": 123.45166666666667
         },
         {
           "seg_id": "s11_p09",
           "chapter_idx": 11,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 139.656,
-          "end": 174.6
+          "voice": "host_zh_3",
+          "start": 123.70166666666667,
+          "end": 156.357
         },
         {
           "seg_id": "s11_p10",
           "chapter_idx": 11,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 174.888,
-          "end": 184.776
+          "voice": "host_zh_3",
+          "start": 156.607,
+          "end": 163.992
         }
       ],
-      "plan_sha256": "1c43a5fa51366566a9ff952b0b98245e5f641a4ede5e40cd6a9ccb6d72cf1f2b"
+      "plan_sha256": "1072ca70c25157922ecb5c71573bfd5f08d10ce81474478bb84e722eeaf1654c"
     },
     {
       "chapter_idx": 12,
       "title": "混合键合（续）",
       "file": "ch_12.mp3",
-      "duration": 302.232,
-      "size_bytes": 1813392,
-      "sha256": "b178cea0bcde54d4aa24b7d6d0135a50747ea88aa3f2063ebe3f73ecf64fa05d",
+      "duration": 271.632,
+      "size_bytes": 2173056,
+      "sha256": "94d4839b5d2f62fb22324103d3551f379c83703b5b861b0b61c6707602dbca4f",
       "segments": [
         {
           "seg_id": "s12_p01",
           "chapter_idx": 12,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 3.48
+          "end": 3.1001666666666665
         },
         {
           "seg_id": "s12_p02",
           "chapter_idx": 12,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 3.888,
-          "end": 16.368
+          "voice": "host_zh_3",
+          "start": 3.5501666666666667,
+          "end": 15.160333333333334
         },
         {
           "seg_id": "s12_p03",
           "chapter_idx": 12,
           "speaker": "Tyler Osborn",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 16.776,
-          "end": 43.752
+          "voice": "guest_zh_3",
+          "start": 15.520333333333333,
+          "end": 39.26566666666667
         },
         {
           "seg_id": "s12_p04",
           "chapter_idx": 12,
           "speaker": "Tyler Osborn",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 44.04,
-          "end": 62.928
+          "voice": "guest_zh_3",
+          "start": 39.51566666666667,
+          "end": 57.191
         },
         {
           "seg_id": "s12_p05",
           "chapter_idx": 12,
           "speaker": "Tyler Osborn",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 63.216,
-          "end": 96.888
+          "voice": "guest_zh_3",
+          "start": 57.441,
+          "end": 89.2515
         },
         {
           "seg_id": "s12_p06",
           "chapter_idx": 12,
           "speaker": "Tyler Osborn",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 97.176,
-          "end": 110.232
+          "voice": "guest_zh_3",
+          "start": 89.5015,
+          "end": 101.84166666666667
         },
         {
           "seg_id": "s12_p07",
           "chapter_idx": 12,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 110.64,
-          "end": 117.288
+          "voice": "host_zh_3",
+          "start": 102.04166666666667,
+          "end": 107.07183333333333
         },
         {
           "seg_id": "s12_p08",
           "chapter_idx": 12,
           "speaker": "Tyler Osborn",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 117.696,
-          "end": 132.648
+          "voice": "guest_zh_3",
+          "start": 107.43183333333333,
+          "end": 118.862
         },
         {
           "seg_id": "s12_p09",
           "chapter_idx": 12,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 133.056,
-          "end": 141.384
+          "voice": "host_zh_3",
+          "start": 119.062,
+          "end": 125.72216666666667
         },
         {
           "seg_id": "s12_p10",
           "chapter_idx": 12,
           "speaker": "Tyler Osborn",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 141.792,
-          "end": 162.0
+          "voice": "guest_zh_3",
+          "start": 126.08216666666667,
+          "end": 145.8375
         },
         {
           "seg_id": "s12_p11",
           "chapter_idx": 12,
           "speaker": "Tyler Osborn",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 162.288,
-          "end": 189.84
+          "voice": "guest_zh_3",
+          "start": 146.0875,
+          "end": 171.37283333333335
         },
         {
           "seg_id": "s12_p12",
           "chapter_idx": 12,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 190.248,
-          "end": 195.36
+          "voice": "host_zh_3",
+          "start": 171.57283333333334,
+          "end": 175.343
         },
         {
           "seg_id": "s12_p13",
           "chapter_idx": 12,
           "speaker": "Tyler Osborn",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 195.768,
-          "end": 219.888
+          "voice": "guest_zh_3",
+          "start": 175.703,
+          "end": 198.01833333333335
         },
         {
           "seg_id": "s12_p14",
           "chapter_idx": 12,
           "speaker": "Tyler Osborn",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 220.176,
-          "end": 238.728
+          "voice": "guest_zh_3",
+          "start": 198.26833333333335,
+          "end": 215.56366666666668
         },
         {
           "seg_id": "s12_p15",
           "chapter_idx": 12,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 239.136,
-          "end": 256.488
+          "voice": "host_zh_3",
+          "start": 215.92366666666666,
+          "end": 230.89383333333333
         },
         {
           "seg_id": "s12_p16",
           "chapter_idx": 12,
           "speaker": "Tyler Osborn",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 256.896,
-          "end": 275.424
+          "voice": "guest_zh_3",
+          "start": 231.25383333333335,
+          "end": 246.934
         },
         {
           "seg_id": "s12_p17",
           "chapter_idx": 12,
           "speaker": "Tyler Osborn",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 275.712,
-          "end": 302.232
+          "voice": "guest_zh_3",
+          "start": 247.184,
+          "end": 271.632
         }
       ],
-      "plan_sha256": "4b3aaa3934effda424f1885a9dc8136dd6c5e6611ee60e86c3c23c60f86ec79d"
+      "plan_sha256": "8a998d74cbaba83aa23cdb96c4ea112d7a84fcab81aac39f33b2186424b4abe2"
     },
     {
       "chapter_idx": 13,
       "title": "芯片产能的上限",
       "file": "ch_13.mp3",
-      "duration": 299.376,
-      "size_bytes": 1796256,
-      "sha256": "00ae4efa9a0a9d2161fa9717b5d3f72842f3c16a7a0280f5826b9dadd21dc6c8",
+      "duration": 258.408,
+      "size_bytes": 2067264,
+      "sha256": "26f077348522b711240ae390a5ab7e4b007f2747a76c03f60d36d38f9c2bc3c2",
       "segments": [
         {
           "seg_id": "s13_p01",
           "chapter_idx": 13,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 3.744
+          "end": 2.900166666666667
         },
         {
           "seg_id": "s13_p02",
           "chapter_idx": 13,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 4.152,
-          "end": 16.584
+          "voice": "host_zh_3",
+          "start": 3.3501666666666665,
+          "end": 14.040333333333333
         },
         {
           "seg_id": "s13_p03",
           "chapter_idx": 13,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 16.872,
-          "end": 28.824
+          "voice": "host_zh_3",
+          "start": 14.290333333333333,
+          "end": 24.3705
         },
         {
           "seg_id": "s13_p04",
           "chapter_idx": 13,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 29.112,
-          "end": 53.928
+          "voice": "host_zh_3",
+          "start": 24.6205,
+          "end": 46.365833333333335
         },
         {
           "seg_id": "s13_p05",
           "chapter_idx": 13,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 54.336,
-          "end": 73.776
+          "voice": "guest_zh_1",
+          "start": 46.725833333333334,
+          "end": 64.43116666666667
         },
         {
           "seg_id": "s13_p06",
           "chapter_idx": 13,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 74.064,
-          "end": 91.968
+          "voice": "guest_zh_1",
+          "start": 64.68116666666667,
+          "end": 80.8965
         },
         {
           "seg_id": "s13_p07",
           "chapter_idx": 13,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 92.376,
-          "end": 104.256
+          "voice": "host_zh_3",
+          "start": 81.2565,
+          "end": 91.12666666666667
         },
         {
           "seg_id": "s13_p08",
           "chapter_idx": 13,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 104.664,
-          "end": 125.832
+          "voice": "guest_zh_1",
+          "start": 91.48666666666666,
+          "end": 110.922
         },
         {
           "seg_id": "s13_p09",
           "chapter_idx": 13,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 126.24,
-          "end": 136.8
+          "voice": "host_zh_3",
+          "start": 111.282,
+          "end": 119.49216666666666
         },
         {
           "seg_id": "s13_p10",
           "chapter_idx": 13,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 137.208,
-          "end": 154.848
+          "voice": "guest_zh_1",
+          "start": 119.85216666666666,
+          "end": 134.22233333333332
         },
         {
           "seg_id": "s13_p11",
           "chapter_idx": 13,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 155.256,
-          "end": 161.544
+          "voice": "host_zh_3",
+          "start": 134.42233333333334,
+          "end": 139.5725
         },
         {
           "seg_id": "s13_p12",
           "chapter_idx": 13,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 161.952,
-          "end": 164.928
+          "voice": "guest_zh_1",
+          "start": 139.7725,
+          "end": 141.83266666666665
         },
         {
           "seg_id": "s13_p13",
           "chapter_idx": 13,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 165.336,
-          "end": 175.8
+          "voice": "host_zh_3",
+          "start": 142.19266666666667,
+          "end": 151.19283333333334
         },
         {
           "seg_id": "s13_p14",
           "chapter_idx": 13,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 176.208,
-          "end": 187.056
+          "voice": "guest_zh_1",
+          "start": 151.55283333333333,
+          "end": 160.453
         },
         {
           "seg_id": "s13_p15",
           "chapter_idx": 13,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 187.464,
-          "end": 211.488
+          "voice": "host_zh_3",
+          "start": 160.813,
+          "end": 183.56833333333333
         },
         {
           "seg_id": "s13_p16",
           "chapter_idx": 13,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 211.776,
-          "end": 241.944
+          "voice": "host_zh_3",
+          "start": 183.81833333333333,
+          "end": 209.61366666666666
         },
         {
           "seg_id": "s13_p17",
           "chapter_idx": 13,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 242.352,
-          "end": 267.696
+          "voice": "guest_zh_1",
+          "start": 209.97366666666667,
+          "end": 231.839
         },
         {
           "seg_id": "s13_p18",
           "chapter_idx": 13,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 267.984,
-          "end": 285.624
+          "voice": "guest_zh_1",
+          "start": 232.089,
+          "end": 247.68916666666667
         },
         {
           "seg_id": "s13_p19",
           "chapter_idx": 13,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 285.912,
-          "end": 299.376
+          "voice": "guest_zh_1",
+          "start": 247.93916666666667,
+          "end": 258.408
         }
       ],
-      "plan_sha256": "3799135c517593f0659044ec9fc3e54566c73b50691b2ccd031852ba358c6c58"
+      "plan_sha256": "9b6d680ae3ef944a23fdce9426ec6b5006d562fbc7fdd779fa43c4da70320e70"
     },
     {
       "chapter_idx": 14,
       "title": "追赶台积电",
       "file": "ch_14.mp3",
-      "duration": 396.216,
-      "size_bytes": 2377296,
-      "sha256": "6e5b1fe191de19a2cc5c3e65edc09926aafa627dac0526fcc60a06760ae19f3c",
+      "duration": 342.552,
+      "size_bytes": 2740416,
+      "sha256": "0a4e8f88ef42782847e7985c72c927f6765c6a3adedf0e7ee86fbab4e956e3ea",
       "segments": [
         {
           "seg_id": "s14_p01",
           "chapter_idx": 14,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 3.408
+          "end": 2.230166666666667
         },
         {
           "seg_id": "s14_p02",
           "chapter_idx": 14,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 3.816,
-          "end": 22.392
+          "voice": "host_zh_3",
+          "start": 2.6801666666666666,
+          "end": 18.640333333333334
         },
         {
           "seg_id": "s14_p03",
           "chapter_idx": 14,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 22.8,
-          "end": 49.32
+          "voice": "guest_zh_1",
+          "start": 19.000333333333334,
+          "end": 41.715666666666664
         },
         {
           "seg_id": "s14_p04",
           "chapter_idx": 14,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 49.608,
-          "end": 79.632
+          "voice": "guest_zh_1",
+          "start": 41.965666666666664,
+          "end": 67.291
         },
         {
           "seg_id": "s14_p05",
           "chapter_idx": 14,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 79.92,
-          "end": 100.488
+          "voice": "guest_zh_1",
+          "start": 67.541,
+          "end": 85.93633333333334
         },
         {
           "seg_id": "s14_p06",
           "chapter_idx": 14,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 100.896,
-          "end": 129.12
+          "voice": "host_zh_3",
+          "start": 86.29633333333334,
+          "end": 110.68166666666667
         },
         {
           "seg_id": "s14_p07",
           "chapter_idx": 14,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 129.408,
-          "end": 136.56
+          "voice": "host_zh_3",
+          "start": 110.93166666666667,
+          "end": 116.89183333333334
         },
         {
           "seg_id": "s14_p08",
           "chapter_idx": 14,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 136.968,
-          "end": 151.704
+          "voice": "guest_zh_1",
+          "start": 117.25183333333334,
+          "end": 129.082
         },
         {
           "seg_id": "s14_p09",
           "chapter_idx": 14,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 151.992,
-          "end": 193.824
+          "voice": "guest_zh_1",
+          "start": 129.332,
+          "end": 165.1625
         },
         {
           "seg_id": "s14_p10",
           "chapter_idx": 14,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 194.112,
-          "end": 209.304
+          "voice": "guest_zh_1",
+          "start": 165.4125,
+          "end": 178.38266666666667
         },
         {
           "seg_id": "s14_p11",
           "chapter_idx": 14,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 209.712,
-          "end": 219.36
+          "voice": "host_zh_3",
+          "start": 178.74266666666668,
+          "end": 187.93283333333332
         },
         {
           "seg_id": "s14_p12",
           "chapter_idx": 14,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 219.768,
-          "end": 243.672
+          "voice": "guest_zh_1",
+          "start": 188.29283333333333,
+          "end": 209.23816666666667
         },
         {
           "seg_id": "s14_p13",
           "chapter_idx": 14,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 243.96,
-          "end": 258.216
+          "voice": "guest_zh_1",
+          "start": 209.48816666666667,
+          "end": 222.86833333333334
         },
         {
           "seg_id": "s14_p14",
           "chapter_idx": 14,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 258.624,
-          "end": 283.152
+          "voice": "host_zh_3",
+          "start": 223.22833333333332,
+          "end": 244.58366666666666
         },
         {
           "seg_id": "s14_p15",
           "chapter_idx": 14,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 283.56,
-          "end": 299.784
+          "voice": "guest_zh_1",
+          "start": 244.94366666666667,
+          "end": 258.35383333333334
         },
         {
           "seg_id": "s14_p16",
           "chapter_idx": 14,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 300.192,
-          "end": 320.592
+          "voice": "host_zh_3",
+          "start": 258.71383333333335,
+          "end": 276.64916666666664
         },
         {
           "seg_id": "s14_p17",
           "chapter_idx": 14,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 321.0,
-          "end": 333.24
+          "voice": "guest_zh_1",
+          "start": 277.00916666666666,
+          "end": 286.7993333333333
         },
         {
           "seg_id": "s14_p18",
           "chapter_idx": 14,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 333.528,
-          "end": 347.184
+          "voice": "guest_zh_1",
+          "start": 287.0493333333333,
+          "end": 298.8795
         },
         {
           "seg_id": "s14_p19",
           "chapter_idx": 14,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 347.592,
-          "end": 368.784
+          "voice": "host_zh_3",
+          "start": 299.2395,
+          "end": 319.1048333333333
         },
         {
           "seg_id": "s14_p20",
           "chapter_idx": 14,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 369.192,
-          "end": 396.216
+          "voice": "guest_zh_1",
+          "start": 319.46483333333333,
+          "end": 342.552
         }
       ],
-      "plan_sha256": "76f59b61680f8c53a183d7bea0aee2d6c4b3766cd393d9da2990247f70efe533"
+      "plan_sha256": "6d7d3f508dcd037c2cbeb0a378371517d5c007b132b2771111b3ef3b345c2c8f"
     },
     {
       "chapter_idx": 15,
       "title": "Terafab 与晶圆厂的新思路",
       "file": "ch_15.mp3",
-      "duration": 385.656,
-      "size_bytes": 2313936,
-      "sha256": "02d03a36357b7359611535d4f0247cd9bd0d482da85651de3f2d053e17857c74",
+      "duration": 321.768,
+      "size_bytes": 2574144,
+      "sha256": "186cfcd6a49f0a1855a4ffb7e10aaa1e2dd29f355a0b892cd420bb4ea4a5ba1a",
       "segments": [
         {
           "seg_id": "s15_p01",
           "chapter_idx": 15,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 4.512
+          "end": 3.3401666666666667
         },
         {
           "seg_id": "s15_p02",
           "chapter_idx": 15,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 4.92,
-          "end": 12.96
+          "voice": "host_zh_3",
+          "start": 3.7901666666666665,
+          "end": 10.010333333333334
         },
         {
           "seg_id": "s15_p03",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 13.368,
-          "end": 17.064
+          "voice": "guest_zh_1",
+          "start": 10.210333333333333,
+          "end": 12.9905
         },
         {
           "seg_id": "s15_p04",
           "chapter_idx": 15,
           "speaker": "Elon Musk",
-          "voice": "zh-CN-YunjianNeural",
-          "start": 17.472,
-          "end": 24.36
+          "voice": "host_zh_1",
+          "start": 13.1905,
+          "end": 18.040666666666667
         },
         {
           "seg_id": "s15_p05",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 24.768,
-          "end": 38.76
+          "voice": "guest_zh_1",
+          "start": 18.400666666666666,
+          "end": 30.010833333333334
         },
         {
           "seg_id": "s15_p06",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 39.048,
-          "end": 52.896
+          "voice": "guest_zh_1",
+          "start": 30.260833333333334,
+          "end": 41.661
         },
         {
           "seg_id": "s15_p07",
           "chapter_idx": 15,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 53.304,
-          "end": 67.824
+          "voice": "host_zh_3",
+          "start": 42.021,
+          "end": 55.47116666666667
         },
         {
           "seg_id": "s15_p08",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 68.232,
-          "end": 77.568
+          "voice": "guest_zh_1",
+          "start": 55.83116666666667,
+          "end": 63.06133333333333
         },
         {
           "seg_id": "s15_p09",
           "chapter_idx": 15,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 77.976,
-          "end": 83.328
+          "voice": "host_zh_3",
+          "start": 63.26133333333333,
+          "end": 66.7415
         },
         {
           "seg_id": "s15_p10",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 83.736,
-          "end": 96.624
+          "voice": "guest_zh_1",
+          "start": 67.1015,
+          "end": 78.51166666666667
         },
         {
           "seg_id": "s15_p11",
           "chapter_idx": 15,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 97.032,
-          "end": 113.184
+          "voice": "host_zh_3",
+          "start": 78.87166666666667,
+          "end": 91.95183333333334
         },
         {
           "seg_id": "s15_p12",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 113.592,
-          "end": 140.16
+          "voice": "guest_zh_1",
+          "start": 92.31183333333334,
+          "end": 116.27716666666667
         },
         {
           "seg_id": "s15_p13",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 140.448,
-          "end": 151.656
+          "voice": "guest_zh_1",
+          "start": 116.52716666666667,
+          "end": 125.74733333333333
         },
         {
           "seg_id": "s15_p14",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 151.944,
-          "end": 174.984
+          "voice": "guest_zh_1",
+          "start": 125.99733333333333,
+          "end": 145.87266666666667
         },
         {
           "seg_id": "s15_p15",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 175.272,
-          "end": 201.072
+          "voice": "guest_zh_1",
+          "start": 146.12266666666667,
+          "end": 168.798
         },
         {
           "seg_id": "s15_p16",
           "chapter_idx": 15,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 201.48,
-          "end": 215.16
+          "voice": "host_zh_3",
+          "start": 169.158,
+          "end": 181.03816666666665
         },
         {
           "seg_id": "s15_p17",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 215.568,
-          "end": 238.032
+          "voice": "guest_zh_1",
+          "start": 181.39816666666667,
+          "end": 199.7135
         },
         {
           "seg_id": "s15_p18",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 238.32,
-          "end": 247.824
+          "voice": "guest_zh_1",
+          "start": 199.9635,
+          "end": 207.39366666666666
         },
         {
           "seg_id": "s15_p19",
           "chapter_idx": 15,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 248.232,
-          "end": 255.888
+          "voice": "host_zh_3",
+          "start": 207.59366666666668,
+          "end": 213.59383333333332
         },
         {
           "seg_id": "s15_p20",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 256.296,
-          "end": 275.016
+          "voice": "guest_zh_1",
+          "start": 213.95383333333334,
+          "end": 228.754
         },
         {
           "seg_id": "s15_p21",
           "chapter_idx": 15,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 275.424,
-          "end": 280.416
+          "voice": "host_zh_3",
+          "start": 228.954,
+          "end": 232.63416666666666
         },
         {
           "seg_id": "s15_p22",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 280.824,
-          "end": 292.104
+          "voice": "guest_zh_1",
+          "start": 232.99416666666667,
+          "end": 242.26433333333333
         },
         {
           "seg_id": "s15_p23",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 292.392,
-          "end": 317.688
+          "voice": "guest_zh_1",
+          "start": 242.51433333333333,
+          "end": 263.5396666666667
         },
         {
           "seg_id": "s15_p24",
           "chapter_idx": 15,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 318.096,
-          "end": 327.936
+          "voice": "host_zh_3",
+          "start": 263.8996666666667,
+          "end": 271.9798333333333
         },
         {
           "seg_id": "s15_p25",
           "chapter_idx": 15,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 328.224,
-          "end": 359.472
+          "voice": "host_zh_3",
+          "start": 272.2298333333333,
+          "end": 301.2703333333333
         },
         {
           "seg_id": "s15_p26",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 359.88,
-          "end": 363.6
+          "voice": "guest_zh_1",
+          "start": 301.4703333333333,
+          "end": 304.2605
         },
         {
           "seg_id": "s15_p27",
           "chapter_idx": 15,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 364.008,
-          "end": 373.416
+          "voice": "host_zh_3",
+          "start": 304.6205,
+          "end": 312.61066666666665
         },
         {
           "seg_id": "s15_p28",
           "chapter_idx": 15,
           "speaker": "Pushkar Ranade",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 373.824,
-          "end": 385.656
+          "voice": "guest_zh_1",
+          "start": 312.97066666666666,
+          "end": 321.768
         }
       ],
-      "plan_sha256": "4a5128307c33f349a9a2322adedd0910426f6ba628efc4418871a8b287e45be1"
+      "plan_sha256": "be35302f1e62792821047e80b5d40bf1a853d929456c8156965a57ab9cf9fc0e"
     }
   ]
 }

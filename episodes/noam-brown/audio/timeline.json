@@ -1,1760 +1,1848 @@
 {
   "version": 1,
-  "manuscript_sha256": "f4e13d8ec72ae6a48aa4b9084d58e69698e36dc6347774d74b1a7874ba5306ef",
+  "manuscript_sha256": "66440234b11641600905342326c8ad0af194d614b9f85d185b11bb973e6b3f14",
   "title": "Noam Brown 谈智能体集群、对齐与递归式自我改进",
   "subtitle": "“我们绝不想再一次低估 AI。”——Noam Brown",
   "date": "2026-09-17",
   "source": "Dwarkesh Podcast",
   "chapter_count": 8,
   "voices": {
-    "导读": "zh-CN-XiaoxiaoNeural",
-    "Dwarkesh Patel": "zh-CN-YunxiNeural",
-    "Noam Brown": "zh-CN-YunyangNeural"
+    "导读": "host_zh_3",
+    "Dwarkesh Patel": "host_zh_3",
+    "Noam Brown": "guest_zh_1"
   },
   "chapters": [
     {
       "chapter_idx": 0,
-      "title": "3 分钟核心导读",
+      "title": "核心导读",
       "file": "ch_00.mp3",
-      "duration": 246.528,
-      "size_bytes": 1479168,
-      "sha256": "96ec786a760df1d2b3a4ebde2e771dfddf6eada8265cc20b61404b47233e8552",
+      "duration": 410.976,
+      "size_bytes": 3287808,
+      "sha256": "39163fb98871bf5bfde9a247f5dc8e61ae157a14538a803ad76fc65d2c54585f",
       "segments": [
         {
           "seg_id": "s00_p01",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 4.848
+          "end": 4.210166666666667
         },
         {
           "seg_id": "s00_p02",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 5.136,
-          "end": 9.192
+          "voice": "host_zh_3",
+          "start": 4.660166666666667,
+          "end": 7.820333333333333
         },
         {
           "seg_id": "s00_p03",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 9.48,
-          "end": 11.808
+          "voice": "host_zh_3",
+          "start": 8.070333333333334,
+          "end": 8.8905
         },
         {
           "seg_id": "s00_p04",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 12.096,
-          "end": 38.376
+          "voice": "host_zh_3",
+          "start": 9.3405,
+          "end": 31.651
         },
         {
           "seg_id": "s00_p05",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 38.664,
-          "end": 80.16
+          "voice": "host_zh_3",
+          "start": 31.901,
+          "end": 49.086333333333336
         },
         {
           "seg_id": "s00_p06",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 80.448,
-          "end": 126.504
+          "voice": "host_zh_3",
+          "start": 49.336333333333336,
+          "end": 73.94166666666666
         },
         {
           "seg_id": "s00_p07",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 126.792,
-          "end": 173.736
+          "voice": "host_zh_3",
+          "start": 74.19166666666666,
+          "end": 77.07183333333333
         },
         {
           "seg_id": "s00_p08",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 174.024,
-          "end": 175.896
+          "voice": "host_zh_3",
+          "start": 77.52183333333333,
+          "end": 112.11233333333334
         },
         {
           "seg_id": "s00_p09",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 176.184,
-          "end": 205.824
+          "voice": "host_zh_3",
+          "start": 112.36233333333334,
+          "end": 137.43766666666667
         },
         {
           "seg_id": "s00_p10",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 206.112,
-          "end": 209.352
+          "voice": "host_zh_3",
+          "start": 137.68766666666667,
+          "end": 140.46783333333335
         },
         {
           "seg_id": "s00_p11",
           "chapter_idx": 0,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
-          "start": 209.64,
-          "end": 246.528
+          "voice": "host_zh_3",
+          "start": 140.91783333333333,
+          "end": 165.90316666666666
+        },
+        {
+          "seg_id": "s00_p12",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 166.15316666666666,
+          "end": 200.75366666666667
+        },
+        {
+          "seg_id": "s00_p13",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 201.00366666666667,
+          "end": 203.41383333333334
+        },
+        {
+          "seg_id": "s00_p14",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 203.86383333333333,
+          "end": 241.09433333333334
+        },
+        {
+          "seg_id": "s00_p15",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 241.34433333333334,
+          "end": 267.7896666666667
+        },
+        {
+          "seg_id": "s00_p16",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 268.0396666666667,
+          "end": 268.89983333333333
+        },
+        {
+          "seg_id": "s00_p17",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 269.3498333333333,
+          "end": 307.19033333333334
+        },
+        {
+          "seg_id": "s00_p18",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 307.44033333333334,
+          "end": 331.34566666666666
+        },
+        {
+          "seg_id": "s00_p19",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 331.59566666666666,
+          "end": 333.7658333333333
+        },
+        {
+          "seg_id": "s00_p20",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 334.2158333333333,
+          "end": 359.6111666666667
+        },
+        {
+          "seg_id": "s00_p21",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 359.8611666666667,
+          "end": 379.7165
+        },
+        {
+          "seg_id": "s00_p22",
+          "chapter_idx": 0,
+          "speaker": "导读",
+          "voice": "host_zh_3",
+          "start": 379.9665,
+          "end": 410.976
         }
       ],
-      "plan_sha256": "c046bad04ebc737d336066b73de077fd479fab1512789ba959ee365a6362cf9f"
+      "plan_sha256": "c8ae15272b182d4be629ceae4ad6ad4b996b17ef8e31137d2ebbca0e0354d990"
     },
     {
       "chapter_idx": 1,
       "title": "多智能体与纳维–斯托克斯问题",
       "file": "ch_01.mp3",
-      "duration": 901.056,
-      "size_bytes": 5406336,
-      "sha256": "a2d84956eb101a19d451aa94c84439a54a8a344a042fcce0fc0bd729c0439c36",
+      "duration": 779.088,
+      "size_bytes": 6232704,
+      "sha256": "d50633876a3813a2a5ba4bf0da525edc36040b811e8ee5600aa32f844762bf88",
       "segments": [
         {
           "seg_id": "s01_p01",
           "chapter_idx": 1,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 4.944
+          "end": 3.420166666666667
         },
         {
           "seg_id": "s01_p02",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 5.352,
-          "end": 30.816
+          "voice": "host_zh_3",
+          "start": 3.8701666666666665,
+          "end": 26.7155
         },
         {
           "seg_id": "s01_p03",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 31.104,
-          "end": 49.176
+          "voice": "host_zh_3",
+          "start": 26.9655,
+          "end": 42.535666666666664
         },
         {
           "seg_id": "s01_p04",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 49.464,
-          "end": 61.728
+          "voice": "host_zh_3",
+          "start": 42.785666666666664,
+          "end": 52.19583333333333
         },
         {
           "seg_id": "s01_p05",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 62.136,
-          "end": 87.984
+          "voice": "guest_zh_1",
+          "start": 52.55583333333333,
+          "end": 75.46116666666667
         },
         {
           "seg_id": "s01_p06",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 88.272,
-          "end": 99.984
+          "voice": "guest_zh_1",
+          "start": 75.71116666666667,
+          "end": 85.64133333333334
         },
         {
           "seg_id": "s01_p07",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 100.272,
-          "end": 125.352
+          "voice": "guest_zh_1",
+          "start": 85.89133333333334,
+          "end": 107.85666666666667
         },
         {
           "seg_id": "s01_p08",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 125.64,
-          "end": 143.784
+          "voice": "guest_zh_1",
+          "start": 108.10666666666667,
+          "end": 123.86683333333333
         },
         {
           "seg_id": "s01_p09",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 144.192,
-          "end": 155.88
+          "voice": "host_zh_3",
+          "start": 124.22683333333333,
+          "end": 134.277
         },
         {
           "seg_id": "s01_p10",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 156.168,
-          "end": 185.4
+          "voice": "host_zh_3",
+          "start": 134.527,
+          "end": 163.1075
         },
         {
           "seg_id": "s01_p11",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 185.688,
-          "end": 210.744
+          "voice": "host_zh_3",
+          "start": 163.3575,
+          "end": 184.47283333333334
         },
         {
           "seg_id": "s01_p12",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 211.152,
-          "end": 245.472
+          "voice": "guest_zh_1",
+          "start": 184.83283333333333,
+          "end": 215.07333333333332
         },
         {
           "seg_id": "s01_p13",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 245.76,
-          "end": 272.472
+          "voice": "guest_zh_1",
+          "start": 215.32333333333332,
+          "end": 238.38866666666667
         },
         {
           "seg_id": "s01_p14",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 272.88,
-          "end": 279.888
+          "voice": "host_zh_3",
+          "start": 238.58866666666665,
+          "end": 244.27883333333332
         },
         {
           "seg_id": "s01_p15",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 280.296,
-          "end": 306.696
+          "voice": "guest_zh_1",
+          "start": 244.63883333333334,
+          "end": 267.46416666666664
         },
         {
           "seg_id": "s01_p16",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 306.984,
-          "end": 320.088
+          "voice": "guest_zh_1",
+          "start": 267.71416666666664,
+          "end": 277.84433333333334
         },
         {
           "seg_id": "s01_p17",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 320.496,
-          "end": 322.968
+          "voice": "host_zh_3",
+          "start": 278.0443333333333,
+          "end": 279.4945
         },
         {
           "seg_id": "s01_p18",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 323.376,
-          "end": 339.024
+          "voice": "guest_zh_1",
+          "start": 279.8545,
+          "end": 292.19466666666665
         },
         {
           "seg_id": "s01_p19",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 339.312,
-          "end": 364.056
+          "voice": "guest_zh_1",
+          "start": 292.44466666666665,
+          "end": 314.05
         },
         {
           "seg_id": "s01_p20",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 364.344,
-          "end": 383.88
+          "voice": "guest_zh_1",
+          "start": 314.3,
+          "end": 330.50533333333334
         },
         {
           "seg_id": "s01_p21",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 384.168,
-          "end": 400.944
+          "voice": "guest_zh_1",
+          "start": 330.75533333333334,
+          "end": 344.8855
         },
         {
           "seg_id": "s01_p22",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 401.352,
-          "end": 435.048
+          "voice": "host_zh_3",
+          "start": 345.2455,
+          "end": 376.356
         },
         {
           "seg_id": "s01_p23",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 435.456,
-          "end": 449.976
+          "voice": "guest_zh_1",
+          "start": 376.716,
+          "end": 388.97616666666664
         },
         {
           "seg_id": "s01_p24",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 450.264,
-          "end": 477.768
+          "voice": "guest_zh_1",
+          "start": 389.22616666666664,
+          "end": 411.7015
         },
         {
           "seg_id": "s01_p25",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 478.056,
-          "end": 501.072
+          "voice": "guest_zh_1",
+          "start": 411.9515,
+          "end": 431.91683333333333
         },
         {
           "seg_id": "s01_p26",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 501.36,
-          "end": 520.728
+          "voice": "guest_zh_1",
+          "start": 432.16683333333333,
+          "end": 448.92216666666667
         },
         {
           "seg_id": "s01_p27",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 521.136,
-          "end": 530.4
+          "voice": "host_zh_3",
+          "start": 449.12216666666666,
+          "end": 456.69233333333335
         },
         {
           "seg_id": "s01_p28",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 530.808,
-          "end": 553.848
+          "voice": "guest_zh_1",
+          "start": 457.0523333333333,
+          "end": 477.12766666666664
         },
         {
           "seg_id": "s01_p29",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 554.256,
-          "end": 565.248
+          "voice": "host_zh_3",
+          "start": 477.48766666666666,
+          "end": 487.44783333333334
         },
         {
           "seg_id": "s01_p30",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 565.656,
-          "end": 591.168
+          "voice": "guest_zh_1",
+          "start": 487.80783333333335,
+          "end": 509.9531666666667
         },
         {
           "seg_id": "s01_p31",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 591.456,
-          "end": 611.88
+          "voice": "guest_zh_1",
+          "start": 510.2031666666667,
+          "end": 526.6685
         },
         {
           "seg_id": "s01_p32",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 612.168,
-          "end": 634.296
+          "voice": "guest_zh_1",
+          "start": 526.9185,
+          "end": 546.3438333333334
         },
         {
           "seg_id": "s01_p33",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 634.584,
-          "end": 679.008
+          "voice": "guest_zh_1",
+          "start": 546.5938333333334,
+          "end": 586.0443333333334
         },
         {
           "seg_id": "s01_p34",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 679.296,
-          "end": 693.288
+          "voice": "guest_zh_1",
+          "start": 586.2943333333334,
+          "end": 598.6745
         },
         {
           "seg_id": "s01_p35",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 693.576,
-          "end": 719.208
+          "voice": "guest_zh_1",
+          "start": 598.9245,
+          "end": 622.1698333333334
         },
         {
           "seg_id": "s01_p36",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 719.496,
-          "end": 732.48
+          "voice": "guest_zh_1",
+          "start": 622.4198333333334,
+          "end": 634.34
         },
         {
           "seg_id": "s01_p37",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 732.768,
-          "end": 754.464
+          "voice": "guest_zh_1",
+          "start": 634.59,
+          "end": 653.6053333333333
         },
         {
           "seg_id": "s01_p38",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 754.872,
-          "end": 776.352
+          "voice": "host_zh_3",
+          "start": 653.9653333333333,
+          "end": 673.6506666666667
         },
         {
           "seg_id": "s01_p39",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 776.64,
-          "end": 793.368
+          "voice": "host_zh_3",
+          "start": 673.9006666666667,
+          "end": 688.6108333333333
         },
         {
           "seg_id": "s01_p40",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 793.776,
-          "end": 827.712
+          "voice": "guest_zh_1",
+          "start": 688.9708333333333,
+          "end": 716.9561666666667
         },
         {
           "seg_id": "s01_p41",
           "chapter_idx": 1,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 828.12,
-          "end": 850.728
+          "voice": "host_zh_3",
+          "start": 717.3161666666666,
+          "end": 736.5215
         },
         {
           "seg_id": "s01_p42",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 851.136,
-          "end": 874.512
+          "voice": "guest_zh_1",
+          "start": 736.8815,
+          "end": 756.5468333333333
         },
         {
           "seg_id": "s01_p43",
           "chapter_idx": 1,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 874.8,
-          "end": 901.056
+          "voice": "guest_zh_1",
+          "start": 756.7968333333333,
+          "end": 779.088
         }
       ],
-      "plan_sha256": "1077d4dd713842d2cd3599ec705f9e87a9780c14e09786bc20dee60562cac333"
+      "plan_sha256": "24747723ed497d65f5bfcbe7c70e2539d32b2452ebd30377d7593be0fdb94622"
     },
     {
       "chapter_idx": 2,
       "title": "AI 公司会怎样运作？",
       "file": "ch_02.mp3",
-      "duration": 327.816,
-      "size_bytes": 1966896,
-      "sha256": "081f79ba0fe38e349aaf5913ad6942fe9d98dbe7a83cd67537174433285d8c82",
+      "duration": 284.64,
+      "size_bytes": 2277120,
+      "sha256": "97cb8cfea8c72177da699abbd794e58e785b66d79f151b48c804aafbcd1525d9",
       "segments": [
         {
           "seg_id": "s02_p01",
           "chapter_idx": 2,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 3.984
+          "end": 2.5601666666666665
         },
         {
           "seg_id": "s02_p02",
           "chapter_idx": 2,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 4.392,
-          "end": 39.504
+          "voice": "host_zh_3",
+          "start": 3.0101666666666667,
+          "end": 35.53066666666667
         },
         {
           "seg_id": "s02_p03",
           "chapter_idx": 2,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 39.792,
-          "end": 67.104
+          "voice": "host_zh_3",
+          "start": 35.78066666666667,
+          "end": 58.146
         },
         {
           "seg_id": "s02_p04",
           "chapter_idx": 2,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 67.512,
-          "end": 108.0
+          "voice": "guest_zh_1",
+          "start": 58.506,
+          "end": 93.4665
         },
         {
           "seg_id": "s02_p05",
           "chapter_idx": 2,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 108.288,
-          "end": 124.944
+          "voice": "guest_zh_1",
+          "start": 93.7165,
+          "end": 107.66666666666667
         },
         {
           "seg_id": "s02_p06",
           "chapter_idx": 2,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 125.232,
-          "end": 159.216
+          "voice": "guest_zh_1",
+          "start": 107.91666666666667,
+          "end": 138.39716666666666
         },
         {
           "seg_id": "s02_p07",
           "chapter_idx": 2,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 159.504,
-          "end": 196.224
+          "voice": "guest_zh_1",
+          "start": 138.64716666666666,
+          "end": 171.68766666666667
         },
         {
           "seg_id": "s02_p08",
           "chapter_idx": 2,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 196.632,
-          "end": 217.32
+          "voice": "host_zh_3",
+          "start": 172.04766666666666,
+          "end": 190.103
         },
         {
           "seg_id": "s02_p09",
           "chapter_idx": 2,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 217.728,
-          "end": 246.216
+          "voice": "guest_zh_1",
+          "start": 190.463,
+          "end": 213.23833333333334
         },
         {
           "seg_id": "s02_p10",
           "chapter_idx": 2,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 246.504,
-          "end": 286.992
+          "voice": "guest_zh_1",
+          "start": 213.48833333333334,
+          "end": 249.70883333333333
         },
         {
           "seg_id": "s02_p11",
           "chapter_idx": 2,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 287.4,
-          "end": 293.76
+          "voice": "host_zh_3",
+          "start": 249.90883333333332,
+          "end": 254.629
         },
         {
           "seg_id": "s02_p12",
           "chapter_idx": 2,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 294.168,
-          "end": 327.816
+          "voice": "guest_zh_1",
+          "start": 254.989,
+          "end": 284.64
         }
       ],
-      "plan_sha256": "091ae9f62f52afe4b4c5775bebdbe0bb17db04b7e74ae90a4161502a77d1387f"
+      "plan_sha256": "35cec18a7be331e861dfd62c61e632ef569ec8bb19bb42a04abefe2db179b513"
     },
     {
       "chapter_idx": 3,
       "title": "从数学进展看递归式自我改进",
       "file": "ch_03.mp3",
-      "duration": 1093.008,
-      "size_bytes": 6558048,
-      "sha256": "c47fcac9f9a07d75cfac879260b5ffa30fb1af99118656982e33ee67b92746cf",
+      "duration": 961.008,
+      "size_bytes": 7688064,
+      "sha256": "bad9094048626dcb33d2d9c5530f5a71925f4fa20eb8f1150bbcab183e96a363",
       "segments": [
         {
           "seg_id": "s03_p01",
           "chapter_idx": 3,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 4.848
+          "end": 4.020166666666666
         },
         {
           "seg_id": "s03_p02",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 5.256,
-          "end": 62.52
+          "voice": "host_zh_3",
+          "start": 4.470166666666667,
+          "end": 56.391
         },
         {
           "seg_id": "s03_p03",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 62.808,
-          "end": 100.44
+          "voice": "host_zh_3",
+          "start": 56.641,
+          "end": 92.7615
         },
         {
           "seg_id": "s03_p04",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 100.728,
-          "end": 127.728
+          "voice": "host_zh_3",
+          "start": 93.0115,
+          "end": 115.22683333333333
         },
         {
           "seg_id": "s03_p05",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 128.016,
-          "end": 145.8
+          "voice": "host_zh_3",
+          "start": 115.47683333333333,
+          "end": 131.237
         },
         {
           "seg_id": "s03_p06",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 146.088,
-          "end": 165.672
+          "voice": "host_zh_3",
+          "start": 131.487,
+          "end": 149.13233333333332
         },
         {
           "seg_id": "s03_p07",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 166.08,
-          "end": 198.936
+          "voice": "guest_zh_1",
+          "start": 149.49233333333333,
+          "end": 178.30283333333333
         },
         {
           "seg_id": "s03_p08",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 199.224,
-          "end": 233.184
+          "voice": "guest_zh_1",
+          "start": 178.55283333333333,
+          "end": 208.39333333333335
         },
         {
           "seg_id": "s03_p09",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 233.472,
-          "end": 267.552
+          "voice": "guest_zh_1",
+          "start": 208.64333333333335,
+          "end": 239.31383333333332
         },
         {
           "seg_id": "s03_p10",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 267.84,
-          "end": 299.04
+          "voice": "guest_zh_1",
+          "start": 239.56383333333332,
+          "end": 266.2991666666667
         },
         {
           "seg_id": "s03_p11",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 299.328,
-          "end": 315.312
+          "voice": "guest_zh_1",
+          "start": 266.5491666666667,
+          "end": 279.38933333333335
         },
         {
           "seg_id": "s03_p12",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 315.72,
-          "end": 319.632
+          "voice": "host_zh_3",
+          "start": 279.58933333333334,
+          "end": 281.7395
         },
         {
           "seg_id": "s03_p13",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 320.04,
-          "end": 344.4
+          "voice": "guest_zh_1",
+          "start": 282.0995,
+          "end": 302.5948333333333
         },
         {
           "seg_id": "s03_p14",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 344.808,
-          "end": 363.696
+          "voice": "host_zh_3",
+          "start": 302.95483333333334,
+          "end": 320.38016666666664
         },
         {
           "seg_id": "s03_p15",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 363.984,
-          "end": 400.56
+          "voice": "host_zh_3",
+          "start": 320.63016666666664,
+          "end": 354.1306666666667
         },
         {
           "seg_id": "s03_p16",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 400.848,
-          "end": 432.336
+          "voice": "host_zh_3",
+          "start": 354.3806666666667,
+          "end": 382.6811666666667
         },
         {
           "seg_id": "s03_p17",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 432.744,
-          "end": 466.848
+          "voice": "guest_zh_1",
+          "start": 383.04116666666664,
+          "end": 413.8165
         },
         {
           "seg_id": "s03_p18",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 467.136,
-          "end": 485.16
+          "voice": "guest_zh_1",
+          "start": 414.0665,
+          "end": 429.14666666666665
         },
         {
           "seg_id": "s03_p19",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 485.448,
-          "end": 509.568
+          "voice": "guest_zh_1",
+          "start": 429.39666666666665,
+          "end": 451.37716666666665
         },
         {
           "seg_id": "s03_p20",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 509.976,
-          "end": 511.848
+          "voice": "host_zh_3",
+          "start": 451.57716666666664,
+          "end": 452.32733333333334
         },
         {
           "seg_id": "s03_p21",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 512.256,
-          "end": 515.904
+          "voice": "guest_zh_1",
+          "start": 452.52733333333333,
+          "end": 455.5775
         },
         {
           "seg_id": "s03_p22",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 516.312,
-          "end": 518.76
+          "voice": "host_zh_3",
+          "start": 455.7775,
+          "end": 457.18766666666664
         },
         {
           "seg_id": "s03_p23",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 519.168,
-          "end": 550.272
+          "voice": "guest_zh_1",
+          "start": 457.54766666666666,
+          "end": 484.243
         },
         {
           "seg_id": "s03_p24",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 550.56,
-          "end": 582.576
+          "voice": "guest_zh_1",
+          "start": 484.493,
+          "end": 511.6383333333333
         },
         {
           "seg_id": "s03_p25",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 582.984,
-          "end": 598.872
+          "voice": "host_zh_3",
+          "start": 511.99833333333333,
+          "end": 524.6885
         },
         {
           "seg_id": "s03_p26",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 599.28,
-          "end": 623.424
+          "voice": "guest_zh_1",
+          "start": 525.0485,
+          "end": 546.4438333333334
         },
         {
           "seg_id": "s03_p27",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 623.832,
-          "end": 652.368
+          "voice": "host_zh_3",
+          "start": 546.8038333333334,
+          "end": 572.7543333333333
         },
         {
           "seg_id": "s03_p28",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 652.656,
-          "end": 686.136
+          "voice": "host_zh_3",
+          "start": 573.0043333333333,
+          "end": 603.7248333333333
         },
         {
           "seg_id": "s03_p29",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 686.424,
-          "end": 716.016
+          "voice": "host_zh_3",
+          "start": 603.9748333333333,
+          "end": 631.4053333333334
         },
         {
           "seg_id": "s03_p30",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 716.304,
-          "end": 748.344
+          "voice": "host_zh_3",
+          "start": 631.6553333333334,
+          "end": 662.0658333333333
         },
         {
           "seg_id": "s03_p31",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 748.632,
-          "end": 779.4
+          "voice": "host_zh_3",
+          "start": 662.3158333333333,
+          "end": 691.3011666666666
         },
         {
           "seg_id": "s03_p32",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 779.688,
-          "end": 802.056
+          "voice": "host_zh_3",
+          "start": 691.5511666666666,
+          "end": 711.5165
         },
         {
           "seg_id": "s03_p33",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 802.464,
-          "end": 829.272
+          "voice": "guest_zh_1",
+          "start": 711.8765,
+          "end": 734.2218333333333
         },
         {
           "seg_id": "s03_p34",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 829.56,
-          "end": 860.928
+          "voice": "guest_zh_1",
+          "start": 734.4718333333333,
+          "end": 762.2471666666667
         },
         {
           "seg_id": "s03_p35",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 861.216,
-          "end": 884.328
+          "voice": "guest_zh_1",
+          "start": 762.4971666666667,
+          "end": 783.1025
         },
         {
           "seg_id": "s03_p36",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 884.616,
-          "end": 894.576
+          "voice": "guest_zh_1",
+          "start": 783.3525,
+          "end": 791.1826666666667
         },
         {
           "seg_id": "s03_p37",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 894.984,
-          "end": 909.36
+          "voice": "host_zh_3",
+          "start": 791.5426666666667,
+          "end": 802.2228333333334
         },
         {
           "seg_id": "s03_p38",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 909.768,
-          "end": 937.824
+          "voice": "guest_zh_1",
+          "start": 802.5828333333334,
+          "end": 826.2481666666666
         },
         {
           "seg_id": "s03_p39",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 938.112,
-          "end": 959.28
+          "voice": "guest_zh_1",
+          "start": 826.4981666666666,
+          "end": 845.9735
         },
         {
           "seg_id": "s03_p40",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 959.568,
-          "end": 997.32
+          "voice": "guest_zh_1",
+          "start": 846.2235,
+          "end": 880.324
         },
         {
           "seg_id": "s03_p41",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 997.608,
-          "end": 1018.368
+          "voice": "guest_zh_1",
+          "start": 880.574,
+          "end": 898.5893333333333
         },
         {
           "seg_id": "s03_p42",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 1018.656,
-          "end": 1069.896
+          "voice": "guest_zh_1",
+          "start": 898.8393333333333,
+          "end": 942.755
         },
         {
           "seg_id": "s03_p43",
           "chapter_idx": 3,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 1070.304,
-          "end": 1077.84
+          "voice": "host_zh_3",
+          "start": 942.955,
+          "end": 949.0451666666667
         },
         {
           "seg_id": "s03_p44",
           "chapter_idx": 3,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 1078.248,
-          "end": 1093.008
+          "voice": "guest_zh_1",
+          "start": 949.4051666666667,
+          "end": 961.008
         }
       ],
-      "plan_sha256": "a8d59a325cda38989c4adb89600f76900d1170b8f35b87745fabc13b5d473c31"
+      "plan_sha256": "e2e8053e48f5a8789630c4a49e5fc3108e020210f19d81ea050e341bc4ad7f54"
     },
     {
       "chapter_idx": 4,
       "title": "Hugging Face 事件与对齐",
       "file": "ch_04.mp3",
-      "duration": 1058.496,
-      "size_bytes": 6350976,
-      "sha256": "ebe3a6b987c616b8b6dc3ea5a453e87d630509f2f9294d4c80abf553317e5051",
+      "duration": 936.048,
+      "size_bytes": 7488384,
+      "sha256": "ec6c5a5fecb146b8a154dfc8b4855592ada9ca992127c8d7e6b40b14627c2775",
       "segments": [
         {
           "seg_id": "s04_p01",
           "chapter_idx": 4,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 3.936
+          "end": 3.3201666666666667
         },
         {
           "seg_id": "s04_p02",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 4.344,
-          "end": 36.576
+          "voice": "host_zh_3",
+          "start": 3.770166666666667,
+          "end": 34.330666666666666
         },
         {
           "seg_id": "s04_p03",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 36.864,
-          "end": 76.44
+          "voice": "host_zh_3",
+          "start": 34.580666666666666,
+          "end": 73.03633333333333
         },
         {
           "seg_id": "s04_p04",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 76.728,
-          "end": 83.16
+          "voice": "host_zh_3",
+          "start": 73.28633333333333,
+          "end": 78.1065
         },
         {
           "seg_id": "s04_p05",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 83.568,
-          "end": 115.392
+          "voice": "guest_zh_1",
+          "start": 78.4665,
+          "end": 105.837
         },
         {
           "seg_id": "s04_p06",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 115.68,
-          "end": 148.056
+          "voice": "guest_zh_1",
+          "start": 106.087,
+          "end": 134.8275
         },
         {
           "seg_id": "s04_p07",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 148.344,
-          "end": 177.36
+          "voice": "guest_zh_1",
+          "start": 135.0775,
+          "end": 161.148
         },
         {
           "seg_id": "s04_p08",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 177.648,
-          "end": 191.688
+          "voice": "guest_zh_1",
+          "start": 161.398,
+          "end": 173.21816666666666
         },
         {
           "seg_id": "s04_p09",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 191.976,
-          "end": 205.32
+          "voice": "guest_zh_1",
+          "start": 173.46816666666666,
+          "end": 183.92833333333334
         },
         {
           "seg_id": "s04_p10",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 205.608,
-          "end": 238.992
+          "voice": "guest_zh_1",
+          "start": 184.17833333333334,
+          "end": 211.89366666666666
         },
         {
           "seg_id": "s04_p11",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 239.4,
-          "end": 267.912
+          "voice": "host_zh_3",
+          "start": 212.25366666666667,
+          "end": 238.11416666666668
         },
         {
           "seg_id": "s04_p12",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 268.2,
-          "end": 280.152
+          "voice": "host_zh_3",
+          "start": 238.36416666666668,
+          "end": 248.74433333333334
         },
         {
           "seg_id": "s04_p13",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 280.44,
-          "end": 309.072
+          "voice": "host_zh_3",
+          "start": 248.99433333333334,
+          "end": 273.62966666666665
         },
         {
           "seg_id": "s04_p14",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 309.36,
-          "end": 327.528
+          "voice": "host_zh_3",
+          "start": 273.87966666666665,
+          "end": 289.815
         },
         {
           "seg_id": "s04_p15",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 327.816,
-          "end": 356.832
+          "voice": "host_zh_3",
+          "start": 290.065,
+          "end": 318.9255
         },
         {
           "seg_id": "s04_p16",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 357.24,
-          "end": 382.176
+          "voice": "guest_zh_1",
+          "start": 319.2855,
+          "end": 340.7608333333333
         },
         {
           "seg_id": "s04_p17",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 382.464,
-          "end": 404.448
+          "voice": "guest_zh_1",
+          "start": 341.0108333333333,
+          "end": 360.3161666666667
         },
         {
           "seg_id": "s04_p18",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 404.736,
-          "end": 426.912
+          "voice": "guest_zh_1",
+          "start": 360.5661666666667,
+          "end": 379.8415
         },
         {
           "seg_id": "s04_p19",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 427.2,
-          "end": 450.768
+          "voice": "guest_zh_1",
+          "start": 380.0915,
+          "end": 401.09683333333334
         },
         {
           "seg_id": "s04_p20",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 451.056,
-          "end": 473.208
+          "voice": "guest_zh_1",
+          "start": 401.34683333333334,
+          "end": 420.20216666666664
         },
         {
           "seg_id": "s04_p21",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 473.496,
-          "end": 501.096
+          "voice": "guest_zh_1",
+          "start": 420.45216666666664,
+          "end": 444.6775
         },
         {
           "seg_id": "s04_p22",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 501.384,
-          "end": 530.16
+          "voice": "guest_zh_1",
+          "start": 444.9275,
+          "end": 470.63283333333334
         },
         {
           "seg_id": "s04_p23",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 530.568,
-          "end": 551.16
+          "voice": "host_zh_3",
+          "start": 470.99283333333335,
+          "end": 489.02816666666666
         },
         {
           "seg_id": "s04_p24",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 551.448,
-          "end": 587.544
+          "voice": "host_zh_3",
+          "start": 489.27816666666666,
+          "end": 521.8086666666667
         },
         {
           "seg_id": "s04_p25",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 587.832,
-          "end": 619.776
+          "voice": "host_zh_3",
+          "start": 522.0586666666667,
+          "end": 547.414
         },
         {
           "seg_id": "s04_p26",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 620.064,
-          "end": 649.152
+          "voice": "host_zh_3",
+          "start": 547.664,
+          "end": 574.9345
         },
         {
           "seg_id": "s04_p27",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 649.44,
-          "end": 683.496
+          "voice": "host_zh_3",
+          "start": 575.1845,
+          "end": 606.665
         },
         {
           "seg_id": "s04_p28",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 683.784,
-          "end": 694.944
+          "voice": "host_zh_3",
+          "start": 606.915,
+          "end": 616.7351666666667
         },
         {
           "seg_id": "s04_p29",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 695.352,
-          "end": 726.288
+          "voice": "guest_zh_1",
+          "start": 617.0951666666666,
+          "end": 644.2405
         },
         {
           "seg_id": "s04_p30",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 726.576,
-          "end": 760.992
+          "voice": "guest_zh_1",
+          "start": 644.4905,
+          "end": 675.4358333333333
         },
         {
           "seg_id": "s04_p31",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 761.28,
-          "end": 775.608
+          "voice": "guest_zh_1",
+          "start": 675.6858333333333,
+          "end": 687.546
         },
         {
           "seg_id": "s04_p32",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 776.016,
-          "end": 789.672
+          "voice": "host_zh_3",
+          "start": 687.906,
+          "end": 699.4561666666667
         },
         {
           "seg_id": "s04_p33",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 790.08,
-          "end": 810.024
+          "voice": "guest_zh_1",
+          "start": 699.8161666666666,
+          "end": 718.5115
         },
         {
           "seg_id": "s04_p34",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 810.312,
-          "end": 843.936
+          "voice": "guest_zh_1",
+          "start": 718.7615,
+          "end": 747.282
         },
         {
           "seg_id": "s04_p35",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 844.224,
-          "end": 880.152
+          "voice": "guest_zh_1",
+          "start": 747.532,
+          "end": 779.7625
         },
         {
           "seg_id": "s04_p36",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 880.44,
-          "end": 907.32
+          "voice": "guest_zh_1",
+          "start": 780.0125,
+          "end": 803.9978333333333
         },
         {
           "seg_id": "s04_p37",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 907.608,
-          "end": 925.848
+          "voice": "guest_zh_1",
+          "start": 804.2478333333333,
+          "end": 820.068
         },
         {
           "seg_id": "s04_p38",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 926.256,
-          "end": 955.68
+          "voice": "host_zh_3",
+          "start": 820.428,
+          "end": 845.8733333333333
         },
         {
           "seg_id": "s04_p39",
           "chapter_idx": 4,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 955.968,
-          "end": 990.552
+          "voice": "host_zh_3",
+          "start": 846.1233333333333,
+          "end": 878.9338333333334
         },
         {
           "seg_id": "s04_p40",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 990.96,
-          "end": 1012.896
+          "voice": "guest_zh_1",
+          "start": 879.2938333333333,
+          "end": 897.2491666666666
         },
         {
           "seg_id": "s04_p41",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 1013.184,
-          "end": 1033.44
+          "voice": "guest_zh_1",
+          "start": 897.4991666666666,
+          "end": 915.8345
         },
         {
           "seg_id": "s04_p42",
           "chapter_idx": 4,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 1033.728,
-          "end": 1058.496
+          "voice": "guest_zh_1",
+          "start": 916.0845,
+          "end": 936.048
         }
       ],
-      "plan_sha256": "598dd6bd4776831712b6713c1875f217bfecd709c7e93effca79c33d356be43f"
+      "plan_sha256": "9198fde47cb2e4e285cf501341205e70e76ce2fa102f963955945396dfeb9f18"
     },
     {
       "chapter_idx": 5,
       "title": "内部模型与公开模型的差距",
       "file": "ch_05.mp3",
-      "duration": 398.112,
-      "size_bytes": 2388672,
-      "sha256": "001bc2855b5022e61893fddd4133a2a5be74a0cf04e5e29c56c715f3b964768e",
+      "duration": 340.488,
+      "size_bytes": 2723904,
+      "sha256": "41e51f3bb60ffbe1b78942471bc879b22bf1ea02583add6833849420fc28ace2",
       "segments": [
         {
           "seg_id": "s05_p01",
           "chapter_idx": 5,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 4.512
+          "end": 3.3901666666666666
         },
         {
           "seg_id": "s05_p02",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 4.92,
-          "end": 47.04
+          "voice": "host_zh_3",
+          "start": 3.8401666666666667,
+          "end": 41.89066666666667
         },
         {
           "seg_id": "s05_p03",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 47.328,
-          "end": 74.904
+          "voice": "host_zh_3",
+          "start": 42.14066666666667,
+          "end": 65.496
         },
         {
           "seg_id": "s05_p04",
           "chapter_idx": 5,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 75.312,
-          "end": 89.256
+          "voice": "guest_zh_1",
+          "start": 65.856,
+          "end": 76.87616666666666
         },
         {
           "seg_id": "s05_p05",
           "chapter_idx": 5,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 89.544,
-          "end": 109.536
+          "voice": "guest_zh_1",
+          "start": 77.12616666666666,
+          "end": 93.8315
         },
         {
           "seg_id": "s05_p06",
           "chapter_idx": 5,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 109.824,
-          "end": 139.056
+          "voice": "guest_zh_1",
+          "start": 94.0815,
+          "end": 118.78683333333333
         },
         {
           "seg_id": "s05_p07",
           "chapter_idx": 5,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 139.344,
-          "end": 153.528
+          "voice": "guest_zh_1",
+          "start": 119.03683333333333,
+          "end": 130.967
         },
         {
           "seg_id": "s05_p08",
           "chapter_idx": 5,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 153.816,
-          "end": 174.48
+          "voice": "guest_zh_1",
+          "start": 131.217,
+          "end": 149.76233333333334
         },
         {
           "seg_id": "s05_p09",
           "chapter_idx": 5,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 174.768,
-          "end": 206.208
+          "voice": "guest_zh_1",
+          "start": 150.01233333333334,
+          "end": 176.77766666666668
         },
         {
           "seg_id": "s05_p10",
           "chapter_idx": 5,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 206.496,
-          "end": 230.184
+          "voice": "guest_zh_1",
+          "start": 177.02766666666668,
+          "end": 196.843
         },
         {
           "seg_id": "s05_p11",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 230.592,
-          "end": 261.096
+          "voice": "host_zh_3",
+          "start": 197.203,
+          "end": 223.70833333333334
         },
         {
           "seg_id": "s05_p12",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 261.384,
-          "end": 283.512
+          "voice": "host_zh_3",
+          "start": 223.95833333333334,
+          "end": 243.64366666666666
         },
         {
           "seg_id": "s05_p13",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 283.8,
-          "end": 303.888
+          "voice": "host_zh_3",
+          "start": 243.89366666666666,
+          "end": 262.109
         },
         {
           "seg_id": "s05_p14",
           "chapter_idx": 5,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 304.176,
-          "end": 330.432
+          "voice": "host_zh_3",
+          "start": 262.359,
+          "end": 284.14433333333335
         },
         {
           "seg_id": "s05_p15",
           "chapter_idx": 5,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 330.84,
-          "end": 349.128
+          "voice": "guest_zh_1",
+          "start": 284.5043333333333,
+          "end": 300.6945
         },
         {
           "seg_id": "s05_p16",
           "chapter_idx": 5,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 349.416,
-          "end": 362.376
+          "voice": "guest_zh_1",
+          "start": 300.9445,
+          "end": 311.48466666666667
         },
         {
           "seg_id": "s05_p17",
           "chapter_idx": 5,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 362.664,
-          "end": 384.504
+          "voice": "guest_zh_1",
+          "start": 311.73466666666667,
+          "end": 329.51
         },
         {
           "seg_id": "s05_p18",
           "chapter_idx": 5,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 384.792,
-          "end": 398.112
+          "voice": "guest_zh_1",
+          "start": 329.76,
+          "end": 340.488
         }
       ],
-      "plan_sha256": "00d277007efb8d2e0b564ed365c220b4888fc60464a9df9ff28729a07cf4eb6d"
+      "plan_sha256": "232cf50e084959179a20b8486507979e5ad4436838056ee4ebb366192a848e1a"
     },
     {
       "chapter_idx": 6,
       "title": "思维链正在退化",
       "file": "ch_06.mp3",
-      "duration": 335.568,
-      "size_bytes": 2013408,
-      "sha256": "1222560ffa5af8cf449b7a519f422968d4d1a8aebfbe50338ebf5394a8dd1ddc",
+      "duration": 286.608,
+      "size_bytes": 2292864,
+      "sha256": "857808de2378d4d64af8d65f18b87ff7e53b0498dcd96eb2fc4a15a2e8818812",
       "segments": [
         {
           "seg_id": "s06_p01",
           "chapter_idx": 6,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 3.576
+          "end": 2.750166666666667
         },
         {
           "seg_id": "s06_p02",
           "chapter_idx": 6,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 3.984,
-          "end": 38.184
+          "voice": "host_zh_3",
+          "start": 3.2001666666666666,
+          "end": 32.2555
         },
         {
           "seg_id": "s06_p03",
           "chapter_idx": 6,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 38.592,
-          "end": 73.416
+          "voice": "guest_zh_1",
+          "start": 32.6155,
+          "end": 61.83083333333333
         },
         {
           "seg_id": "s06_p04",
           "chapter_idx": 6,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 73.704,
-          "end": 99.648
+          "voice": "guest_zh_1",
+          "start": 62.08083333333333,
+          "end": 86.22616666666667
         },
         {
           "seg_id": "s06_p05",
           "chapter_idx": 6,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 99.936,
-          "end": 132.336
+          "voice": "guest_zh_1",
+          "start": 86.47616666666667,
+          "end": 114.4215
         },
         {
           "seg_id": "s06_p06",
           "chapter_idx": 6,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 132.624,
-          "end": 154.968
+          "voice": "guest_zh_1",
+          "start": 114.6715,
+          "end": 132.82683333333333
         },
         {
           "seg_id": "s06_p07",
           "chapter_idx": 6,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 155.256,
-          "end": 169.776
+          "voice": "guest_zh_1",
+          "start": 133.07683333333333,
+          "end": 144.967
         },
         {
           "seg_id": "s06_p08",
           "chapter_idx": 6,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 170.184,
-          "end": 214.272
+          "voice": "host_zh_3",
+          "start": 145.327,
+          "end": 184.0175
         },
         {
           "seg_id": "s06_p09",
           "chapter_idx": 6,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 214.56,
-          "end": 227.976
+          "voice": "host_zh_3",
+          "start": 184.2675,
+          "end": 195.69766666666666
         },
         {
           "seg_id": "s06_p10",
           "chapter_idx": 6,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 228.384,
-          "end": 256.152
+          "voice": "guest_zh_1",
+          "start": 196.05766666666668,
+          "end": 219.933
         },
         {
           "seg_id": "s06_p11",
           "chapter_idx": 6,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 256.44,
-          "end": 269.856
+          "voice": "guest_zh_1",
+          "start": 220.183,
+          "end": 230.64316666666667
         },
         {
           "seg_id": "s06_p12",
           "chapter_idx": 6,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 270.144,
-          "end": 301.464
+          "voice": "guest_zh_1",
+          "start": 230.89316666666667,
+          "end": 256.2585
         },
         {
           "seg_id": "s06_p13",
           "chapter_idx": 6,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 301.752,
-          "end": 322.032
+          "voice": "guest_zh_1",
+          "start": 256.5085,
+          "end": 274.83383333333336
         },
         {
           "seg_id": "s06_p14",
           "chapter_idx": 6,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 322.32,
-          "end": 335.568
+          "voice": "guest_zh_1",
+          "start": 275.08383333333336,
+          "end": 286.608
         }
       ],
-      "plan_sha256": "3d48f65cc66a39a6ca6703abd897b963f2472d1a0ac3b1c38934ddae2c65d5b0"
+      "plan_sha256": "7e51493173d45270e1dc9746165b4dc2681a9ada243207c9bec014158ffced5c"
     },
     {
       "chapter_idx": 7,
       "title": "怎样才知道对齐问题已经解决？",
       "file": "ch_07.mp3",
-      "duration": 376.632,
-      "size_bytes": 2259792,
-      "sha256": "67837f229cf69c088214c8073aadf9c73b1a325e9d8c5c93a82f539a1bcd668c",
+      "duration": 321.576,
+      "size_bytes": 2572608,
+      "sha256": "f29f654807383b17ede6b021285db459096712eddcbc1dc9295869278e9f9e1e",
       "segments": [
         {
           "seg_id": "s07_p01",
           "chapter_idx": 7,
           "speaker": "导读",
-          "voice": "zh-CN-XiaoxiaoNeural",
+          "voice": "host_zh_3",
           "start": 0.0,
-          "end": 4.656
+          "end": 3.3801666666666668
         },
         {
           "seg_id": "s07_p02",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 5.064,
-          "end": 35.448
+          "voice": "host_zh_3",
+          "start": 3.8301666666666665,
+          "end": 30.240666666666666
         },
         {
           "seg_id": "s07_p03",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 35.736,
-          "end": 52.008
+          "voice": "host_zh_3",
+          "start": 30.490666666666666,
+          "end": 44.530833333333334
         },
         {
           "seg_id": "s07_p04",
           "chapter_idx": 7,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 52.416,
-          "end": 58.68
+          "voice": "guest_zh_1",
+          "start": 44.73083333333334,
+          "end": 49.731
         },
         {
           "seg_id": "s07_p05",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 59.088,
-          "end": 73.392
+          "voice": "host_zh_3",
+          "start": 50.091,
+          "end": 61.66116666666667
         },
         {
           "seg_id": "s07_p06",
           "chapter_idx": 7,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 73.8,
-          "end": 87.72
+          "voice": "guest_zh_1",
+          "start": 62.021166666666666,
+          "end": 73.43133333333333
         },
         {
           "seg_id": "s07_p07",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 88.128,
-          "end": 102.936
+          "voice": "host_zh_3",
+          "start": 73.79133333333333,
+          "end": 86.5315
         },
         {
           "seg_id": "s07_p08",
           "chapter_idx": 7,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 103.344,
-          "end": 126.0
+          "voice": "guest_zh_1",
+          "start": 86.8915,
+          "end": 106.47683333333333
         },
         {
           "seg_id": "s07_p09",
           "chapter_idx": 7,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 126.288,
-          "end": 147.144
+          "voice": "guest_zh_1",
+          "start": 106.72683333333333,
+          "end": 124.50216666666667
         },
         {
           "seg_id": "s07_p10",
           "chapter_idx": 7,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 147.432,
-          "end": 171.288
+          "voice": "guest_zh_1",
+          "start": 124.75216666666667,
+          "end": 145.4575
         },
         {
           "seg_id": "s07_p11",
           "chapter_idx": 7,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 171.576,
-          "end": 201.792
+          "voice": "guest_zh_1",
+          "start": 145.7075,
+          "end": 172.57283333333334
         },
         {
           "seg_id": "s07_p12",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 202.2,
-          "end": 222.48
+          "voice": "host_zh_3",
+          "start": 172.93283333333332,
+          "end": 191.23816666666667
         },
         {
           "seg_id": "s07_p13",
           "chapter_idx": 7,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 222.888,
-          "end": 231.072
+          "voice": "guest_zh_1",
+          "start": 191.59816666666666,
+          "end": 198.27833333333334
         },
         {
           "seg_id": "s07_p14",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 231.48,
-          "end": 239.832
+          "voice": "host_zh_3",
+          "start": 198.47833333333332,
+          "end": 204.9385
         },
         {
           "seg_id": "s07_p15",
           "chapter_idx": 7,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 240.24,
-          "end": 268.056
+          "voice": "guest_zh_1",
+          "start": 205.2985,
+          "end": 228.20383333333334
         },
         {
           "seg_id": "s07_p16",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 268.464,
-          "end": 281.16
+          "voice": "host_zh_3",
+          "start": 228.56383333333332,
+          "end": 240.344
         },
         {
           "seg_id": "s07_p17",
           "chapter_idx": 7,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 281.568,
-          "end": 288.192
+          "voice": "guest_zh_1",
+          "start": 240.544,
+          "end": 245.89416666666668
         },
         {
           "seg_id": "s07_p18",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 288.6,
-          "end": 319.392
+          "voice": "host_zh_3",
+          "start": 246.25416666666666,
+          "end": 274.2695
         },
         {
           "seg_id": "s07_p19",
           "chapter_idx": 7,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 319.8,
-          "end": 329.208
+          "voice": "guest_zh_1",
+          "start": 274.6295,
+          "end": 282.4696666666667
         },
         {
           "seg_id": "s07_p20",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 329.616,
-          "end": 353.04
+          "voice": "host_zh_3",
+          "start": 282.82966666666664,
+          "end": 303.475
         },
         {
           "seg_id": "s07_p21",
           "chapter_idx": 7,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 353.448,
-          "end": 369.528
+          "voice": "guest_zh_1",
+          "start": 303.835,
+          "end": 316.99516666666665
         },
         {
           "seg_id": "s07_p22",
           "chapter_idx": 7,
           "speaker": "Dwarkesh Patel",
-          "voice": "zh-CN-YunxiNeural",
-          "start": 369.936,
-          "end": 373.872
+          "voice": "host_zh_3",
+          "start": 317.1951666666667,
+          "end": 319.7753333333333
         },
         {
           "seg_id": "s07_p23",
           "chapter_idx": 7,
           "speaker": "Noam Brown",
-          "voice": "zh-CN-YunyangNeural",
-          "start": 374.28,
-          "end": 376.632
+          "voice": "guest_zh_1",
+          "start": 319.9753333333333,
+          "end": 321.576
         }
       ],
-      "plan_sha256": "c7518cb01038587ae6d2208aac19261a8fdf9f53d4161671eb297d3c26c0ff18"
+      "plan_sha256": "49ed4cef31552df1f22d2573ce9950f7ab7c46288af1a1e0482f7205ea3db77f"
     }
   ]
 }
